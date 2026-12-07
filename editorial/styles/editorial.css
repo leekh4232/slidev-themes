@@ -371,3 +371,26 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
 html.no-anim .slidev-vclick-target { transition: none !important; }
 html.no-anim .slidev-vclick-hidden { opacity: 1 !important; pointer-events: auto !important; }
 html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [class*="-leave-active"] { transition: none !important; animation: none !important; }
+
+/* ---------- 인포그래픽: 진행 단계 막대 (StepTrack) ---------- */
+:where(html.editorial) .ed-steptrack { margin: 0.4rem 0 0; }
+:where(html.editorial) .ed-steptrack-title { font-weight: 800; color: var(--heading); font-size: 0.92rem; margin-bottom: 0.5rem; }
+:where(html.editorial) .ed-steptrack .track { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.35rem; }
+:where(html.editorial) .ed-steptrack .cell { display: flex; flex-direction: column; min-width: 0; }
+:where(html.editorial) .ed-steptrack .bar {
+  display: flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.9rem;
+  background: var(--surface); color: var(--muted); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.04em;
+}
+:where(html.editorial) .ed-steptrack .bar .no { font-weight: 200; font-size: 1.3rem; }
+:where(html.editorial) .ed-steptrack .done .bar { background: var(--blue-2); color: var(--on-blue); }
+:where(html.editorial) .ed-steptrack .now .bar { background: var(--blue); color: var(--on-blue); box-shadow: inset 0 -4px 0 var(--gold); }
+:where(html.editorial) .ed-steptrack .now .bar .no { color: var(--gold); }
+:where(html.editorial) .ed-steptrack .body { flex: 1; background: var(--paper); padding: 0.7rem 0.85rem 0.8rem; border-bottom: 2px solid var(--line); font-size: 0.78rem; line-height: 1.5; }
+:where(html.editorial) .ed-steptrack .now .body { background: var(--blue-soft); border-bottom-color: var(--gold); }
+:where(html.editorial) .ed-steptrack .todo .body { color: var(--muted); }
+:where(html.editorial) .ed-steptrack .name { display: block; color: var(--heading); font-size: 0.9rem; margin-bottom: 0.25rem; }
+:where(html.editorial) .ed-steptrack .verdict { display: inline-block; font-weight: 800; color: var(--blue-2); margin-right: 0.4rem; }
+:where(html.editorial) .ed-steptrack .date { color: var(--muted); font-size: 0.72rem; }
+:where(html.editorial) .ed-steptrack .body p, :where(html.editorial) .ed-steptrack .body ul { margin: 0.3rem 0 0; }
+:where(html.editorial) .ed-steptrack .body ul { padding-left: 1rem; }
+:where(html.editorial) .ed-steptrack-note { margin-top: 0.5rem; font-size: 0.74rem; color: var(--muted); }

@@ -13,7 +13,7 @@ date: 2026.11.26
 <!--
 editorial 테마 예제 덱 (가상의 팀 · 가상의 수치). 시각화 프로젝트의 최종 보고서를 읽고 다음 프로젝트(회귀분석)로 이어 갈지 정하는 가이드를 예로 든다.
 레이아웃: cover(eyebrow · date · author) · default · blocks(cols) · section(no)
-컴포넌트: Review · Bars · Trend · Dumbbell · Flow · Lanes · VarGrid · Hypo · HypoGrid · Stats · Checklist · CanCannot
+컴포넌트: Review · Bars · Trend · Dumbbell · Flow · Lanes · VarGrid · Hypo · HypoGrid · Stats · Checklist · StepTrack · CanCannot
 클래스: ed-row · ed-caption
 헤더 옵션: sidebar · colorMode · exportDark · fontScale · manuscript
 -->
@@ -221,6 +221,18 @@ no: 1
   {label:'한 구의 영향', value:'1', unit:'개 구', text:'대여 1위 구를 넣었을 때와 뺐을 때 계수의 부호와 크기가 같은지 확인합니다.'},
   {label:'시점', value:'24', unit:'개월', text:'두 해뿐이라 연도 효과는 증설 효과와 구분하기 어렵습니다. 결론에 이 범위를 적으세요.'}
 ]" />
+
+---
+
+## 진행 단계
+
+<StepTrack :steps="[
+  {name:'주제 선정', state:'done', verdict:'✅ 승인', date:'2026-10-20', text:['공공자전거 · 날씨 · 생활인구']},
+  {name:'데이터 수집', state:'done', verdict:'✅ 승인', date:'2026-11-02', text:['세 자료를 날짜 · 자치구로 병합']},
+  {name:'시각화 보고서', state:'now', verdict:'평가 중', date:'2026-11-26', text:['이 가이드로 다음 방향 결정']},
+  {name:'회귀분석', state:'todo', text:'갈래 A를 고르면 이어서 진행'},
+  {name:'최종 발표', state:'todo', text:'결정한 갈래의 결과 발표'}
+]" note="가상의 일정 · 날짜는 판정한 날" />
 
 ---
 

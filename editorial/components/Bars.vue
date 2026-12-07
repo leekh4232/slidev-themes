@@ -5,6 +5,7 @@ const props = withDefaults(defineProps<{
   items: { label: string; value: number }[]
   max?: number; unit?: string; title?: string; note?: string; highlight?: number; digits?: number
 }>(), { max: 100, unit: '%', digits: 1 })
+const fmt = (v: number, d: number) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
 const hi = (i: number) => (props.highlight ?? props.items.length - 1) === i
 </script>
 
@@ -14,7 +15,7 @@ const hi = (i: number) => (props.highlight ?? props.items.length - 1) === i
     <div v-for="(it, i) in items" :key="it.label" class="ed-bars-row" :class="{ hi: hi(i) }">
       <span class="lab">{{ it.label }}</span>
       <span class="track"><span class="fill" :style="{ width: `${Math.min(100, (it.value / max) * 100)}%` }" /></span>
-      <span class="val">{{ it.value.toFixed(digits) }}{{ unit }}</span>
+      <span class="val">{{ fmt(it.value, digits) }}{{ unit }}</span>
     </div>
     <div v-if="note" class="ed-bars-note">{{ note }}</div>
   </figure>
