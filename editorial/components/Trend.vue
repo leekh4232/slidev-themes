@@ -34,7 +34,7 @@ const fmt = (v: number) => Math.round(v).toLocaleString('ko-KR')
           <line class="mark" :x1="x(m.at)" :x2="x(m.at)" :y1="T - 6" :y2="H - B" />
           <text class="mtext" :x="x(m.at)" :y="T - 14 - (k % 2) * 18">{{ m.text }}</text>
         </g>
-        <polyline class="path" :points="line" />
+        <polyline class="path" :points="line" pathLength="1" />
         <circle v-for="(p, i) in points" :key="i" :cx="x(i)" :cy="y(p.value)" :r="i === top ? 6 : 3.2" :class="{ top: i === top }" />
         <text class="topval" :x="x(top) + 10" :y="y(points[top].value) + 5">{{ fmt(points[top].value) }}{{ unit }}</text>
         <text v-for="i in tickIdx" :key="'t' + i" class="xtick" :x="x(i)" :y="H - 10">{{ points[i].label }}</text>

@@ -19,7 +19,7 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 | `hossam/` | 테마 본체 (layouts · components · styles · deck.ts · global-top.vue · package.json). CSS는 `styles/lecture.css`(`html.lecture` 아래, `:where()`로 감싸 우선순위를 올리지 않음) · 공통 토큰 `styles/shared.css` |
 | `lab/` | hossam 사이드바(`global-top.vue`)에 별도 디자인의 스타일 · 컴포넌트. `html.lecture` 아래. `Problem`(문제 상자) 컴포넌트, 덱 헤더 `palette: teal` → `deck.ts`가 `html.palette-teal`을 붙이고 `styles/shared.css` 끝의 토큰이 색을 바꿈. 출처: ai-learning-activity 13번 테마(파랑) + 14번 stat14 테마(청록). 두 테마의 원본은 2026-11-27에 그 저장소에서 지웠고 이 폴더가 원본임 |
 | `jussam/` | 테마 본체 (구조는 hossam과 같음). CSS는 `styles/jussam.css`(`html.jussam` 아래, `:where()`) · 공통 토큰 `styles/shared.css`. 발표 컴포넌트(Card · Hero · Agenda · 차트 …)가 더 있고, `Stat`(n/value) · `Timeline`(events/li)은 프롭에 따라 두 모양을 그립니다 |
-| `editorial/` | 보고서 발표 테마. `html.editorial` 아래. 레이아웃 blocks, 인포그래픽 컴포넌트 13종. `feedback-viz-followup` 스킬이 씁니다 |
+| `editorial/` | 보고서 발표 테마. `html.editorial` 아래. 레이아웃 blocks, 인포그래픽 컴포넌트 15종(차트는 등장 애니메이션). `feedback-viz-followup` 스킬이 씁니다 |
 | `noel/` · `mitten/` | jussam 사본을 바탕으로 한 시즌 테마. 색 · 장식은 `styles/noel-skin.css` · `styles/mitten-skin.css`. mitten은 `place` · `photos` 레이아웃이 더 있음 |
 | `docs/index.html` | 소개 페이지 https://slidev-themes.hossam.kr (`docs/CNAME`). 라이트, 한 페이지. 테마 고르기 표와 테마별 미리보기 썸네일 |
 | `docs/llms.txt` · `docs/robots.txt` · `docs/sitemap.xml` | AI · 크롤러용. `llms.txt`는 사이트 요약(마크다운)과 문서 링크. 각 html `<head>`에는 JSON-LD 구조화 데이터와 `llms.txt` 링크가 있습니다 |

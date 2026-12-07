@@ -13,7 +13,7 @@ date: 2026.11.26
 <!--
 editorial 테마 예제 덱 (가상의 팀 · 가상의 수치). 시각화 프로젝트의 최종 보고서를 읽고 다음 프로젝트(회귀분석)로 이어 갈지 정하는 가이드를 예로 든다.
 레이아웃: cover(eyebrow · date · author) · default · blocks(cols) · section(no)
-컴포넌트: Review · Bars · Trend · Dumbbell · Flow · Lanes · VarGrid · Hypo · HypoGrid · Stats · Checklist · StepTrack · CanCannot
+컴포넌트: Review · Bars · Trend · Dumbbell · Flow · Lanes · VarGrid · Hypo · HypoGrid · Stats · Checklist · StepTrack · Donut · Waffle · CanCannot
 클래스: ed-row · ed-caption
 헤더 옵션: sidebar · colorMode · exportDark · fontScale · manuscript
 -->
@@ -233,6 +233,22 @@ no: 1
   {name:'회귀분석', state:'todo', text:'갈래 A를 고르면 이어서 진행'},
   {name:'최종 발표', state:'todo', text:'결정한 갈래의 결과 발표'}
 ]" note="가상의 일정 · 날짜는 판정한 날" />
+
+---
+
+## 비율 한눈에
+
+<div class="ed-row">
+<Donut title="원본 600행의 행방" :items="[
+  {label:'분석 표본',value:80},
+  {label:'결측 제외',value:15},
+  {label:'이상치 제외',value:5}
+]" center="480" centerLabel="분석에 쓴 행" note="가상의 수치" />
+<Waffle title="100개 구-월로 줄여 보면" :items="[
+  {label:'강수일 10일 이상', value:12.5, text:'600행 중 75행'},
+  {label:'대여소 증설 달', value:38, text:'228행'}
+]" note="가상의 수치" />
+</div>
 
 ---
 

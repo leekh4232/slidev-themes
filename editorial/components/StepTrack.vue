@@ -10,7 +10,7 @@ defineProps<{
   <figure class="ed-steptrack" :style="{ '--n': steps.length }">
     <figcaption v-if="title" class="ed-steptrack-title">{{ title }}</figcaption>
     <div class="track">
-      <div v-for="(s, i) in steps" :key="i" class="cell" :class="s.state ?? 'todo'">
+      <div v-for="(s, i) in steps" :key="i" class="cell" :class="s.state ?? 'todo'" :style="{ '--k': i }">
         <div class="bar"><span class="no">{{ String(i + 1).padStart(2, '0') }}</span><span v-if="s.kicker" class="kicker">{{ s.kicker }}</span></div>
         <div class="body">
           <b class="name">{{ s.name }}</b>

@@ -16,7 +16,7 @@ const sd = () => (props.max >= 10 ? 0 : 1)
       <figcaption v-if="title">{{ title }}</figcaption>
       <div class="legend"><span class="a">{{ aLabel }}</span><span class="b">{{ bLabel }}</span></div>
     </div>
-    <div v-for="r in rows" :key="r.label" class="row">
+    <div v-for="(r, k) in rows" :key="r.label" class="row" :style="{ '--k': k }">
       <span class="lab">{{ r.label }}</span>
       <span class="track">
         <span class="bar" :style="{ left: `${Math.min(r.a, r.b) / max * 100}%`, width: `${Math.abs(r.a - r.b) / max * 100}%` }" />

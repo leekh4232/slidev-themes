@@ -5,7 +5,7 @@ defineProps<{ items: { value: string; unit?: string; label: string; text?: strin
 
 <template>
   <div class="ed-stats" :style="{ '--cols': cols ?? items.length }">
-    <div v-for="(it, i) in items" :key="i" class="ed-stat">
+    <div v-for="(it, i) in items" :key="i" class="ed-stat" :style="{ '--k': i }">
       <div class="lab">{{ it.label }}</div>
       <div class="num">{{ it.value }}<span v-if="it.unit" class="unit">{{ it.unit }}</span></div>
       <p v-if="it.text">{{ it.text }}</p>

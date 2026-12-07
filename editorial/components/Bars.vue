@@ -12,7 +12,7 @@ const hi = (i: number) => (props.highlight ?? props.items.length - 1) === i
 <template>
   <figure class="ed-bars">
     <figcaption v-if="title" class="ed-bars-title">{{ title }}</figcaption>
-    <div v-for="(it, i) in items" :key="it.label" class="ed-bars-row" :class="{ hi: hi(i) }">
+    <div v-for="(it, i) in items" :key="it.label" class="ed-bars-row" :class="{ hi: hi(i) }" :style="{ '--k': i }">
       <span class="lab">{{ it.label }}</span>
       <span class="track"><span class="fill" :style="{ width: `${Math.min(100, (it.value / max) * 100)}%` }" /></span>
       <span class="val">{{ fmt(it.value, digits) }}{{ unit }}</span>

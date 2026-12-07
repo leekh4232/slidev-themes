@@ -38,7 +38,7 @@
 
 ![lab 문제 상자](docs/img/lab-problem.jpg)
 
-`editorial`은 보고서 · 평가 자료처럼 숫자와 근거를 차분하게 보여 주는 발표용 테마입니다. 연세블루 색면과 금색 가는 선, 굵은 제목과 가는 큰 번호를 대비시킨 편집 디자인이고 상자는 모두 직각입니다. 표지 · 간지 · 블록형(blocks) 레이아웃과, 배열만 넘기면 그려지는 인포그래픽 컴포넌트 13종(Bars · Trend · Dumbbell · Flow · Lanes · Hypo · HypoGrid · VarGrid · Stats · Checklist · StepTrack · CanCannot · Review)이 있습니다. 자세한 내용은 [editorial 사용법](https://slidev-themes.hossam.kr/editorial.html)에 있습니다.
+`editorial`은 보고서 · 평가 자료처럼 숫자와 근거를 차분하게 보여 주는 발표용 테마입니다. 연세블루 색면과 금색 가는 선, 굵은 제목과 가는 큰 번호를 대비시킨 편집 디자인이고 상자는 모두 직각입니다. 표지 · 간지 · 블록형(blocks) 레이아웃과, 배열만 넘기면 그려지는 인포그래픽 컴포넌트 15종(Bars · Trend · Dumbbell · Donut · Waffle · Flow · Lanes · Hypo · HypoGrid · VarGrid · Stats · Checklist · StepTrack · CanCannot · Review)이 있습니다. 차트와 숫자 칸은 쪽이 열릴 때 차례로 그려집니다. 자세한 내용은 [editorial 사용법](https://slidev-themes.hossam.kr/editorial.html)에 있습니다.
 
 ![editorial 표지](docs/img/editorial-cover.jpg)
 
@@ -75,7 +75,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/lecture-example.md](docs/examples/lecture-example.md): hossam · 파이썬 기초 3강. 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 콜아웃 · 프롬프트(터미널 표) · 출력 · 번호 머리띠 · 타일 · 핵심 한 줄 · 칩 · 형광펜 · 빈칸 · 단계 목록 · 흐름도 · 타임라인 · 큰 숫자 타일과 사이드바.
 - [docs/examples/lab-example.md](docs/examples/lab-example.md): lab · 파이썬 LAB 실습. 문제 상자 · 프롬프트 · 출력 · 타일 · 단계 목록. [lab-teal-example.md](docs/examples/lab-teal-example.md)는 `palette: teal` 판.
 - [docs/examples/jussam-example.md](docs/examples/jussam-example.md): jussam · 분기 개발 생산성 리뷰(가상의 수치). 표지 · 파트 간지 · 발표 컴포넌트 전부와 기본 컴포넌트, 카드형 · 웹진형 레이아웃.
-- [docs/examples/editorial-example.md](docs/examples/editorial-example.md): editorial · 분석 보고서 평가 가이드(가상의 조). 레이아웃 4종과 인포그래픽 컴포넌트 13종.
+- [docs/examples/editorial-example.md](docs/examples/editorial-example.md): editorial · 분석 보고서 평가 가이드(가상의 조). 레이아웃 4종과 인포그래픽 컴포넌트 15종.
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
 
