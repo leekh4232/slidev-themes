@@ -5,6 +5,7 @@
 ![theme jussam](https://img.shields.io/badge/theme-jussam-007cf0)
 ![theme lab](https://img.shields.io/badge/theme-lab-2f6bf2)
 ![theme editorial](https://img.shields.io/badge/theme-editorial-1f4e9e)
+![theme news](https://img.shields.io/badge/theme-news-b98900)
 ![theme noel](https://img.shields.io/badge/theme-noel-1f6b45)
 ![theme mitten](https://img.shields.io/badge/theme-mitten-c2416b)
 [![Last commit](https://img.shields.io/github/last-commit/leekh4232/slidev-themes?color=7c5cff)](https://github.com/leekh4232/slidev-themes/commits/main)
@@ -13,7 +14,7 @@
 
 🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
 
-[Slidev](https://sli.dev) 테마 여섯 가지를 담은 저장소입니다. 테마는 서로 의존하지 않는 독립 폴더입니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 일곱 가지를 담은 저장소입니다. 테마는 서로 의존하지 않는 독립 폴더입니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -21,6 +22,7 @@
 | `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://slidev-themes.hossam.kr/lab.html) |
 | `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://slidev-themes.hossam.kr/jussam.html) |
 | `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://slidev-themes.hossam.kr/editorial.html) |
+| `news` | 발표 | 한 쪽에 숫자 하나씩 보여 주는 짧은 발표. 뉴스 영상 같은 자막 | [news.html](https://slidev-themes.hossam.kr/news.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 컴포넌트 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
 | `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 장소(place) · 사진(photos) 레이아웃 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
 
@@ -42,6 +44,10 @@
 
 ![editorial 표지](docs/img/editorial-cover.jpg)
 
+`news`는 뉴스 영상처럼 보이는 발표용 테마입니다. 흰 바탕에 아주 큰 숫자를 놓고, 쪽 프런트매터의 `label`은 왼쪽 위 이름표로, `caption`은 아래 검은 자막으로 보여 줍니다. 컴포넌트는 Num(큰 숫자) · Box(상자) · Bars(막대) · Dots(낱개 그림) 네 가지이고 쪽이 열릴 때 차례로 움직입니다. 목차 사이드바와 어두운 바탕은 없습니다. 자세한 내용은 [news 사용법](https://slidev-themes.hossam.kr/news.html)에 있습니다.
+
+![news 표지](docs/img/news-cover.jpg)
+
 `noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos) 레이아웃이 더 있습니다. 두 테마 모두 jussam의 레이아웃과 컴포넌트를 자체 사본으로 갖고 있어 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
 
 ![noel 표지](docs/img/noel-cover.jpg)
@@ -57,7 +63,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · editorial · noel · mitten
+theme: ./slidev-themes/hossam   # lab · jussam · editorial · news · noel · mitten
 sidebar: true        # 생략하면 켬. 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -76,6 +82,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/lab-example.md](docs/examples/lab-example.md): lab · 파이썬 LAB 실습. 문제 상자 · 프롬프트 · 출력 · 타일 · 단계 목록. [lab-teal-example.md](docs/examples/lab-teal-example.md)는 `palette: teal` 판.
 - [docs/examples/jussam-example.md](docs/examples/jussam-example.md): jussam · 분기 개발 생산성 리뷰(가상의 수치). 표지 · 파트 간지 · 발표 컴포넌트 전부와 기본 컴포넌트, 카드형 · 웹진형 레이아웃.
 - [docs/examples/editorial-example.md](docs/examples/editorial-example.md): editorial · 분석 보고서 평가 가이드(가상의 조). 레이아웃 4종과 인포그래픽 컴포넌트 15종.
+- [docs/examples/news-example.md](docs/examples/news-example.md): news · 도서관 한 해 결산(가상의 수치). 컴포넌트 4종과 표 · 목록.
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
 
@@ -86,6 +93,7 @@ hossam/     강의 테마. layouts/(cover · section · default · cards · maga
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem …) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · styles/(jussam.css · shared.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/
+news/       뉴스 영상풍 발표 테마. layouts/(cover · default) · components/(Num · Box · Bars · Dots) · styles/news.css
 noel/       크리스마스 테마(jussam 바탕). styles/(noel.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 화면(img/) · 예제 덱(examples/)

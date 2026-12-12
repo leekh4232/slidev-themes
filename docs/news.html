@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>news 테마 · Slidev Themes</title>
+<meta name="description" content="뉴스 영상처럼 보이는 발표용 Slidev 테마 news: 흰 바탕, 노란 줄 이름표, 아주 큰 숫자, 아래 검은 자막, 컴포넌트 Num · Box · Bars · Dots">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="news 테마 · Slidev Themes">
+<meta property="og:description" content="뉴스 영상처럼 보이는 발표용 Slidev 테마 news: 흰 바탕, 노란 줄 이름표, 아주 큰 숫자, 아래 검은 자막, 컴포넌트 Num · Box · Bars · Dots">
+<meta property="og:image" content="https://slidev-themes.hossam.kr/img/news-cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="code.css">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "news 테마 매뉴얼",
+  "description": "미리보기, 설정, 이름표와 자막, 컴포넌트, 클래스, 전체 예제.",
+  "url": "https://slidev-themes.hossam.kr/news.html",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "이광호",
+    "email": "leekh4232@gmail.com"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Slidev Themes · news",
+    "codeRepository": "https://github.com/leekh4232/slidev-themes"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Slidev Themes",
+    "url": "https://slidev-themes.hossam.kr/"
+  }
+}
+</script>
+</head>
+<body>
+<aside class="sidebar"><a class="brand" href="index.html">Slidev Themes</a><nav class="pages" aria-label="문서"><a href="hossam.html">hossam</a><a href="lab.html">lab</a><a href="jussam.html">jussam</a><a href="editorial.html">editorial</a><a href="news.html" class="current">news</a><a href="noel.html">noel</a><a href="mitten.html">mitten</a><a href="https://github.com/leekh4232/slidev-themes">GitHub</a></nav><nav class="toc" aria-label="이 페이지의 목차"><a href="#preview">미리보기</a><a href="#start">시작하기</a><a href="#frame">이름표와 자막</a><a href="#components">컴포넌트</a><a href="#classes">클래스</a><a href="#example">전체 예제</a></nav></aside>
+<main>
+<div class="hero"><h1>news 테마 <span class="badge">발표</span></h1><p>숫자가 주인공인 뉴스 영상처럼 보이는 발표용 테마다. 흰 바탕에 아주 큰 숫자를 놓고, 왼쪽 위에는 노란 줄 이름표를, 아래에는 검은 자막을 붙인다. 쪽이 열리면 막대가 자라고 칸이 하나씩 나타난다. 컴포넌트는 큰 숫자 · 상자 · 막대 · 낱개 그림 네 가지다. 목차 사이드바와 어두운 바탕은 없다.</p></div>
+<figure><img src="img/news-cover.jpg" alt="표지: 왼쪽 위 이름표, 큰 숫자와 노란 형광펜, 아래 검은 자막" loading="lazy"><figcaption>표지: 왼쪽 위 이름표, 큰 숫자와 노란 형광펜, 아래 검은 자막</figcaption></figure>
+<h2 id="preview">미리보기</h2>
+<p>예제 덱(<a href="examples/news-example.md">news-example.md</a>)의 쪽들이다. 그림을 누르면 크게 본다.</p>
+<div class="gallery">
+<figure><a href="img/news-cover.jpg"><img src="img/news-cover.jpg" alt="표지" loading="lazy"></a><figcaption><b>cover</b> 아주 큰 숫자로 여는 표지</figcaption></figure>
+<figure><a href="img/news-box.jpg"><img src="img/news-box.jpg" alt="상자" loading="lazy"></a><figcaption><b>Box</b> 남색 면과 테두리 상자</figcaption></figure>
+<figure><a href="img/news-num.jpg"><img src="img/news-num.jpg" alt="큰 숫자" loading="lazy"></a><figcaption><b>Num</b> 숫자 네 개를 격자로</figcaption></figure>
+<figure><a href="img/news-bars.jpg"><img src="img/news-bars.jpg" alt="가로 막대" loading="lazy"></a><figcaption><b>Bars</b> 1위만 노랑으로 칠하기</figcaption></figure>
+<figure><a href="img/news-bars-full.jpg"><img src="img/news-bars-full.jpg" alt="달성률 막대" loading="lazy"></a><figcaption><b>Bars full</b> 회색 바탕 위의 달성률</figcaption></figure>
+<figure><a href="img/news-bars-side.jpg"><img src="img/news-bars-side.jpg" alt="이름이 왼쪽에 있는 막대" loading="lazy"></a><figcaption><b>Bars side</b> 이름을 왼쪽에 놓기</figcaption></figure>
+<figure><a href="img/news-dots.jpg"><img src="img/news-dots.jpg" alt="낱개 그림" loading="lazy"></a><figcaption><b>Dots</b> 100명 중 37명</figcaption></figure>
+<figure><a href="img/news-dots-mark.jpg"><img src="img/news-dots-mark.jpg" alt="글자를 넣은 낱개 그림" loading="lazy"></a><figcaption><b>Dots mark</b> 칸 안에 글자 넣기</figcaption></figure>
+<figure><a href="img/news-compare.jpg"><img src="img/news-compare.jpg" alt="기준 비교" loading="lazy"></a><figcaption><b>Box kind</b> 흐린 상자와 노란 상자</figcaption></figure>
+<figure><a href="img/news-steps.jpg"><img src="img/news-steps.jpg" alt="세 단계" loading="lazy"></a><figcaption><b>box 클래스</b> 번호가 붙은 세 단계</figcaption></figure>
+<figure><a href="img/news-table.jpg"><img src="img/news-table.jpg" alt="표와 목록" loading="lazy"></a><figcaption><b>표 · 목록</b> 마크다운 그대로</figcaption></figure>
+<figure><a href="img/news-closing.jpg"><img src="img/news-closing.jpg" alt="마무리" loading="lazy"></a><figcaption><b>closing</b> 제목만 있는 마무리</figcaption></figure>
+</div>
+<h2 id="start">시작하기</h2>
+<p>저장소를 받은 뒤(<code>git clone https://github.com/leekh4232/slidev-themes.git</code>) 프런트매터에 테마 폴더 경로를 적는다. 경로는 md 파일이 있는 폴더 기준이다.</p>
+<pre><code class="language-md">---
+theme: ./slidev-themes/news
+title: 새솔도서관 한 해 결산
+layout: cover
+label: 새솔도서관 · 2026년 결산
+caption: 올해 주민들이 빌려 간 책이 12만 권을 넘었습니다
+---
+
+&lt;Num big top="한 해 동안 빌려 간 책" v="12.4만 권"&gt;지난해보다 &lt;span class="hl"&gt;18% 증가&lt;/span&gt;&lt;/Num&gt;</code></pre>
+<p>레이아웃은 <code>default</code>와 <code>cover</code> 두 가지이고 모양은 같다. 내용은 쪽 가운데 높이에 놓인다.</p>
+<h2 id="frame">이름표와 자막</h2>
+<p>쪽마다 프런트매터에 적는다. 적지 않으면 그 자리가 비어 있다.</p>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>권하는 길이</th></tr></thead><tbody><tr><td><code>label</code></td><td>왼쪽 위 이름표. 이 쪽이 무엇에 관한 것인지 적는다</td><td>20자 안팎</td></tr><tr><td><code>caption</code></td><td>아래 검은 자막. 이 쪽의 결론을 한 문장으로 적는다</td><td>35자 이내. 줄을 바꾸지 않으므로 길면 화면 밖으로 나간다</td></tr></tbody></table>
+<pre><code class="language-md">---
+label: 분야별 대출 권수
+caption: 문학이 전체의 40%를 넘습니다
+---</code></pre>
+<p>내용이 길면 이름표나 자막과 겹칠 수 있다. 한 쪽에 숫자나 그림 하나만 두고, 넘치면 쪽을 나눈다. 넘침을 알려 주는 표시는 없다.</p>
+<h2 id="components">컴포넌트</h2>
+<h3 id="c-num">Num — 큰 숫자</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>top</code></td><td>숫자 위의 작은 설명</td><td>—</td></tr><tr><td><code>v</code></td><td>숫자와 단위</td><td>—</td></tr><tr><td><code>sub</code></td><td>숫자 아래 노란 딱지. 슬롯에 글을 쓰면 슬롯이 우선한다</td><td>—</td></tr><tr><td><code>color</code></td><td><code>red</code> · <code>grn</code> · <code>org</code> · <code>mute</code></td><td>검정</td></tr><tr><td><code>big</code></td><td>표지용 아주 큰 숫자</td><td>끔</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Num top="새 회원" v="3,180명" color="grn" sub="목표 4,000명" /&gt;</code></pre>
+<figure><img src="img/news-num.jpg" alt="Num 네 개" loading="lazy"><figcaption>Num 네 개</figcaption></figure>
+<h3 id="c-box">Box — 테두리 상자</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>top</code></td><td>글 위의 작은 설명</td><td>—</td></tr><tr><td><code>kind</code></td><td><code>yel</code>(노랑) · <code>soft</code>(흐림) · <code>navy</code>(남색)</td><td>흰 바탕</td></tr><tr><td>슬롯</td><td>굵은 글 한 줄</td><td>—</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Box kind="soft" top="기준이 아닌 것"&gt;베스트셀러 순위&lt;/Box&gt;
+&lt;Box kind="yel" top="진짜 기준"&gt;주민의 신청 횟수&lt;/Box&gt;</code></pre>
+<figure><img src="img/news-compare.jpg" alt="Box soft와 yel" loading="lazy"><figcaption>Box soft와 yel</figcaption></figure>
+<h3 id="c-bars">Bars — 가로 막대</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>rows</code></td><td><code>[이름, 값, 오른쪽 글, 색, 막대 안 글]</code>의 배열. 색은 <code>yel</code> · <code>gray</code> · <code>red</code> · <code>grn</code>, 막대 안 글은 생략할 수 있다</td><td>—</td></tr><tr><td><code>max</code></td><td>막대가 끝까지 찼을 때의 값</td><td>—</td></tr><tr><td><code>full</code></td><td>회색 바탕을 깔아 전체 중 얼마인지 보여 준다</td><td>끔</td></tr><tr><td><code>side</code></td><td>이름을 막대 왼쪽에 놓는다. 줄이 많을 때 쓴다</td><td>끔</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Bars :max="5.1" :rows="[['1위 문학', 5.1, '5.1만', 'yel'], ['2위 어린이', 3.4, '3.4만', 'gray']]" /&gt;
+
+&lt;Bars full :max="100" :rows="[['문 앞 대출', 94, '94%', 'grn', '9,400 / 10,000권']]" /&gt;</code></pre>
+<div class="two"><figure><img src="img/news-bars.jpg" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure>
+<figure><img src="img/news-bars-full.jpg" alt="Bars full" loading="lazy"><figcaption>Bars full</figcaption></figure></div>
+<h3 id="c-dots">Dots — 낱개 그림</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>n</code></td><td>칸 수</td><td>—</td></tr><tr><td><code>cols</code></td><td>한 줄의 칸 수</td><td>—</td></tr><tr><td><code>size</code></td><td>칸 크기(px)</td><td><code>34</code></td></tr><tr><td><code>color</code></td><td>칸의 색(CSS 색)</td><td>회색</td></tr><tr><td><code>off</code></td><td>회색으로 둘 칸의 번호 배열. 1부터 센다</td><td><code>[]</code></td></tr><tr><td><code>mark</code></td><td>칸 안에 넣을 글자</td><td>—</td></tr><tr><td><code>lite</code></td><td>테두리를 옅게</td><td>끔</td></tr></tbody></table>
+<pre><code class="language-md">&lt;!-- 100칸 중 앞의 37칸만 노랑 --&gt;
+&lt;Dots :n="100" :cols="10" :size="36" color="#ffcd33" :off="Array.from({ length: 63 }, (_, i) =&gt; i + 38)" /&gt;
+
+&lt;Dots :n="28" :cols="14" :size="68" color="#f1f3f6" mark="★" lite /&gt;</code></pre>
+<div class="two"><figure><img src="img/news-dots.jpg" alt="Dots" loading="lazy"><figcaption>Dots</figcaption></figure>
+<figure><img src="img/news-dots-mark.jpg" alt="Dots mark lite" loading="lazy"><figcaption>Dots mark lite</figcaption></figure></div>
+<h2 id="classes">클래스</h2>
+<table><thead><tr><th>클래스</th><th>뜻</th></tr></thead><tbody><tr><td><code>.row</code></td><td>안의 칸을 같은 폭으로 나란히 놓는다</td></tr><tr><td><code>.col</code></td><td>안의 칸을 세로로 쌓는다</td></tr><tr><td><code>.hl</code></td><td>노란 형광펜</td></tr><tr><td><code>.red</code> · <code>.grn</code> · <code>.org</code> · <code>.mute</code></td><td>글자 색(빨강 · 초록 · 주황 · 회색)</td></tr><tr><td><code>.sm</code> · <code>.serif</code></td><td>작은 글 · 명조 글꼴</td></tr><tr><td><code>.tag-red</code></td><td>빨간 딱지</td></tr><tr><td><code>.box</code></td><td>Box와 같은 상자. 안에 여러 줄을 넣을 때 쓴다</td></tr><tr><td><code>.in</code></td><td>쪽이 열릴 때 아래에서 떠오른다</td></tr><tr><td><code>.d1</code> ~ <code>.d5</code></td><td><code>.in</code>과 함께 써서 나타나는 순서를 늦춘다</td></tr></tbody></table>
+<pre><code class="language-md">&lt;div class="row"&gt;
+&lt;div class="box in"&gt;&lt;b class="red"&gt;1&lt;/b&gt;&lt;b&gt;회원증 등록&lt;/b&gt;&lt;p class="sm mute"&gt;앱에서 회원 번호를 입력합니다&lt;/p&gt;&lt;/div&gt;
+&lt;div class="box in d2"&gt;&lt;b class="red"&gt;2&lt;/b&gt;&lt;b&gt;책 고르기&lt;/b&gt;&lt;p class="sm mute"&gt;한 번에 다섯 권까지 담습니다&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<figure><img src="img/news-steps.jpg" alt="row 안의 box 세 개" loading="lazy"><figcaption>row 안의 box 세 개</figcaption></figure>
+<p>인쇄하거나 운영체제에서 움직임 줄이기를 켜면 애니메이션 없이 완성된 모습이 바로 나온다.</p>
+<h2 id="example">전체 예제</h2>
+<p><a href="examples/news-example.md">news-example.md</a> — 가상의 도서관이 한 해를 결산하는 12쪽 덱. 컴포넌트 네 가지와 표 · 목록이 모두 들어 있다. 저장소 안에서 우클릭 → Open with Slidev.</p>
+</main>
+<footer>Slidev Themes · MIT · <a href="https://github.com/leekh4232/slidev-themes">GitHub</a> · VS Code에서 바로 쓰려면 <a href="https://open-with-slidev.hossam.kr/">Open with Slidev</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>Prism.highlightAll();</script>
+<script src="lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "slidev-theme-news",
+  "version": "1.0.0",
+  "private": true,
+  "description": "뉴스 영상처럼 보이는 발표용 Slidev 테마(흰 바탕, 노란 줄 이름표, 큰 숫자, 아래 검은 자막). 프런트매터 label · caption. 컴포넌트 Num · Box · Bars · Dots. 예시는 sample/ 폴더.",
+  "slidev": { "colorSchema": "light", "defaults": { "canvasWidth": 1280, "aspectRatio": "16/9" } }
+}
