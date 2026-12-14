@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stage 테마 · Slidev Themes</title>
+<meta name="description" content="클릭할 때마다 장면이 한 단계씩 쌓이는 모션 그래픽 Slidev 테마 stage: 어두운 바탕, 가운데 흰 보드, 단계별 제목, 마우스 커서, 픽셀 로봇, 차례로 그려지는 흐름도 · 채팅 · 일정 막대">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="stage 테마 · Slidev Themes">
+<meta property="og:description" content="클릭할 때마다 장면이 한 단계씩 쌓이는 모션 그래픽 Slidev 테마 stage: 어두운 바탕, 가운데 흰 보드, 단계별 제목, 마우스 커서, 픽셀 로봇, 차례로 그려지는 흐름도 · 채팅 · 일정 막대">
+<meta property="og:image" content="https://slidev-themes.hossam.kr/img/stage-flow-3.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="code.css">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "stage 테마 매뉴얼",
+  "description": "미리보기, 설정, 단계로 움직이기, 쪽 프런트매터, 레이아웃, 컴포넌트, 클래스, 녹화하기, 전체 예제.",
+  "url": "https://slidev-themes.hossam.kr/stage.html",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "이광호",
+    "email": "leekh4232@gmail.com"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Slidev Themes · stage",
+    "codeRepository": "https://github.com/leekh4232/slidev-themes"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Slidev Themes",
+    "url": "https://slidev-themes.hossam.kr/"
+  }
+}
+</script>
+</head>
+<body>
+<aside class="sidebar"><a class="brand" href="index.html">Slidev Themes</a><nav class="pages" aria-label="문서"><a href="hossam.html">hossam</a><a href="lab.html">lab</a><a href="jussam.html">jussam</a><a href="editorial.html">editorial</a><a href="news.html">news</a><a href="studio.html">studio</a><a href="stage.html" class="current">stage</a><a href="noel.html">noel</a><a href="mitten.html">mitten</a><a href="https://github.com/leekh4232/slidev-themes">GitHub</a></nav><nav class="toc" aria-label="이 페이지의 목차"><a href="#preview">미리보기</a><a href="#start">시작하기</a><a href="#steps">단계로 움직이기</a><a href="#frontmatter">쪽 프런트매터</a><a href="#layouts">레이아웃</a><a href="#components">컴포넌트</a><a href="#classes">클래스</a><a href="#record">녹화하기</a><a href="#example">전체 예제</a></nav></aside>
+<main>
+<div class="hero"><h1>stage 테마 <span class="badge">영상</span></h1><p>키를 누를 때마다 장면이 한 단계씩 쌓이는 모션 그래픽 테마다. 어두운 바탕 가운데에 흰 보드를 놓고, 위의 제목이 단계마다 바뀌고, 마우스 커서가 미끄러져 가 노드를 누르면 선이 그어지고 작은 카드가 튀어나온다. 보드 안을 확대해 한 곳을 짚을 수도 있고, 왼쪽 아래 픽셀 로봇이 표정으로 맞장구친다. 한 단계에 한 문장씩 녹음하며 넘기면 편집 없이 움직이는 설명 영상이 된다. 목차 사이드바와 밝은 바탕은 없다.</p></div>
+<figure><video src="img/stage-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:8px;display:block"></video><figcaption>키를 누를 때마다 움직이는 모습(예제 덱 3~4쪽)</figcaption></figure>
+<h2 id="preview">미리보기</h2>
+<p>예제 덱(<a href="examples/stage-example.md">stage-example.md</a>)의 쪽들을 마지막 단계에서 찍었다. 그림을 누르면 크게 본다.</p>
+<div class="gallery">
+<figure><a href="img/stage-cover.jpg"><img src="img/stage-cover.jpg" alt="단계마다 바뀌는 큰 제목과 로봇" loading="lazy"></a><figcaption><b>cover</b> 단계마다 바뀌는 큰 제목과 로봇</figcaption></figure>
+<figure><a href="img/stage-chat.jpg"><img src="img/stage-chat.jpg" alt="말풍선이 하나씩 올라오는 채팅" loading="lazy"></a><figcaption><b>Chat</b> 말풍선이 하나씩 올라오는 채팅</figcaption></figure>
+<figure><a href="img/stage-flow-1.jpg"><img src="img/stage-flow-1.jpg" alt="확대해서 한 노드 짚기" loading="lazy"></a><figcaption><b>Flow camera</b> 확대해서 한 노드 짚기</figcaption></figure>
+<figure><a href="img/stage-flow-3.jpg"><img src="img/stage-flow-3.jpg" alt="선이 그어진 흐름도 완성" loading="lazy"></a><figcaption><b>Flow</b> 선이 그어진 흐름도 완성</figcaption></figure>
+<figure><a href="img/stage-org-2.jpg"><img src="img/stage-org-2.jpg" alt="빈칸이 하나씩 채워지는 조직도" loading="lazy"></a><figcaption><b>Flow ghost</b> 빈칸이 하나씩 채워지는 조직도</figcaption></figure>
+<figure><a href="img/stage-org.jpg"><img src="img/stage-org.jpg" alt="조직도 완성과 Stamp" loading="lazy"></a><figcaption><b>Flow v</b> 조직도 완성과 Stamp</figcaption></figure>
+<figure><a href="img/stage-gantt.jpg"><img src="img/stage-gantt.jpg" alt="막대가 자라는 일정표" loading="lazy"></a><figcaption><b>Gantt</b> 막대가 자라는 일정표</figcaption></figure>
+<figure><a href="img/stage-win.jpg"><img src="img/stage-win.jpg" alt="작은 창 두 개와 도장" loading="lazy"></a><figcaption><b>Win · Stamp</b> 작은 창 두 개와 도장</figcaption></figure>
+<figure><a href="img/stage-screen.jpg"><img src="img/stage-screen.jpg" alt="화면 녹화 위에 커서와 도장" loading="lazy"></a><figcaption><b>screen</b> 화면 녹화 위에 커서와 도장</figcaption></figure>
+<figure><a href="img/stage-closing.jpg"><img src="img/stage-closing.jpg" alt="로봇이 웃는 마무리" loading="lazy"></a><figcaption><b>cover</b> 로봇이 웃는 마무리</figcaption></figure>
+</div>
+<h2 id="start">시작하기</h2>
+<p>저장소를 받은 뒤(<code>git clone https://github.com/leekh4232/slidev-themes.git</code>) 프런트매터에 테마 폴더 경로를 적는다. 경로는 md 파일이 있는 폴더 기준이다.</p>
+<pre><code class="language-md">---
+theme: ./slidev-themes/stage
+title: 혼자 하던 카페가 셋이 되자
+layout: cover
+clicks: 1
+head: [&#x27;혼자 다 하던 카페가&#x27;, &#x27;**셋**이 되자 생긴 일&#x27;]
+bot: true
+mood: [&#x27;&#x27;, &#x27;happy&#x27;]
+---</code></pre>
+<p>화면은 16:9, 캔버스 폭 1280이다. 기본 쪽에는 가운데에 <b>1000 × 500 흰 보드</b>가 있고, 보드 안 컴포넌트의 좌표(<code>x</code> · <code>y</code>)는 모두 이 보드의 왼쪽 위를 0으로 한 px이다.</p>
+<h2 id="steps">단계로 움직이기</h2>
+<p>이 테마의 움직임은 모두 Slidev의 <b>클릭 수</b>로 움직인다. 쪽에 들어선 처음이 0단계이고, → 키(또는 클릭)를 누를 때마다 1, 2, 3 단계로 넘어간다. 마지막 단계에서 한 번 더 누르면 다음 쪽으로 간다.</p>
+<ol>
+<li>쪽 프런트매터 <code>clicks</code>에 이 쪽의 단계 수를 적는다. 테마 컴포넌트는 Slidev가 단계 수를 셀 수 없으므로 반드시 적는다.</li>
+<li>값 하나 대신 <b>배열</b>을 주면 단계 번호로 골라 쓴다. <code>head: ['A', 'B', 'C']</code>는 0단계에 A, 1단계에 B, 2단계 이후에 C. 단계가 배열보다 길면 마지막 값을 쓴다.</li>
+<li><code>at</code>은 <b>이 단계부터 보임</b>, <code>until</code>은 <b>이 단계부터 사라짐</b>이다.</li>
+<li>단계가 바뀌면 위치 · 크기 · 색이 부드럽게 옮겨 간다(제목 크로스페이드, 커서 미끄러짐, 선 그리기, 카드 튀어나옴, 화면 확대).</li>
+</ol>
+<pre><code class="language-md">---
+clicks: 3
+head: [&#x27;**주문**: 무엇을 받을지&#x27;, &#x27;**바리스타**: 음료 만들기&#x27;, &#x27;**서빙 · 포장** 나눠 맡기&#x27;, &#x27;**계산**: 마지막 확인&#x27;]
+camera: [&#x27;1&#x27;, &#x27;1.3 30% 50%&#x27;, &#x27;1.1 60% 50%&#x27;, &#x27;1&#x27;]
+---
+
+&lt;Flow :nodes=&quot;[...]&quot; :edges=&quot;[...]&quot; :active=&quot;[&#x27;order&#x27;, &#x27;bar&#x27;, &#x27;serve,pack&#x27;, &#x27;pay&#x27;]&quot; /&gt;
+&lt;Cursor :path=&quot;[[150, 280, true], [370, 280, true], [610, 180, true], [860, 280, true]]&quot; /&gt;</code></pre>
+<div class="two"><figure><img src="img/stage-flow-0.jpg" alt="0단계: 첫 노드와 기획서 카드" loading="lazy"><figcaption>0단계: 첫 노드와 기획서 카드</figcaption></figure>
+<figure><img src="img/stage-flow-1.jpg" alt="1단계: 확대하고 다음 노드로" loading="lazy"><figcaption>1단계: 확대하고 다음 노드로</figcaption></figure></div>
+<div class="two"><figure><img src="img/stage-flow-2.jpg" alt="2단계: 두 갈래로 나뉨" loading="lazy"><figcaption>2단계: 두 갈래로 나뉨</figcaption></figure>
+<figure><img src="img/stage-flow-3.jpg" alt="3단계: 원래 크기로 돌아와 완성" loading="lazy"><figcaption>3단계: 원래 크기로 돌아와 완성</figcaption></figure></div>
+<p>Slidev의 <code>v-click</code>도 그대로 쓸 수 있다. <code>&lt;li v-click="2"&gt;</code>처럼 단계 번호를 적으면 그 단계에 살짝 튀어 오르며 나타난다.</p>
+<h2 id="frontmatter">쪽 프런트매터</h2>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>clicks</code></td><td>이 쪽의 단계 수</td><td><code>3</code></td></tr><tr><td><code>head</code></td><td>위 제목. 글 하나 또는 단계별 배열. <code>**초록**</code> · <code>*주황*</code>으로 강조</td><td><code>['주문이 *밀리면*', '**셋**이 되자']</code></td></tr><tr><td><code>camera</code></td><td>보드 안 화면 확대. <code>배율 가로위치 세로위치</code>를 단계별로. 위치는 확대의 중심</td><td><code>['1', '1.3 30% 50%']</code></td></tr><tr><td><code>bot</code></td><td>왼쪽 아래 픽셀 로봇을 세우고 보드를 오른쪽으로 민다</td><td><code>true</code></td></tr><tr><td><code>mood</code></td><td>로봇 표정. 글 하나 또는 단계별 배열(<a href="#c-bot">Bot</a>)</td><td><code>['', 'dots', 'sweat']</code></td></tr><tr><td><code>botTag</code></td><td>로봇 아래 빨간 이름표</td><td><code>사장</code></td></tr><tr><td><code>board</code></td><td><code>false</code>면 흰 보드 없이 어두운 바탕에 바로 그린다</td><td><code>false</code></td></tr></tbody></table>
+<h2 id="layouts">레이아웃</h2>
+<table><thead><tr><th>레이아웃</th><th>모양</th></tr></thead><tbody><tr><td><code>default</code></td><td>위 단계별 제목 + 가운데 흰 보드(1000 × 500). 본문은 보드 안에 그린다</td></tr><tr><td><code>cover</code></td><td>표지 · 간지 · 마무리. 보드 없이 가운데 큰 제목(64px)과 본문. <code>bot</code>을 쓸 수 있다</td></tr><tr><td><code>screen</code></td><td>화면 녹화가 한 쪽을 가득 채우고 제목을 위에 겹친다. 본문(커서 · 도장)은 화면(1280 × 720) 좌표로 그 위에 겹친다</td></tr></tbody></table>
+<h3 id="l-screen">screen — 화면 녹화</h3>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>clip</code></td><td>영상 경로. 덱 옆 <code>public/</code> 폴더에 두고 <code>/clips/x.mp4</code>처럼 적는다(<code>src</code>는 Slidev가 다른 md를 불러오는 키라서 쓰지 않는다)</td><td>—</td></tr><tr><td><code>start</code> · <code>end</code></td><td>재생 구간(초). 쪽에 들어서면 <code>start</code>부터 재생하고, 넘기면 멈추고 되감는다</td><td>처음부터 끝까지</td></tr><tr><td><code>muted</code></td><td><code>false</code>면 영상 소리를 켠다</td><td>소리 끔</td></tr><tr><td><code>loop</code></td><td><code>false</code>면 한 번만 재생</td><td>반복</td></tr></tbody></table>
+<pre><code class="language-md">---
+layout: screen
+clip: /clips/studio-demo.mp4
+start: 0
+end: 6
+clicks: 1
+head: [&#x27;실제 주문 화면에서 **확인**해 보면&#x27;, &#x27;대기 줄이 *이렇게* 움직입니다&#x27;]
+---
+
+&lt;Cursor :path=&quot;[[1100, 600], [640, 380, true]]&quot; /&gt;
+&lt;Stamp :at=&quot;1&quot; :x=&quot;560&quot; :y=&quot;300&quot;&gt;여기가 병목&lt;/Stamp&gt;</code></pre>
+<figure><img src="img/stage-screen.jpg" alt="screen 레이아웃 위에 Cursor와 Stamp" loading="lazy"><figcaption>screen 레이아웃 위에 Cursor와 Stamp</figcaption></figure>
+<h2 id="components">컴포넌트</h2>
+<h3 id="c-flow">Flow — 흐름도 · 조직도</h3>
+<p>노드는 <code>at</code> 단계에 튀어나오고, 선은 두 노드가 모두 보이는 단계에 시작점에서 끝점으로 그어진다. <code>active</code>로 단계마다 초록으로 켤 노드를 고른다.</p>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>nodes</code></td><td>노드 목록. <code>{{ id, x, y, label, sub, at, icon, tag, w, h, ghost }}</code>. x · y는 노드 가운데. icon은 <code>user</code> · <code>bot</code> · <code>none</code>, tag는 오른쪽 위 노란 딱지, ghost는 나타나기 전에 점선 빈칸을 그려 둔다</td><td>w 170 · h 72 · icon user</td></tr><tr><td><code>edges</code></td><td><code>[시작 id, 끝 id, 모양, 단계]</code>. 모양 <code>h</code>(옆으로 굽은 선) · <code>v</code>(위에서 아래로 꺾인 선, 조직도) · <code>line</code>(곧은 선) · <code>both</code>(위아래 노란 양쪽 화살표)</td><td>모양 h · 두 노드가 보일 때</td></tr><tr><td><code>active</code></td><td>단계별로 켤 노드 id. 여러 개는 쉼표로 <code>'fe,be'</code></td><td>—</td></tr><tr><td><code>pops</code></td><td>노드 옆에 튀어나오는 작은 그림 <code>{{ near, at, until, kind, text, dx, dy }}</code>. kind <code>doc</code>(문서) · <code>code</code>(코드) · <code>check</code>(체크리스트) · <code>ui</code>(화면 셋) · <code>text</code>(글)</td><td>—</td></tr><tr><td><code>width</code> · <code>height</code></td><td>그리는 영역 크기</td><td>1000 · 500</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Flow
+  :nodes=&quot;[
+    { id: &#x27;boss&#x27;, x: 500, y: 100, label: &#x27;사장&#x27;, sub: &#x27;전체 총괄&#x27;, tag: &#x27;총괄&#x27;, icon: &#x27;bot&#x27; },
+    { id: &#x27;a&#x27;, x: 170, y: 340, label: &#x27;주문&#x27;, at: 1, ghost: true, icon: &#x27;bot&#x27; },
+    { id: &#x27;b&#x27;, x: 390, y: 340, label: &#x27;바리스타&#x27;, at: 2, ghost: true, icon: &#x27;bot&#x27; },
+  ]&quot;
+  :edges=&quot;[[&#x27;boss&#x27;, &#x27;a&#x27;, &#x27;v&#x27;], [&#x27;boss&#x27;, &#x27;b&#x27;, &#x27;v&#x27;]]&quot;
+  :active=&quot;[&#x27;boss&#x27;, &#x27;a&#x27;, &#x27;b&#x27;, &#x27;boss&#x27;]&quot; /&gt;</code></pre>
+<div class="two"><figure><img src="img/stage-org-2.jpg" alt="ghost 빈칸이 차례로 채워짐" loading="lazy"><figcaption>ghost 빈칸이 차례로 채워짐</figcaption></figure>
+<figure><img src="img/stage-org.jpg" alt="v 모양 선의 조직도" loading="lazy"><figcaption>v 모양 선의 조직도</figcaption></figure></div>
+<h3 id="c-cursor">Cursor — 마우스 커서</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>[x, y, 누름]</code>의 단계별 배열. 누름이 <code>true</code>면 도착한 뒤 초록 물결을 그린다. 좌표는 보드 기준 px(<code>screen</code>에서는 화면 기준)</td><td>—</td></tr><tr><td><code>hide</code></td><td>이 단계부터 숨김</td><td>—</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Cursor :path=&quot;[[820, 420], [180, 150, true], [520, 160, true]]&quot; /&gt;</code></pre>
+<p>커서는 <code>camera</code> 확대를 함께 받는다. 확대한 단계에서는 확대 전 좌표로 적으면 된다.</p>
+<h3 id="c-chat">Chat — 채팅 창</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>msgs</code></td><td><code>[누가, 글, 나타나는 단계, 사라지는 단계]</code>. 누가 <code>me</code>(오른쪽 검은 말풍선) · <code>ai</code>(왼쪽 회색). 글 <code>...</code>은 입력 중 점 세 개</td><td>—</td></tr><tr><td><code>title</code> · <code>right</code></td><td>머리 제목과 오른쪽 작은 딱지. <code>:right</code>에 <code>$clicks</code>를 쓰면 단계마다 바꿀 수 있다</td><td>AI 에이전트</td></tr><tr><td><code>bar</code></td><td>머리 아래 주황 진행 막대(%). 단계별 배열 가능</td><td>—</td></tr><tr><td><code>input</code></td><td>아래 입력 칸 글</td><td>메시지 입력</td></tr><tr><td>슬롯</td><td>오른쪽 칸(미리보기 · 목록). 비우면 채팅만 넓게</td><td>—</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Chat title=&quot;주문 메신저&quot; :right=&quot;&#x27;대기 &#x27; + [3, 7, 12][$clicks] + &#x27;건&#x27;&quot; :bar=&quot;[20, 45, 80]&quot; :msgs=&quot;[
+  [&#x27;me&#x27;, &#x27;아이스 아메리카노 2잔이요&#x27;, 0],
+  [&#x27;ai&#x27;, &#x27;...&#x27;, 1, 2],
+  [&#x27;ai&#x27;, &#x27;죄송해요, 다시 만들게요&#x27;, 2],
+]&quot;&gt;
+&lt;Win title=&quot;주문 대기&quot;&gt;…&lt;/Win&gt;
+&lt;/Chat&gt;</code></pre>
+<figure><img src="img/stage-chat.jpg" alt="Chat과 오른쪽 칸, 빨간 Stamp" loading="lazy"><figcaption>Chat과 오른쪽 칸, 빨간 Stamp</figcaption></figure>
+<h3 id="c-gantt">Gantt — 일정 막대</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>rows</code></td><td><code>[줄 이름, 막대 목록]</code>. 막대는 <code>[시작 %, 끝 %, 글, 색, 나타나는 단계]</code>. 색 <code>grn</code> · <code>soft</code> · <code>red</code> · <code>gray</code></td><td>—</td></tr><tr><td><code>title</code> · <code>legend</code></td><td>제목과 옆 딱지 <code>[[글, 색], …]</code></td><td>—</td></tr><tr><td><code>now</code></td><td>노란 세로 기준선(%). 단계별 배열이면 옮겨 간다</td><td>—</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Gantt title=&quot;하루 일정&quot; :now=&quot;[18, 45, 72]&quot; :rows=&quot;[
+  [&#x27;주문&#x27;, [[0, 28, &#x27;오픈 준비&#x27;, &#x27;soft&#x27;, 0], [30, 98, &#x27;주문 받기&#x27;, &#x27;grn&#x27;, 1]]],
+  [&#x27;계산&#x27;, [[30, 70, &#x27;계산&#x27;, &#x27;red&#x27;, 2]]],
+]&quot; /&gt;</code></pre>
+<figure><img src="img/stage-gantt.jpg" alt="Gantt와 Stamp" loading="lazy"><figcaption>Gantt와 Stamp</figcaption></figure>
+<h3 id="c-win">Win — 작은 창</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>title</code> · <code>sub</code> · <code>right</code></td><td>머리 제목 · 옆 작은 설명 · 오른쪽 작은 글</td><td>—</td></tr><tr><td><code>dot</code></td><td>제목 앞 초록 점</td><td>끔</td></tr><tr><td><code>at</code> · <code>until</code></td><td>나타나고 사라지는 단계</td><td>0</td></tr><tr><td><code>x</code> · <code>y</code> · <code>w</code></td><td>보드 기준 자리와 폭. x를 주면 그 자리에 떠 있고, 안 주면 제자리에 놓인다</td><td>—</td></tr><tr><td><code>dark</code></td><td>어두운 창</td><td>끔</td></tr></tbody></table>
+<h3 id="c-stamp">Stamp — 도장</h3>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>at</code> · <code>until</code></td><td>튀어나오고 사라지는 단계</td><td>0</td></tr><tr><td><code>x</code> · <code>y</code></td><td>보드 기준 왼쪽 위 px</td><td>—</td></tr><tr><td><code>rot</code></td><td>기울기(도)</td><td>-6</td></tr><tr><td><code>kind</code></td><td><code>grn</code>(✓) · <code>red</code>(✕)</td><td>grn</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Win title=&quot;혼자 할 때&quot; :x=&quot;60&quot; :y=&quot;70&quot; :w=&quot;420&quot;&gt;&lt;div class=&quot;big r&quot;&gt;12건&lt;/div&gt;&lt;/Win&gt;
+&lt;Win title=&quot;셋이 나눠서&quot; :at=&quot;1&quot; :x=&quot;520&quot; :y=&quot;70&quot; :w=&quot;420&quot;&gt;&lt;div class=&quot;big g&quot;&gt;3건&lt;/div&gt;&lt;/Win&gt;
+&lt;Stamp :at=&quot;2&quot; :x=&quot;400&quot; :y=&quot;330&quot; :rot=&quot;-4&quot;&gt;실수 1/4&lt;/Stamp&gt;</code></pre>
+<figure><img src="img/stage-win.jpg" alt="Win 두 개와 Stamp" loading="lazy"><figcaption>Win 두 개와 Stamp</figcaption></figure>
+<h3 id="c-bot">Bot — 픽셀 로봇</h3>
+<p>보통은 프런트매터 <code>bot</code> · <code>mood</code> · <code>botTag</code>로 쓰고, 본문 안 원하는 자리에 둘 때 컴포넌트로 쓴다.</p>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>mood</code></td><td>표정. 글 하나 또는 단계별 배열. <code>''</code> 보통 · <code>dots</code> 생각 중(…) · <code>sweat</code> 진땀 · <code>alert</code> 놀람(!) · <code>happy</code> 웃음 · <code>sad</code> 시무룩 · <code>talk</code> 입을 움직임</td><td>보통</td></tr><tr><td><code>tag</code></td><td>아래 빨간 이름표</td><td>—</td></tr><tr><td><code>size</code></td><td>칸 하나의 px</td><td>7</td></tr></tbody></table>
+<h3 id="c-clip">Clip — 동영상</h3>
+<p>보드 안에 영상 칸을 넣는다. 그 쪽이 화면에 나오면 <code>start</code>초부터 재생하고 넘기면 멈춘다. 프롭 <code>src</code>(덱 옆 <code>public/</code> 기준 경로) · <code>start</code> · <code>end</code> · <code>muted</code>(기본 소리 끔) · <code>loop</code>(기본 반복) · <code>contain</code>.</p>
+<h2 id="classes">클래스</h2>
+<table><thead><tr><th>클래스</th><th>뜻</th></tr></thead><tbody><tr><td><code>.g</code> · <code>.r</code></td><td>보드 안 초록 · 주황 글자</td></tr><tr><td><code>.big</code></td><td>큰 숫자(56px)</td></tr><tr><td><code>.sm</code></td><td>작은 회색 글</td></tr><tr><td><code>.center</code></td><td>보드 한가운데에 세로로 모아 놓기</td></tr><tr><td><code>.pad</code></td><td>보드 안쪽 여백(26px 30px)</td></tr><tr><td><code>.mute</code></td><td>흐린 글(표지 본문)</td></tr></tbody></table>
+<p>인쇄 · 내보내기를 하거나 운영체제에서 움직임 줄이기를 켜면 애니메이션 없이 그 단계의 모습이 바로 나온다. 특정 단계는 주소 끝에 <code>?clicks=2</code>를 붙여 바로 열 수 있다.</p>
+<h2 id="record">녹화하기</h2>
+<ol>
+<li>쪽마다 단계 하나에 한 문장씩 대본을 쓴다. <code>head</code> 배열과 대본 문장 수를 맞추면 편하다.</li>
+<li>Slidev를 열고(<code>npx slidev slides.md</code>) 발표자 화면(<code>/presenter</code>)을 다른 모니터에 띄운다. 쪽 아래 <code>&lt;!-- 메모 --&gt;</code>가 발표자 화면에 보인다.</li>
+<li>OBS 같은 화면 녹화 프로그램으로 발표 화면과 마이크를 함께 녹화하며, 한 문장을 말하기 직전에 → 키를 누른다. 움직임이 1초 안에 끝나므로 말과 화면이 맞는다.</li>
+<li>틀린 곳은 그 쪽만 처음 단계부터 다시 녹화해 바꿔 끼운다.</li>
+</ol>
+<h2 id="example">전체 예제</h2>
+<p><a href="examples/stage-example.md">stage-example.md</a> — 가상의 동네 카페가 역할을 나누는 이야기 8쪽. 레이아웃 세 가지와 컴포넌트 여덟 가지가 모두 들어 있다. 예제 영상은 <code>examples/public/clips/</code>에 있다. 저장소 안에서 우클릭 → Open with Slidev.</p>
+</main>
+<footer>Slidev Themes · MIT · <a href="https://github.com/leekh4232/slidev-themes">GitHub</a> · VS Code에서 바로 쓰려면 <a href="https://open-with-slidev.hossam.kr/">Open with Slidev</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>Prism.highlightAll();</script>
+<script src="lightbox.js"></script>
+</body>
+</html>

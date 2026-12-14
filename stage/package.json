@@ -1,0 +1,16 @@
+{
+  "name": "slidev-theme-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "클릭할 때마다 장면이 한 단계씩 쌓이는 모션 그래픽 Slidev 테마(어두운 바탕 · 가운데 흰 보드 · 단계별 제목 · 마우스 커서 · 픽셀 로봇 · 노드와 선이 차례로 그려지는 흐름도 · 채팅 · 일정 막대). 영상 녹화용. 쪽 프런트매터 clicks · head · camera · bot · mood. 레이아웃 cover · default · screen. 컴포넌트 Flow · Chat · Gantt · Cursor · Bot · Stamp · Win · Clip.",
+  "keywords": ["slidev-theme", "slidev"],
+  "slidev": {
+    "colorSchema": "dark",
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "transition": "fade",
+      "fonts": { "sans": "Pretendard Variable", "mono": "JetBrains Mono", "local": "Pretendard Variable, Pretendard" }
+    }
+  }
+}

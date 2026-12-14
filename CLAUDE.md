@@ -1,6 +1,6 @@
 # Slidev Themes 작업 지침
 
-Slidev 테마 일곱 가지를 담은 저장소입니다: `hossam`(코딩 강의용, 직각 상자) · `lab`(LAB 실습용, hossam 사이드바 + 옅은 색 면 · 문제 상자, `palette: teal`) · `jussam`(특강·발표용, 검정 바탕 메시 그라디언트 · 둥근 카드 · 차트 컴포넌트) · `editorial`(보고서 발표용 편집 디자인 · 인포그래픽 컴포넌트) · `news`(뉴스 영상풍 발표용, 이름표 · 자막) · `noel` · `mitten`(jussam 바탕의 시즌 테마). `news`를 뺀 여섯 테마는 덱 헤더의 `sidebar: true | false`로 목차 사이드바를 켜고 끕니다. 사용자는 이 저장소를 받아 덱 프런트매터에 테마 폴더 경로(`theme: ./slidev-themes/hossam` 등)를 적어 씁니다.
+Slidev 테마 아홉 가지를 담은 저장소입니다: `hossam`(코딩 강의용, 직각 상자) · `lab`(LAB 실습용, hossam 사이드바 + 옅은 색 면 · 문제 상자, `palette: teal`) · `jussam`(특강·발표용, 검정 바탕 메시 그라디언트 · 둥근 카드 · 차트 컴포넌트) · `editorial`(보고서 발표용 편집 디자인 · 인포그래픽 컴포넌트) · `news`(뉴스 영상풍 발표용, 이름표 · 자막) · `studio`(영상 녹화용, 다크 카드 · 동영상 클립 · 진행자 캐릭터) · `stage`(클릭 단계마다 장면이 쌓이는 모션 그래픽, 흰 보드 · 커서 · 흐름도 · 픽셀 로봇) · `noel` · `mitten`(jussam 바탕의 시즌 테마). `news` · `studio` · `stage`를 뺀 여섯 테마는 덱 헤더의 `sidebar: true | false`로 목차 사이드바를 켜고 끕니다. 사용자는 이 저장소를 받아 덱 프런트매터에 테마 폴더 경로(`theme: ./slidev-themes/hossam` 등)를 적어 씁니다.
 
 VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마를 내려받지 않고, 경로로 적힌 테마를 그대로 Slidev에 넘깁니다. `main`에 push한 내용은 사용자가 `git pull`할 때 반영됩니다.
 
@@ -21,13 +21,15 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 | `jussam/` | 테마 본체 (구조는 hossam과 같음). CSS는 `styles/jussam.css`(`html.jussam` 아래, `:where()`) · 공통 토큰 `styles/shared.css`. 발표 컴포넌트(Card · Hero · Agenda · 차트 …)가 더 있고, `Stat`(n/value) · `Timeline`(events/li)은 프롭에 따라 두 모양을 그립니다 |
 | `editorial/` | 보고서 발표 테마. `html.editorial` 아래. 레이아웃 blocks, 인포그래픽 컴포넌트 15종(차트는 등장 애니메이션). `feedback-viz-followup` 스킬이 씁니다 |
 | `news/` | 뉴스 영상풍 발표 테마. `.slidev-layout.news` 아래(`styles/news.css`). 쪽 프런트매터 `label`(이름표) · `caption`(자막), 컴포넌트 Num · Box · Bars · Dots. 사이드바 · 원고 보기 · 넘침 표시 · 어두운 바탕이 없어 공통 기능을 고칠 때 대상이 아님. `news/sample/`은 개인 보관용 덱이라 `.gitignore`로 뺌 |
+| `studio/` | 영상 녹화용 다크 카드 테마. `.slidev-layout.studio` 아래(`styles/studio.css`). 레이아웃 cover · default · video, 쪽 프런트매터 `series` · `part` · `label` · `badge`(상단 바) · `host` · `hostSrc` · `hostName` · `talk`(진행자 칸), 컴포넌트 Card · Stat · Bars · Clip(쪽이 보일 때만 재생, `@slidev/client`의 useNav · useSlideContext) · Host(기본 캐릭터는 SVG) · Chip. 사이드바 · 원고 보기 · 넘침 표시 · 밝은 바탕이 없어 공통 기능을 고칠 때 대상이 아님. 예제 영상은 `docs/examples/public/clips/`(덱 옆 `public/`만 빌드에 복사됨) |
+| `stage/` | 모션 그래픽 테마. `.slidev-layout.stage` 아래(`styles/stage.css`). 모든 움직임을 Slidev 클릭 수(`$clicks`)로 움직이고, 도우미는 `stage/step.ts`(`useStep`: 배열 값을 단계로 고르기 · `at`/`until`, `mark`: 제목의 `**초록**` `*주황*`). 쪽 프런트매터 `clicks`(테마 컴포넌트는 Slidev가 셀 수 없어 반드시 적음) · `head` · `camera` · `bot` · `mood` · `botTag` · `board`. 레이아웃 cover · default(흰 보드 1000×500, 좌표는 보드 기준 px) · screen(영상 키는 `clip`. `src`는 Slidev의 md 불러오기 키라 쓰면 쪽이 사라짐). 컴포넌트 Flow · Chat · Gantt · Cursor · Bot · Stamp · Win · Clip. 로봇 CSS 클래스가 `.bot`이므로 다른 요소에 `bot` 클래스를 붙이지 않음. 매뉴얼 머리의 움직이는 모습은 `docs/img/stage-demo.mp4`. 사이드바 · 원고 보기 · 넘침 표시 · 밝은 바탕이 없어 공통 기능을 고칠 때 대상이 아님 |
 | `noel/` · `mitten/` | jussam 사본을 바탕으로 한 시즌 테마. 색 · 장식은 `styles/noel-skin.css` · `styles/mitten-skin.css`. mitten은 `place` · `photos` 레이아웃이 더 있음 |
 | `docs/index.html` | 소개 페이지 https://slidev-themes.hossam.kr (`docs/CNAME`). 라이트, 한 페이지. 테마 고르기 표와 테마별 미리보기 썸네일 |
 | `docs/llms.txt` · `docs/robots.txt` · `docs/sitemap.xml` | AI · 크롤러용. `llms.txt`는 사이트 요약(마크다운)과 문서 링크. 각 html `<head>`에는 JSON-LD 구조화 데이터와 `llms.txt` 링크가 있습니다 |
 | `docs/<테마>.html` | 테마 매뉴얼(미리보기 · 설정 · 사이드바 · 글쓰기 · 레이아웃 · 컴포넌트). 맨 위 `#preview`에 쪽 모양 미리보기 격자(`.gallery`). 스타일은 `docs/manual.css`(라이트, 왼쪽 사이드바에 문서 링크와 목차). 코드 블록은 Prism.js로 칠하고 색은 `docs/code.css`(html 공통) |
 | `docs/lightbox.js` | 매뉴얼 미리보기 격자(`.gallery`)의 그림을 누르면 jpg로 이동하지 않고 그 자리에서 크게 띄움(← → 앞뒤, Esc · 바깥 누르기로 닫기). 스타일은 `docs/manual.css` 끝. 매뉴얼 html마다 `</body>` 앞에서 불러오므로 새 매뉴얼을 만들 때도 넣습니다 |
 | `docs/img/` | 매뉴얼과 소개 페이지의 화면 캡처 (960×540 jpg, `<테마>-<이름>.jpg`. hossam의 옛 캡처는 `lecture-*`). Open with Slidev 소개 페이지도 여기 그림을 씁니다 |
-| `docs/examples/` | 예제 덱 `lecture-example.md`(hossam) · `lab-example.md` · `lab-teal-example.md` · `jussam-example.md` · `editorial-example.md` · `news-example.md` · `noel-example.md` · `mitten-example.md`. 예제 그림은 `img/` |
+| `docs/examples/` | 예제 덱 `lecture-example.md`(hossam) · `lab-example.md` · `lab-teal-example.md` · `jussam-example.md` · `editorial-example.md` · `news-example.md` · `studio-example.md` · `stage-example.md` · `noel-example.md` · `mitten-example.md`. 예제 그림은 `img/`, 예제 영상은 `public/clips/` |
 | `tools/capture.py` | 빌드한 예제 덱에서 미리보기 그림을 찍는 도구(사용법은 파일 머리 주석) |
 | `README.md` | 배지, 테마 고르기 표, 쓰는 법, 예제 덱, 폴더 구조 |
 
@@ -46,7 +48,7 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 push 전에 반드시 확인합니다. 예제 덱은 프런트매터에 `theme: ../../hossam`처럼 이 저장소의 테마 폴더를 경로로 적어 두었으므로, 빌드하면 고친 테마가 그대로 쓰입니다. `--theme` 플래그는 쓰지 않습니다(프런트매터의 테마가 우선해 플래그가 무시됩니다). 고친 테마의 예제 덱을 빌드하고, 공통 기능을 고쳤으면 모든 예제 덱을 빌드합니다.
 
 ```sh
-for f in lecture lab lab-teal jussam editorial news noel mitten; do
+for f in lecture lab lab-teal jussam editorial news studio stage noel mitten; do
   npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/$f-example.md --out /tmp/$f-dist
 done
 python3 tools/capture.py /tmp/lab-dist /tmp/lab-check "1:cover,2:section"   # 넘친 쪽은 ⚠ 내용 넘침 으로 알려 줌
