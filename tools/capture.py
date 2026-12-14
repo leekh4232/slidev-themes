@@ -1,7 +1,7 @@
 """빌드한 예제 덱에서 매뉴얼용 미리보기(960×540 jpg)를 찍는다.
 
 사용법:
-  python3 tools/capture.py <빌드 폴더> <저장 접두어> <쪽:이름,...> [--mode dark|light]
+  python3 tools/capture.py <빌드 폴더> <저장 접두어> <쪽:이름,...> [--mode dark|light] [--sidebar] [--anim]
 
 예:
   npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/lab-example.md --out /tmp/lab-dist
@@ -9,6 +9,7 @@
 
 - 빌드 폴더를 루트로 띄운다(하위 경로로 열면 자원 경로가 깨져 빈 화면이 나온다)
 - 사이드바는 접고 ☰ 버튼은 숨겨 슬라이드만 찍는다(--sidebar 를 주면 펼친 채 찍는다). 애니메이션을 꺼서 클릭 단계(v-click)가 모두 보인 상태로 찍는다
+- --anim 을 주면 애니메이션을 켠 채 찍는다. onair 처럼 단계마다 달라지는 쪽은 쪽 번호에 ?clicks= 를 붙여 그 단계를 찍는다("4?clicks=2:flow-2")
 - 저장 이름: <저장 접두어>-<이름>.jpg
 """
 import argparse
@@ -46,8 +47,10 @@ def serve(root: str) -> tuple[socketserver.TCPServer, int]:
                 self.path = "/index.html"
             return super().send_head()
 
-    class Server(socketserver.TCPServer):
+    # 동영상이 있는 덱은 영상 연결이 열린 채 남으므로 한 번에 여러 연결을 받아야 다음 쪽이 열린다
+    class Server(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
+        daemon_threads = True
 
     httpd = Server(("127.0.0.1", 0), Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -61,6 +64,7 @@ def main() -> None:
     ap.add_argument("shots", help="쪽:이름 을 쉼표로 이은 목록")
     ap.add_argument("--mode", choices=["dark", "light"], default="dark")
     ap.add_argument("--sidebar", action="store_true", help="목차 사이드바를 펼친 채 찍는다")
+    ap.add_argument("--anim", action="store_true", help="애니메이션을 켠 채 찍는다(?clicks= 로 단계를 고를 때)")
     a = ap.parse_args()
 
     httpd, port = serve(a.dist)
@@ -71,6 +75,8 @@ def main() -> None:
         ctx.add_init_script(INIT)
         if a.sidebar:
             ctx.add_init_script("try { localStorage.setItem('pyai-sidebar-open', '1') } catch (e) {}")
+        if a.anim:
+            ctx.add_init_script("try { localStorage.setItem('pyai-anim', '1') } catch (e) {}")
         page = ctx.new_page()
         for item in a.shots.split(","):
             no, name = item.strip().split(":")
