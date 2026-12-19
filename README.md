@@ -32,6 +32,15 @@
 
 `hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://slidev-themes.hossam.kr/hossam.html)에 있습니다.
 
+hossam에 더 들어 있는 것
+
+- 무대 쪽(`layout: stage`): 조명 바탕 · 가는 격자 위에 그림 하나와 큰 글 한 줄을 둠. `title` 앞 번호는 딱지로, `mascot`(포즈, 배열이면 단계별) · `who`로 오른쪽 아래 캐릭터
+- 개념 설명 컴포넌트: Punch(한 방 문장) · Strike(오해에 X 긋고 바로잡기) · Versus(굵은 막대 길이 비교) · Quote(큰 인용) · DoDont(✕ · ✓ 두 칸) · Pick(후보 중 하나 고르기)
+- 그림 컴포넌트: Mascot(claude · codex · genai · user 캐릭터, 포즈 idle · wave · think · work · done) · Glyph(folder · file · terminal · chat) · AgentLoop(목표 → 계획 → 실행 → 확인 반복 도식)
+- onair 컴포넌트 사본(hossam 색 · 직각): Card · Bars · Clip · Host · Chat · Cursor · Stamp · Win · Gantt · Bot · OnairChip · OnairFlow · OnairStat, 동영상 쪽 `layout: video`
+- Prompt 안의 코드 펜스는 어두운 상자 하나로 묶어 고정폭 글꼴로 보임
+- ← 키는 클릭 단계를 되돌리지 않고 바로 이전 쪽으로 감
+
 ![hossam 표지와 목차 사이드바](docs/img/lecture-cover.jpg)
 
 `jussam`은 특강·발표용 테마입니다. 처음 열면 검정 바탕이고 d 키로 밝게 바꿉니다. 메시 그라디언트 표지 · 파트별 시그니처 색(`part: 1~4`) · 둥근 카드(12px)와 그림자가 특징이고, 카드(Card) · 큰 숫자(Stat `n`) · 히어로(Hero) · 목차(Agenda · NumList · Item) · 전후 비교(BeforeAfter · Side) · 맺음말(Kicker) · 차트(Gauge · Slope · Meter · HBar · Bars · Funnel · Branch · Mul · Formula · 날짜 축 Timeline `events`) · 단계 로드맵(Roadmap) · 좌표 흐름도(NodeMap) · 시대 영역도(Eras) · 그림 채우기(Figure, 흰 받침 `paper`) 컴포넌트가 있습니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시 · 쪽 번호, 카드형 · 웹진형 · 인포그래픽 레이아웃, Callout · Prompt · Output · Steps · Tile · Core · Chip 같은 기본 컴포넌트는 hossam과 같은 방식으로 들어 있습니다. 자세한 내용은 [jussam 사용법](https://slidev-themes.hossam.kr/jussam.html)에 있습니다.
@@ -96,7 +105,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
-hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · setup/ · styles/(lecture.css · shared.css) · deck.ts · global-top.vue · package.json
+hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/ · setup/(shiki · unocss · shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · step.ts · accent.ts · deck.ts · global-top.vue · package.json
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem …) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · styles/(jussam.css · shared.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/

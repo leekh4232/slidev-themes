@@ -1,0 +1,23 @@
+<!-- 무대 쪽. 쪽 전체에 위가 밝고 아래로 어두워지는 조명 바탕과, 가운데만 보이는 가는 격자를 깐다. 내용은 가운데에 크게 둔다.
+  title: 쪽 제목. 왼쪽 위에 작게 둔다(목차에도 쓰임). 앞의 번호(「#01.」·「1.」)는 떼어 검은 딱지로 보인다 · mascot: 오른쪽 아래 캐릭터 포즈(Mascot 의 pose, 배열이면 단계별) · who: 그 캐릭터(claude · codex · genai · user) -->
+<script setup>
+import { computed } from 'vue'
+import { useSlideContext } from '@slidev/client'
+import { useDeckOptions } from '../deck'
+defineProps({ mascot: [String, Array], who: { type: String, default: 'claude' } })
+useDeckOptions()
+const { $frontmatter: fm } = useSlideContext()
+// 「#01. 제목」 → 딱지 「#01」 + 「제목」. 번호가 없으면 딱지 없이 제목만
+const head = computed(() => {
+  const m = String(fm.title ?? '').match(/^(#?\d+)\.\s+(.*)$/)
+  return m ? { num: m[1], text: m[2] } : { num: '', text: fm.title }
+})
+</script>
+
+<template>
+  <div class="slidev-layout stage">
+    <div v-if="fm.title" class="stage-title"><b v-if="head.num">{{ head.num }}</b>{{ head.text }}</div>
+    <slot />
+    <Mascot v-if="mascot" class="stage-mascot" :pose="mascot" :who="who" :size="170" />
+  </div>
+</template>

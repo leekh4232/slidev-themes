@@ -102,7 +102,39 @@ function markTerminal() {
     if (next?.nodeType === Node.TEXT_NODE && next.textContent === '\n') next.remove()
   }
 }
-function markAll() { markPlaceholders(); markTerminal() }
+// 프롬프트 안의 코드 펜스(``` … ```) 줄에 표시를 붙이고, 펜스 안의 코드 줄을 한 상자(span.codebox)로 묶는다.
+// 배경을 줄마다가 아니라 상자 하나로 칠해 줄 사이에 틈이 생기지 않게 한다.
+// 상자는 블록이라 앞뒤의 줄바꿈 글자가 빈 줄이 되므로 지운다(innerText 가 블록 앞뒤에 줄바꿈을 넣어 복사 결과는 같다).
+function markCode() {
+  if (kind.value !== 'prompt' || !box.value) return
+  let inside = false
+  let run: Element[] = []
+  const wrap = () => {
+    const [first, last] = [run[0], run[run.length - 1]]
+    run = []
+    if (!first || first.parentElement?.classList.contains('codebox')) return
+    const isNl = (n: Node | null) => n?.nodeType === Node.TEXT_NODE && n.textContent === '\n'
+    if (isNl(first.previousSibling)) first.previousSibling!.remove()
+    if (isNl(last.nextSibling)) last.nextSibling!.remove()
+    const cb = document.createElement('span')
+    cb.className = 'codebox'
+    first.before(cb)
+    for (let n: Node | null = first; n;) {
+      const next: Node | null = n === last ? null : n.nextSibling
+      cb.append(n)
+      n = next
+    }
+  }
+  for (const line of box.value.querySelectorAll('.line')) {
+    const fence = /^\s*```/.test(line.textContent ?? '')
+    line.classList.toggle('fence', fence)
+    line.classList.toggle('code', inside && !fence)
+    if (inside && !fence) run.push(line)
+    if (fence) { wrap(); inside = !inside }
+  }
+  wrap()
+}
+function markAll() { markCode(); markPlaceholders(); markTerminal() }
 onMounted(markAll)
 onUpdated(markAll)
 </script>
@@ -160,6 +192,12 @@ onUpdated(markAll)
 .prompt-body :deep(span[style*="#ADDCFF" i]) { color: var(--ok) !important; }
 .prompt-body :deep(span[style*="#FFB757" i]) { color: var(--warn) !important; }
 .prompt-body :deep(span[style*="#BDC4CC" i]) { color: var(--muted) !important; }
+/* 프롬프트 안의 소스코드: 어두운 상자 하나 위에 고정폭 글꼴과 문법 강조 색(Shiki 의 어두운 바탕용 색 그대로) */
+.prompt-body :deep(.codebox) { display: block; padding: 0 0.7em; background: #0f1830; orphans: 1; widows: 1; }
+.prompt-body :deep(.codebox .line) { font-family: "JetBrains Mono", Consolas, "Apple SD Gothic Neo", monospace !important; font-size: 0.86rem; line-height: 1.5; color: #e6edf3 !important; font-variant-ligatures: none; }
+.callout.small .prompt-body :deep(.codebox .line) { font-size: 0.74rem; }
+.prompt-body :deep(.codebox .line span) { color: var(--shiki-dark, #e6edf3) !important; }
+.prompt-body :deep(.codebox .line span.ph) { color: #ffd866 !important; }
 
 /* 출력(kind="output"): 어두운 바탕, 왼쪽 위에 떠 있는 라벨, 고정폭 글꼴 */
 .callout.output { border-left-width: 4px; padding: 1.5rem 1rem 0.8rem; margin: 0.4rem 0; }
