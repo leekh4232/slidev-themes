@@ -5,7 +5,6 @@
 ![theme jussam](https://img.shields.io/badge/theme-jussam-007cf0)
 ![theme lab](https://img.shields.io/badge/theme-lab-2f6bf2)
 ![theme editorial](https://img.shields.io/badge/theme-editorial-1f4e9e)
-![theme news](https://img.shields.io/badge/theme-news-b98900)
 ![theme onair](https://img.shields.io/badge/theme-onair-17a865)
 ![theme noel](https://img.shields.io/badge/theme-noel-1f6b45)
 ![theme mitten](https://img.shields.io/badge/theme-mitten-c2416b)
@@ -16,7 +15,7 @@
 
 🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
 
-[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 여덟 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -24,7 +23,6 @@
 | `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://slidev-themes.hossam.kr/lab.html) |
 | `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://slidev-themes.hossam.kr/jussam.html) |
 | `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://slidev-themes.hossam.kr/editorial.html) |
-| `news` | 발표 | 한 쪽에 숫자 하나씩 보여 주는 짧은 발표. 뉴스 영상 같은 자막 | [news.html](https://slidev-themes.hossam.kr/news.html) |
 | `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://slidev-themes.hossam.kr/onair.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 컴포넌트 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
 | `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 장소(place) · 사진(photos) 레이아웃 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
@@ -56,10 +54,6 @@ hossam에 더 들어 있는 것
 `editorial`은 보고서 · 평가 자료처럼 숫자와 근거를 차분하게 보여 주는 발표용 테마입니다. 연세블루 색면과 금색 가는 선, 굵은 제목과 가는 큰 번호를 대비시킨 편집 디자인이고 상자는 모두 직각입니다. 표지 · 간지 · 블록형(blocks) 레이아웃과, 배열만 넘기면 그려지는 인포그래픽 컴포넌트 15종(Bars · Trend · Dumbbell · Donut · Waffle · Flow · Lanes · Hypo · HypoGrid · VarGrid · Stats · Checklist · StepTrack · CanCannot · Review)이 있습니다. 차트와 숫자 칸은 쪽이 열릴 때 차례로 그려집니다. 자세한 내용은 [editorial 사용법](https://slidev-themes.hossam.kr/editorial.html)에 있습니다.
 
 ![editorial 표지](docs/img/editorial-cover.jpg)
-
-`news`는 뉴스 영상처럼 보이는 발표용 테마입니다. 흰 바탕에 아주 큰 숫자를 놓고, 쪽 프런트매터의 `label`은 왼쪽 위 이름표로, `caption`은 아래 검은 자막으로 보여 줍니다. 컴포넌트는 Num(큰 숫자) · Box(상자) · Bars(막대) · Dots(낱개 그림) 네 가지이고 쪽이 열릴 때 차례로 움직입니다. 목차 사이드바와 어두운 바탕은 없습니다. 자세한 내용은 [news 사용법](https://slidev-themes.hossam.kr/news.html)에 있습니다.
-
-![news 표지](docs/img/news-cover.jpg)
 
 `onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 칸(사람 아이콘 · 내 그림 · 립싱크 영상)을 세우고, `hostCamera: true`면 그 칸에 웹캠 영상을 띄웁니다(발표는 크롬에서 개발 서버 주소로 엽니다). 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://slidev-themes.hossam.kr/onair.html)에 있습니다.
 
@@ -97,7 +91,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · editorial · news · onair · noel · mitten · explainer
+theme: ./slidev-themes/hossam   # lab · jussam · editorial · onair · noel · mitten · explainer
 sidebar: true        # 생략하면 켬. 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -116,7 +110,6 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/lab-example.md](docs/examples/lab-example.md): lab · 파이썬 LAB 실습. 문제 상자 · 프롬프트 · 출력 · 타일 · 단계 목록. [lab-teal-example.md](docs/examples/lab-teal-example.md)는 `palette: teal` 판.
 - [docs/examples/jussam-example.md](docs/examples/jussam-example.md): jussam · 분기 개발 생산성 리뷰(가상의 수치). 표지 · 파트 간지 · 발표 컴포넌트 전부와 기본 컴포넌트, 카드형 · 웹진형 레이아웃.
 - [docs/examples/editorial-example.md](docs/examples/editorial-example.md): editorial · 분석 보고서 평가 가이드(가상의 조). 레이아웃 4종과 인포그래픽 컴포넌트 15종.
-- [docs/examples/news-example.md](docs/examples/news-example.md): news · 도서관 한 해 결산(가상의 수치). 컴포넌트 4종과 표 · 목록.
 - [docs/examples/onair-example.md](docs/examples/onair-example.md): onair · 양말 실종 사건(가상의 이야기). 처음부터 끝까지 이어지는 3분짜리 영상 한 편. 레이아웃 3종, 컴포넌트 13종, 단계별 대본과 동영상 클립(`docs/examples/public/clips/`).
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
@@ -130,7 +123,6 @@ hossam/     강의 테마. layouts/(cover · section · default · cards · maga
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem, 나머지는 _core) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/
-news/       뉴스 영상풍 발표 테마. layouts/(cover · default) · components/(Num · Box · Bars · Dots) · styles/news.css
 onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(_core 다시 내보내기: Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win · Callout · Steps · Tile · Punch · Mascot …) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
