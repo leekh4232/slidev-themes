@@ -1,5 +1,5 @@
 <!-- 진행자 칸.
-  <Host talk name="진행자" />                         기본 그림(figure): person(기본) 동그란 틀 안의 사람 아이콘 · bunny 헤드폰 쓴 토끼(hossam 이 기본으로 쓰고, 입 · 눈 움직임 스타일은 hossam/styles/onair.css 에만 있음). talk: 살짝 들썩임
+  <Host talk name="진행자" />                         기본 그림(figure): person(기본) 동그란 틀 안의 사람 아이콘 · bunny 헤드폰 쓴 토끼(hossam 이 기본으로 쓰고, 입 · 눈 움직임 스타일은 _core/styles/onair-parts.css). talk: 살짝 들썩임
   <Host src="/host/me.png" name="진행자" />           내 캐릭터 그림(public/ 폴더 기준 경로. png · webp · gif, 바탕이 투명하면 좋음)
   <Host src="/host/talking.mp4" name="진행자" />      립싱크 영상(mp4 · webm). 쪽과 상관없이 소리 없이 반복 재생
   <Host camera name="진행자" />                       웹캠 실시간 영상을 동그란 틀에 보임(onair 덱에서는 머리말 hostCamera: true)
