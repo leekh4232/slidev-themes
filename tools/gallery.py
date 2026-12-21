@@ -129,7 +129,9 @@ add('Bars', '쪽이 열리면 차오르는 가로 막대(rows)', '''<Bars :max="
   ['소파 틈', 2, '2짝', 'gray', '거실'],
 ]" />''')
 add('Clip', '쪽에 들어서면 재생되는 동영상', '<Clip src="/clips/onair-demo.mp4" :start="2" :end="7" title="짝 맞추기" />')
-add('Host', '진행자 캐릭터', '<Host talk name="진행자" />')
+add('Host', '진행자 캐릭터(감싸는 칸의 크기를 채움)', '''<div class="h-[380px] w-[340px] mx-auto">
+<Host talk name="진행자" class="h-full" />
+</div>''')
 add('Pill', '점이 붙는 작은 딱지', '<p><Pill kind="grn" dot>3분 생활 수사</Pill> <Pill kind="blu">2편</Pill></p>')
 add('NodeFlow', '좌표로 놓는 흐름도 · 조직도', '''---
 clicks: 2

@@ -242,7 +242,9 @@ bars:
 
 ---
 
-<Host talk name="진행자" />
+<div class="h-[380px] w-[340px] mx-auto">
+<Host talk name="진행자" class="h-full" />
+</div>
 
 ---
 
