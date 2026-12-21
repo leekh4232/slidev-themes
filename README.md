@@ -16,7 +16,7 @@
 
 🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
 
-[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마는 서로 의존하지 않는 독립 폴더입니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -93,6 +93,8 @@ onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossa
 git clone https://github.com/leekh4232/slidev-themes.git
 ```
 
+테마 폴더는 저장소 루트의 `_core/`를 함께 씁니다. 테마 폴더 하나만 따로 옮길 때는 `_core/`도 같은 부모 폴더에 함께 둡니다.
+
 ```md
 ---
 theme: ./slidev-themes/hossam   # lab · jussam · editorial · news · onair · noel · mitten · explainer
@@ -123,6 +125,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · styles/layouts.css · setup/unocss.ts
 hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/ · setup/(shiki · unocss · shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · step.ts · accent.ts · deck.ts · global-top.vue · package.json
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem …) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · styles/(jussam.css · shared.css)

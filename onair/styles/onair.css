@@ -16,6 +16,14 @@ html.onair {
   --oa-page: radial-gradient(900px 520px at 85% -12%, #f3f8fb 0%, transparent 62%), radial-gradient(700px 400px at -10% 110%, #d5e9df 0%, transparent 60%), var(--oa-bg);
   --oa-shadow: 0 18px 44px -18px rgb(30 50 65 / .32);
 }
+/* 공용 global-top(_core/global-top.vue)의 사이드바 · 버튼 · 안내 색과 모서리 */
+html.onair {
+  --toc-panel: var(--oa-panel); --toc-btn: var(--oa-panel2); --toc-ink: var(--oa-ink); --toc-mute: var(--oa-mute); --toc-line: var(--oa-line2);
+  --toc-accent: var(--oa-grn); --toc-warn: var(--oa-amb); --toc-current: var(--oa-soft); --toc-danger: var(--oa-danger); --toc-r: 8px;
+  --toc-hover: color-mix(in srgb, var(--oa-grn) 12%, transparent); --toc-caret-hover: color-mix(in srgb, var(--oa-grn) 16%, transparent);
+  --toc-resizer: color-mix(in srgb, var(--oa-grn) 39%, transparent);
+  --toc-hint-bg: var(--oa-ink); --toc-hint-fg: var(--oa-panel); --toc-hint-r: 10px; --toc-hint-btn-line: currentColor;
+}
 /* 밝은 색 */
 html.onair, html.onair .oa-board:not(.bare) {
   --oa-ink: #18212a; --oa-sub: #43505c; --oa-mute: #5a6672; --oa-line: #d3dbe1; --oa-line2: #bcc7cf;

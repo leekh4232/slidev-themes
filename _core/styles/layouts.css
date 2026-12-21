@@ -1,7 +1,7 @@
 /* @slidev/theme-default 0.25.0 의 styles/layouts.css 사본 (MIT).
-   패키지에서 가져오면 테마 폴더를 경로(theme: ./editorial)로 열 때 찾지 못해 스타일 전체가 빠지므로 테마 안에 둔다.
-   html.editorial 아래에만 적용한다. */
-:where(html.editorial) .slidev-layout {
+   패키지에서 가져오면 테마 폴더를 경로(theme: ./hossam)로 열 때 찾지 못해 스타일 전체가 빠지므로 저장소 안에 둔다.
+   공용 판: 이 파일을 import 하는 테마에만 적용된다(html.st-base 는 _core/deck.ts 가 붙인다). */
+:where(html.st-base) .slidev-layout {
   h1 + p {
     @apply -mt-2 opacity-50 mb-4;
   }
@@ -39,7 +39,7 @@
   }
 }
 
-:where(html.editorial) .slidev-layout.cover, :where(html.editorial) .slidev-layout.intro {
+:where(html.st-base) .slidev-layout.cover, :where(html.st-base) .slidev-layout.intro {
   @apply h-full grid;
 
   h1 {
@@ -48,7 +48,7 @@
 }
 
 
-:where(html.editorial) .slidev-layout.fact {
+:where(html.st-base) .slidev-layout.fact {
   @apply text-center grid h-full;
   h1 {
     @apply text-8xl font-700;
@@ -57,21 +57,21 @@
     @apply font-700 text-2xl;
   }
 }
-:where(html.editorial) .slidev-layout.statement {
+:where(html.st-base) .slidev-layout.statement {
   @apply text-center grid h-full;
 
   h1 {
     @apply text-6xl font-700;
   }
 }
-:where(html.editorial) .slidev-layout.quote {
+:where(html.st-base) .slidev-layout.quote {
   @apply grid h-full;
 
   h1 + p {
     @apply mt-2;
   }
 }
-:where(html.editorial) .slidev-layout.section {
+:where(html.st-base) .slidev-layout.section {
   h1 {
     @apply text-6xl font-500 leading-20;
   }

@@ -1,4 +1,5 @@
 // 덱 원고(md 파일)를 슬라이드가 아닌 깃헙 스타일 일반 마크다운 페이지로 보여 준다. 덱 헤더 manuscript: false 면 쓰지 않는다.
+//  - board(onair): 쪽 프런트매터(label · head · title · note)의 글도 옮기고, 컴포넌트 머리말을 top · v · label · title · sub 에서 찾는다. 아니면 tag · title
 //  - Slidev 는 빌드 결과에서 슬라이드 원문을 비우므로, 덱 폴더의 md 원문을 ?raw 로 따로 묶는다(누를 때 받는 별도 조각이라 평소 로딩에는 영향 없음)
 //  - 테마는 패키지를 import 하지 않으므로 마크다운 렌더러(marked)와 깃헙 CSS 는 원고를 처음 열 때 CDN 에서 받는다 → 오프라인에서는 열리지 않는다
 //  - 원문을 그대로 그리면 <Tile title="…"> 같은 컴포넌트의 속성(제목 등)이 사라지므로, 먼저 일반 마크다운/HTML 로 바꾼다
@@ -51,7 +52,7 @@ function frontmatterText(block: string[]): string[] {
 }
 
 // Slidev 원고 → 일반 마크다운. 머리말·슬라이드 프런트매터는 빼고, 슬라이드 경계는 가로줄, 슬롯 표시(::right::)와 <style> 은 지운다
-export function toPlainMarkdown(raw: string): string {
+export function toPlainMarkdown(raw: string, board = false): string {
   const lines = raw.replace(/\r\n?/g, '\n').split('\n')
   const out: string[] = []
   let i = 0, fence = false, first = true
@@ -65,7 +66,7 @@ export function toPlainMarkdown(raw: string): string {
       const fm = j < lines.length && isYamlBlock(block)
       if (!first) out.push('', '<hr>', '')
       first = false
-      if (fm) out.push(...frontmatterText(block))
+      if (fm && board) out.push(...frontmatterText(block))
       i = fm ? j + 1 : i + 1
       continue
     }
@@ -82,7 +83,7 @@ export function toPlainMarkdown(raw: string): string {
   const stack: string[] = []
   md = md.replace(/<(\/?)([A-Z]\w*)\b([^>]*?)(\/?)>/g, (_m, close, name, a, self) => {
     if (close) return stack.pop() ?? ''
-    const at = attrs(a), head = [at.top, at.v, at.label, at.title, at.sub].filter(Boolean).map(esc).join(' · ')
+    const at = attrs(a), head = (board ? [at.top, at.v, at.label, at.title, at.sub] : [at.tag, at.title]).filter(Boolean).map(esc).join(' · ')
     let open: string, end: string
     if (name === 'Chip') { open = '<code>'; end = '</code>' }
     else if (/^(Timeline|Flow|Steps)$/.test(name)) { open = '<ol>'; end = '</ol>' }
@@ -102,8 +103,8 @@ export function toPlainMarkdown(raw: string): string {
 }
 
 let markedP: Promise<{ parse: (md: string) => string | Promise<string> }> | null = null
-export async function renderManuscript(deckTitle: string): Promise<string> {
+export async function renderManuscript(deckTitle: string, board = false): Promise<string> {
   markedP ??= import(/* @vite-ignore */ MARKED_URL).then(m => m.marked)
   const [raw, marked] = await Promise.all([loadSource(deckTitle), markedP])
-  return marked.parse(toPlainMarkdown(raw))
+  return marked.parse(toPlainMarkdown(raw, board))
 }
