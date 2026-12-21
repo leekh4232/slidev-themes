@@ -67,21 +67,22 @@
 - 테마마다 가진 컴포넌트가 다름. noel에는 Eras · Figure · NodeMap · Roadmap이 없음
 - 컴포넌트 안에서 다른 컴포넌트를 쓸 때는 `./Pill.vue`처럼 직접 import함. 이름만 적으면 그 테마에서 같은 이름의 다른 컴포넌트가 잡힘
 
-### 이름 나누기
+### 이름 하나, 모양 여럿
 
-| 공용 이름 | onair 이름 | hossam 이름 | 뜻 |
-|:--|:--|:--|:--|
-| `Pill` | `Chip` | `OnairChip` | `kind`=grn · amb · blu · red, `dot` 작은 딱지 |
-| `NodeFlow` | `Flow` | `OnairFlow` | `nodes` · `edges` 좌표 흐름도 |
-| `Metric` | `Stat` | `OnairStat` | `top` · `v` · `sub` 큰 숫자 칸 |
+- `Card` · `Bars` · `Flow` · `Stat` · `Chip`은 받은 프롭으로 그릴 컴포넌트를 고름(`look.ts`의 `usePick`). 고른 컴포넌트에 프롭 · 슬롯을 그대로 넘기므로 그려지는 마크업은 고른 컴포넌트와 같음
+- 고르는 데 쓰는 구현은 `components/parts/`에 둠. 테마는 다시 내보내지 않음
 
-| 공용 이름 | jussam 계열 이름 | 뜻 |
+| 이름 | 프롭 → 그리는 것 | 프롭만으로 못 가를 때 |
 |:--|:--|:--|
-| `Panel` | `Card` | `k` · `t` · `acc` 머리말 카드 |
-| `ColBars` | `Bars` | `labels` · `groups` 세로 막대 |
+| `Card` | `k` · `t` · `acc` · `sm` · `lg` · `dim` → `Panel` / `num` · `label` · `title` · `kind` · `glow` → `parts/CardOnair` | jussam 계열은 `Panel`, 그 밖은 `CardOnair` |
+| `Bars` | `labels` · `groups` → `ColBars` / `items` → `parts/BarsEditorial` / `rows` → `parts/BarsOnair` | `BarsOnair` |
+| `Flow` | `nodes` → `NodeFlow` / `steps` → `parts/FlowEditorial` / 슬롯 `<li>` → `Steps type="flow"` | `Steps type="flow"` |
+| `Stat` | `value` · `n` · `unit` · `label` · `fill` → `parts/StatBase` / `v` · `top` · `sub` → `Metric` | onair는 `Metric`, 그 밖은 `StatBase` |
+| `Chip` | `kind`=soft · outline · dashed · fill, `color` → `parts/ChipBase` / `kind`=grn · amb · blu · red · gray, `dot` → `Pill` | onair는 `Pill`, 그 밖은 `ChipBase` |
 
-- `Chip`(soft · outline) · `Stat`(value · unit, jussam 계열은 `n` 큰 숫자 카드도) · `Flow`(Steps 별칭) · `Timeline`(Steps 별칭, jussam 계열은 `events` 날짜 축도)은 hossam · jussam 계열 · lab이 함께 씀
-- `Stat`의 `n` 모양과 `Timeline`의 `events` 모양은 스타일이 `styles/jussam.css`에 있어 jussam 계열에서만 그려짐
+- 프롭만으로 못 가를 때 쓰는 테마 모양은 테마의 `setup/main.ts`가 `app.provide(LOOK_KEY, …)`로 줌(lab `st-tint`, jussam · noel · mitten `st-jussam`, onair `st-round`)
+- 예전 이름 `OnairChip` · `OnairFlow` · `OnairStat`(hossam)은 `Pill` · `NodeFlow` · `Metric`을 바로 가리킴
+- `Timeline`(Steps 별칭, `events`를 주면 날짜 축)도 같은 방식으로 한 컴포넌트 안에서 두 모양을 그림
 
 ### 모양
 
