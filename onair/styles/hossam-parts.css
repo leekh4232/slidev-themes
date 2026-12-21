@@ -3,7 +3,7 @@
    컴포넌트는 hossam 의 색 이름(--py · --ai · --ok …)을 그대로 쓰고, 아래 첫 묶음이 그 이름을 onair 의 --oa-* 토큰에 잇는다.
    --oa-* 를 다시 정하는 자리(흰 보드 · 영상 위 · 어두운 창)마다 같이 다시 이어야 그 자리 바탕에 맞는 색이 된다(onair.css 와 같은 선택자) */
 
-/* ── hossam 색 이름 → onair 토큰 ── */
+/* ── hossam 색 이름 → onair 토큰(반대 방향 기본값은 _core/styles/tokens.css 3) ── */
 html.onair, html.onair .oa-board:not(.bare), html.onair .oa-video, html.onair .oa-win.dark {
   --py: var(--oa-blu); --ai: var(--oa-red); --ok: var(--oa-grn); --yellow: var(--oa-amb); --warn: var(--oa-amb); --danger: var(--oa-danger); --muted: var(--oa-mute);
   --py-soft: color-mix(in srgb, var(--oa-blu) 12%, transparent); --ai-soft: color-mix(in srgb, var(--oa-red) 12%, transparent);

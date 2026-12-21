@@ -1,0 +1,120 @@
+/* 공용 토큰(스킨 계약). 모든 테마가 맨 먼저 불러온다. 규칙은 _core/README.md 「토큰」.
+   :where() 라 특이도가 0 → 테마가 같은 이름을 정하면 늘 테마 값이 이긴다. 여기 값은 어느 테마가 정하지 않은 이름의 기본값이다. */
+
+/* ── 1) 스킨 손잡이 ── */
+:where(html) {
+  --skin-radius: 0px;
+  --skin-radius-sm: var(--skin-radius);
+  --skin-radius-lg: var(--skin-radius);
+  --skin-shadow: none;
+  --skin-shadow-lo: none;
+  --skin-font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --skin-accent-1: var(--py);
+  --skin-accent-2: var(--py);
+  --skin-chart-1: var(--py);
+  --skin-chart-2: var(--ai);
+  --skin-chart-mute: var(--surface-2);
+}
+
+/* ── 2) 공통 색 이름 중 정하지 않은 테마가 있는 것(값은 hossam 의 밝은 · 어두운 색) ── */
+:where(html) {
+  --surface-2: #e9eef6;
+  --card-bg: var(--card);
+  --ai-soft: rgba(217, 97, 31, 0.1);
+  --ok: #1f9d63;
+  --ok-soft: rgba(31, 157, 99, 0.1);
+  --yellow: #a67c00;
+  --yellow-soft: #fff6d6;
+  --warn: #b57a00;
+  --danger-soft: rgba(200, 50, 63, 0.1);
+  --vi: #7c4ddb;
+  --vi-soft: rgba(124, 77, 219, 0.1);
+  --pastel-1: #ef8fa9;
+  --pastel-2: #f2b063;
+  --pastel-3: #d9c04a;
+  --pastel-4: #6cc9a7;
+  --pastel-5: #6fb3ec;
+  --pastel-6: #a68cf0;
+  --code-bg: #0f1830;
+  --code-line: rgba(255, 255, 255, 0.08);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --grid-gap: 24px;
+  --cx-ink: #0b0f17;
+  --py-inv: #5fc9f8;
+  --ai-inv: #ff9c66;
+  --ok-inv: #5fe3a1;
+  --yellow-inv: #ffd45f;
+  --warn-inv: #ffcf5c;
+  --danger-inv: #ff6b7a;
+  --muted-inv: #93a3bd;
+}
+:where(html.dark) {
+  --surface-2: #1d2a47;
+  --ai-soft: rgba(255, 156, 102, 0.14);
+  --ok: #5fe3a1;
+  --ok-soft: rgba(95, 227, 161, 0.14);
+  --yellow: #ffd45f;
+  --yellow-soft: rgba(255, 212, 95, 0.14);
+  --warn: #ffcf5c;
+  --danger-soft: rgba(255, 107, 122, 0.14);
+  --vi: #b095ff;
+  --vi-soft: rgba(176, 149, 255, 0.14);
+  --pastel-1: #ffb3c6;
+  --pastel-2: #ffd08a;
+  --pastel-3: #fff0a0;
+  --pastel-4: #b5ead7;
+  --pastel-5: #a0d8ff;
+  --pastel-6: #cdb4ff;
+  --code-bg: #1a1d25;
+  --py-inv: #0a7fc2;
+  --ai-inv: #d9611f;
+  --ok-inv: #1f9d63;
+  --yellow-inv: #a67c00;
+  --warn-inv: #b57a00;
+  --danger-inv: #c8323f;
+  --muted-inv: #5d6b85;
+}
+
+/* ── 3) 계열 이름 → 1 · 2 ── */
+:where(html) {
+  --sh: var(--skin-shadow);
+  /* jussam 계열(Card · Hero · 차트 …) */
+  --radius: var(--skin-radius);
+  --sh-lo: var(--skin-shadow-lo);
+  --sans: var(--skin-font);
+  --g1: var(--skin-accent-1);
+  --g2: var(--skin-accent-2);
+  --c1: var(--skin-chart-1);
+  --c2: var(--skin-chart-2);
+  --c-mute: var(--skin-chart-mute);
+  --card-2: var(--surface);
+  --fg-3: var(--muted);
+  --fg-4: color-mix(in srgb, var(--muted) 70%, var(--bg));
+  --track: color-mix(in srgb, var(--text) 7%, transparent);
+  /* lab(옅은 면 모양) */
+  --r: var(--skin-radius);
+  --r-sm: var(--skin-radius-sm);
+  --r-lg: var(--skin-radius-lg);
+  /* onair 계열(Card · Chat · Win …). 반대 방향(hossam 이름 → --oa-*)은 onair/styles/hossam-parts.css */
+  --r-box: var(--skin-radius);
+  --oa-r: var(--skin-radius-lg);
+  --oa-r2: var(--skin-radius);
+  --oa-shadow: var(--skin-shadow);
+  --oa-ink: var(--text); --oa-sub: var(--fg-2); --oa-mute: var(--muted); --oa-line: var(--line); --oa-line2: var(--line-2);
+  --oa-panel: var(--card); --oa-panel2: var(--surface); --oa-track: var(--surface-2); --oa-soft: var(--ok-soft);
+  --oa-grn: var(--ok); --oa-amb: var(--yellow); --oa-blu: var(--py); --oa-red: var(--danger); --oa-danger: var(--danger);
+  --oa-grn-fill: var(--ok); --oa-amb-fill: var(--yellow); --oa-blu-fill: var(--py); --oa-red-fill: var(--danger); --oa-gray-fill: var(--surface-2);
+  --oa-on-fill: #0b0f17; --oa-on-gray: var(--text);
+  --oa-bg: var(--bg); --oa-outer: var(--surface-2); --oa-page: var(--bg); --oa-host: var(--surface);
+  --oa-mono: var(--mono); --oa-ease: var(--ease); --oa-pop: cubic-bezier(0.3, 1.45, 0.5, 1);
+  /* editorial(인포그래픽) */
+  --blue: var(--py);
+  --blue-2: var(--py);
+  --blue-3: color-mix(in srgb, var(--py) 55%, var(--bg));
+  --blue-soft: var(--py-soft);
+  --gold: var(--ai);
+  --silver: var(--muted);
+  --ink: var(--heading);
+  --paper: var(--card);
+  --on-blue: #ffffff;
+}

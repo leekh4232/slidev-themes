@@ -48,6 +48,16 @@ html.st-jussam {
   --sh-lo: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   --radius: 12px;
   --track: rgba(0, 0, 0, 0.06);
+  /* 스킨 손잡이(_core/README.md 「토큰」) */
+  --skin-radius: var(--radius);
+  --skin-shadow: var(--sh);
+  --skin-shadow-lo: var(--sh-lo);
+  --skin-font: var(--sans);
+  --skin-accent-1: var(--g1);
+  --skin-accent-2: var(--g2);
+  --skin-chart-1: var(--c1);
+  --skin-chart-2: var(--c2);
+  --skin-chart-mute: var(--c-mute);
 }
 
 /* 줄바꿈은 단어(띄어쓰기) 단위로: 한글도 낱글자에서 끊지 않는다. 칸보다 긴 단어 · 토큰만 어디서든 끊는다 */

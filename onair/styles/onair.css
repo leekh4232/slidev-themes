@@ -15,6 +15,10 @@ html.onair {
   --oa-bg: #e4eaee; --oa-outer: #d6dee3; --oa-danger: #c8323f;
   --oa-page: radial-gradient(900px 520px at 85% -12%, #f3f8fb 0%, transparent 62%), radial-gradient(700px 400px at -10% 110%, #d5e9df 0%, transparent 60%), var(--oa-bg);
   --oa-shadow: 0 18px 44px -18px rgb(30 50 65 / .32);
+  /* 스킨 손잡이(_core/README.md 「토큰」) */
+  --skin-radius: var(--oa-r2); --skin-radius-lg: var(--oa-r); --skin-shadow: var(--oa-shadow);
+  --skin-accent-1: var(--oa-grn); --skin-accent-2: var(--oa-blu);
+  --skin-chart-1: var(--oa-blu); --skin-chart-2: var(--oa-red); --skin-chart-mute: var(--oa-gray-fill);
 }
 /* 공용 global-top(_core/global-top.vue)의 사이드바 · 버튼 · 안내 색과 모서리 */
 html.onair {

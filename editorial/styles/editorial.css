@@ -28,6 +28,12 @@ html.editorial {
   --danger: #b42318;
   --slidev-theme-primary: #00205b;
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 스킨 손잡이(_core/README.md 「토큰」) */
+  --skin-accent-1: var(--blue);
+  --skin-accent-2: var(--blue-2);
+  --skin-chart-1: var(--blue);
+  --skin-chart-2: var(--gold);
+  --skin-chart-mute: var(--blue-soft);
 }
 html.editorial.dark {
   --bg: #08111f;

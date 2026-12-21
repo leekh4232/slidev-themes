@@ -3,15 +3,6 @@
    hossam 의 .card · .chip · .stat · .flow 와 부딪치지 않게 컴포넌트 바깥 클래스에 oa- 를 붙였고, 모든 규칙은 그 클래스 아래에만 걸린다.
    캐릭터 그림(Host · Bot)의 색은 그림 자체라 그대로 둔다 */
 
-/* onair 이름의 색 토큰 → hossam 변수 */
-html.lecture {
-  --oa-ink: var(--text); --oa-sub: var(--fg-2); --oa-mute: var(--muted); --oa-line: var(--line); --oa-line2: var(--line-2);
-  --oa-panel: var(--card); --oa-panel2: var(--surface); --oa-track: var(--surface-2); --oa-soft: var(--ok-soft);
-  --oa-grn: var(--ok); --oa-amb: var(--yellow); --oa-blu: var(--py); --oa-red: var(--danger);
-  --oa-grn-fill: var(--ok); --oa-amb-fill: var(--yellow); --oa-blu-fill: var(--py); --oa-red-fill: var(--danger); --oa-gray-fill: var(--surface-2);
-  --oa-on-fill: #0b0f17; --oa-on-gray: var(--text);
-  --oa-mono: var(--mono); --oa-ease: var(--ease); --oa-pop: cubic-bezier(0.3, 1.45, 0.5, 1);
-}
 /* 쪽 확대(--zoom) 아래에서도 Cursor · Stamp · Win 의 좌표가 제자리에 있게 한다(step.ts 의 at()) */
 :where(html.lecture) .slidev-layout { --z: var(--zoom, 1); }
 /* 좌표로 놓는 컴포넌트(Cursor · Stamp · Win x/y)의 기준 상자: <div class="oa-stage"> 로 감싼다(보드 1000×500) */

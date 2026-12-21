@@ -15,6 +15,7 @@
 | `global-top.vue` | hossam · lab · jussam · noel · mitten · editorial · onair | `<테마>/global-top.vue`(감싸는 파일) |
 | `deck.ts` | 위와 같음 | `<테마>/deck.ts`(`useDeckBase(<클래스>)` + 테마 옵션) |
 | `manuscript.ts` | 위와 같음 | 없음(`global-top.vue`가 부름) |
+| `styles/tokens.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 앞 import. 테마가 정하지 않은 토큰의 기본값(아래 「토큰」) |
 | `styles/layouts.css` | hossam · jussam · noel · mitten · editorial | `<테마>/styles/index.ts`의 import |
 | `styles/jussam.css` | jussam · noel · mitten | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
 | `styles/jussam-extra.css` | jussam · mitten | `styles/jussam.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · Figure · Roadmap · NodeMap · Eras · vivid · Grid 칸 안 Card 아래 여백) |
@@ -22,6 +23,16 @@
 | `setup/shiki.ts` | 위와 같음 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
 | `components/*.vue` | hossam · onair · jussam · noel · mitten · lab | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄) |
 | `step.ts` · `accent.ts` · `camera.ts` · `look.ts` | 위 컴포넌트, onair 레이아웃, lab `setup/main.ts` | 없음(`../_core/step`처럼 직접 import) |
+
+## 토큰
+
+- `styles/tokens.css`가 모든 컴포넌트가 읽는 토큰 이름과 기본값을 한곳에 둠. 선택자가 `:where(html)`이라 특이도가 0이고, 테마가 같은 이름을 정하면 늘 테마 값이 이김
+- 스킨 손잡이 `--skin-*`: `radius` · `radius-sm` · `radius-lg`(모서리, sm · lg 기본은 `radius`), `shadow` · `shadow-lo`(그림자), `font`(본문 글꼴), `accent-1` · `accent-2`(강조 두 색, 그라디언트 양 끝), `chart-1` · `chart-2` · `chart-mute`(차트 색). 기본값은 hossam 모양(직각 · 그림자 없음 · `--py`)
+- 공통 색 이름은 hossam 이름(`--py` · `--ai` · `--ok` · `--yellow` · `--warn` · `--danger` · `--vi`와 `-soft` · `-inv`, `--bg` · `--surface` · `--surface-2` · `--card` · `--line` · `--text` · `--heading` · `--muted` · `--pastel-1..6` · `--code-bg` · `--mono` …). `tokens.css`에는 정하지 않은 테마가 있는 이름의 기본값만 둠(hossam의 밝은 · 어두운 색)
+- 계열 이름은 스킨 손잡이와 공통 색에 이어 둠: jussam 계열 `--radius` · `--sh-lo` · `--sans` · `--g1` · `--g2` · `--c1` · `--c2` · `--c-mute` · `--card-2` · `--fg-3` · `--fg-4` · `--track`, lab `--r` · `--r-sm` · `--r-lg`, onair `--r-box` · `--oa-*`, editorial `--blue` · `--blue-2` · `--blue-3` · `--blue-soft` · `--gold` · `--silver` · `--ink` · `--paper` · `--on-blue`
+- 테마는 자기 계열 이름을 직접 정하고, 기본값과 다른 `--skin-*`만 그 이름에 이음(jussam 계열은 `styles/jussam.css`, lab은 `shared.css`, onair · editorial은 테마 css). 그러면 다른 계열 컴포넌트도 그 테마의 모서리 · 그림자 · 강조색으로 그려짐
+- **주의:** `--skin-*`를 계열 이름에 이을 때는 그 계열 이름을 테마가 직접 정해야 함. 안 정하면 `tokens.css`의 반대 방향 잇기와 맞물려 순환 참조가 되어 두 변수가 모두 무효가 됨
+- 변수 안의 `var()`는 `<html>`에서 한 번 풀림. onair처럼 흰 보드 · 영상 위에서 색을 다시 정하는 자리는 그 자리에서 계열 이름도 다시 정해야 함
 
 ## global-top 프롭
 
