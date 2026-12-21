@@ -41,10 +41,10 @@ const style = computed(() => ({
 </template>
 
 <style scoped>
-.tile { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: 0.75rem 0.95rem; margin: 0.4rem 0; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--band); border-radius: var(--oa-r2); }
-.tile.surface { background: var(--surface); border-color: var(--surface); border-top-color: var(--band); }
-.tile.soft { background: var(--soft); border-color: transparent; border-top-color: var(--band); }
-.tile.fill { background: var(--inv); color: var(--on-inv); border-color: var(--inv); border-top-color: var(--inv); }
+.tile { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: calc(0.75rem + 3px) 0.95rem 0.75rem; margin: 0.4rem 0; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: var(--oa-r2); box-shadow: inset 0 4px 0 var(--band); }   /* 윗선은 모서리를 따라 휘도록 안쪽 그림자로 */
+.tile.surface { background: var(--surface); border-color: var(--surface); }
+.tile.soft { background: var(--soft); border-color: transparent; }
+.tile.fill { background: var(--inv); color: var(--on-inv); border-color: var(--inv); box-shadow: none; }
 .tile-tag { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: var(--c); }
 .tile-title { font-size: 1.05rem; font-weight: 800; line-height: 1.3; color: var(--heading); }
 .tile-value { font-size: 1.6rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--c); font-variant-numeric: tabular-nums; }

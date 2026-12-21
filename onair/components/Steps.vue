@@ -47,8 +47,8 @@ ol :deep(li.pastel-6) { --c: var(--pastel-6); }
 .flow :deep(li) {
   counter-increment: step; position: relative; flex: 1 1 0; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center;
-  padding: 1rem 0.9rem 1.1rem; font-size: 0.95rem; line-height: 1.4;
-  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--oa-r2);
+  padding: calc(1rem + 3px) 0.9rem 1.1rem; font-size: 0.95rem; line-height: 1.4;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: var(--oa-r2); box-shadow: inset 0 4px 0 var(--c);
 }
 .flow :deep(li:not(:last-child)) { margin-right: var(--flow-gap); }
 .flow :deep(li)::before { content: counter(step); width: 1.9rem; height: 1.9rem; display: grid; place-items: center; font-size: 0.9rem; font-weight: 800; color: var(--cx-ink); background: var(--c); border-radius: 50%; margin-bottom: 0.3rem; }

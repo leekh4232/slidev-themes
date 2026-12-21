@@ -153,7 +153,7 @@ onUpdated(markAll)
 </template>
 
 <style scoped>
-.callout { position: relative; display: flex; align-items: center; gap: 1rem; border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: var(--oa-r2); padding: 0.7rem 1rem; margin: 0.6rem 0; }   /* onair 둥근 상자 */
+.callout { position: relative; display: flex; align-items: center; gap: 1rem; --bar: 5px; border: 1px solid var(--line); border-radius: var(--oa-r2); box-shadow: inset var(--bar) 0 0 var(--c); padding: 0.7rem 1rem 0.7rem calc(1rem + var(--bar)); margin: 0.6rem 0; }   /* onair 둥근 상자. 왼쪽 색 막대는 모서리를 따라 휘도록 테두리 대신 안쪽 그림자로 */
 .callout-main { min-width: 0; flex: 1 1 auto; }
 .callout-head { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 0.2rem; color: var(--c); }   /* 본문(1rem)보다 크게 */
 .callout.head-only .callout-head { margin-bottom: 0; }   /* 제목만 있는 상자: 위아래 여백을 같게 */
@@ -170,7 +170,7 @@ onUpdated(markAll)
 .callout-tag { margin-left: 0.6rem; vertical-align: 0.15em; font-size: 0.8rem; font-weight: 700; color: var(--c); border: 1px solid var(--c); padding: 0.05em 0.6em; border-radius: 6px; white-space: nowrap; }
 
 /* 번호 머리띠(n): 왼쪽 번호 상자, 머리말은 제목색, 본문은 작게 */
-.callout.has-n { padding: 0.4rem 1rem; margin: 0.3rem 0; border-left-width: 6px; }
+.callout.has-n { --bar: 6px; padding: 0.4rem 1rem 0.4rem calc(1rem + var(--bar)); margin: 0.3rem 0; }
 .callout-n { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.45rem; font-weight: 900; color: var(--cx-ink); background: var(--c); border-radius: 8px; font-variant-numeric: tabular-nums; }
 .callout.has-n .callout-head { font-size: 1.2rem; color: var(--heading); line-height: 1.2; margin-bottom: 0.15rem; }
 .callout.has-n .callout-body { font-size: 0.9rem; color: var(--fg-2); line-height: 1.4; }
@@ -200,7 +200,7 @@ onUpdated(markAll)
 .prompt-body :deep(.codebox .line span.ph) { color: #ffd866 !important; }
 
 /* 출력(kind="output"): 어두운 바탕, 왼쪽 위에 떠 있는 라벨, 고정폭 글꼴 */
-.callout.output { border-left-width: 4px; padding: 1.5rem 1rem 0.8rem; margin: 0.4rem 0; }
+.callout.output { --bar: 4px; padding: 1.5rem 1rem 0.8rem calc(1rem + var(--bar)); margin: 0.4rem 0; }
 .output-label { position: absolute; top: 0; left: 1rem; margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--c); background: var(--surface-2); border-radius: 0 0 6px 6px; padding: 0.15em 0.6em; }
 .output-pre, .output-pre :deep(pre) { margin: 0; padding: 0; background: none; font-family: "JetBrains Mono", Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace; font-size: 1.1rem; line-height: 1.55; white-space: pre-wrap; color: #dbe4f3; font-variant-ligatures: none; }
 </style>
