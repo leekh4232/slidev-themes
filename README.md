@@ -59,7 +59,7 @@ hossam에 더 들어 있는 것
 
 ![news 표지](docs/img/news-cover.jpg)
 
-`onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 캐릭터(기본 캐릭터 · 내 그림 · 립싱크 영상)를 세웁니다. 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://slidev-themes.hossam.kr/onair.html)에 있습니다.
+`onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 칸(사람 아이콘 · 내 그림 · 립싱크 영상)을 세우고, `hostCamera: true`면 그 칸에 웹캠 영상을 띄웁니다(발표는 크롬에서 개발 서버 주소로 엽니다). 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://slidev-themes.hossam.kr/onair.html)에 있습니다.
 
 onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossam과 같고 색 · 둥근 모서리는 onair에 맞춤)
 

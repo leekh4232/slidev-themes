@@ -75,7 +75,7 @@ layout: cover
 series: 양말 실종 사건
 badge: 가상의 이야기
 host: right
-hostName: 진행자 토끼
+hostName: 진행자
 talk: true
 clicks: 1
 head: ['우리 집에서\n**양말 한 짝**이 사라졌다', '범인은\n**집 안**에 있다']
@@ -126,7 +126,7 @@ camera: [&#x27;1&#x27;, &#x27;1.3 30% 50%&#x27;, &#x27;1.1 60% 50%&#x27;, &#x27;
 <h2 id="frontmatter">쪽 프런트매터</h2>
 <h3 id="f-bar">상단 바와 진행자</h3>
 <p>모든 레이아웃에서 쓴다(진행자는 <code>video</code>를 뺀 레이아웃). <code>series</code> · <code>part</code> · <code>label</code> · <code>badge</code>를 하나도 적지 않으면 바를 그리지 않고 본문이 위로 올라간다.</p>
-<table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>series</code></td><td>바 왼쪽 초록 딱지. 시리즈 · 영상 이름</td><td><code>양말 실종 사건</code></td></tr><tr><td><code>part</code></td><td>파트 번호. <code>Part 01</code> 꼴로 보인다. 유튜브 챕터와 맞추면 좋다</td><td><code>2</code></td></tr><tr><td><code>label</code></td><td>쪽 제목. 파트 번호 뒤에 붙는다</td><td><code>용의자 셋</code></td></tr><tr><td><code>badge</code></td><td>바 오른쪽 노란 딱지. 출처 · 기준 같은 한마디</td><td><code>탐문 결과</code></td></tr><tr><td><code>host</code></td><td>진행자 칸을 붙인다. <code>right</code> · <code>left</code>(왼쪽에 두면 좌우를 뒤집어 안쪽을 본다)</td><td><code>right</code></td></tr><tr><td><code>hostSrc</code></td><td>진행자 그림 · 영상 경로. 생략하면 기본 캐릭터(<a href="#media">영상 · 그림 파일</a>)</td><td><code>/host/me.png</code></td></tr><tr><td><code>hostName</code></td><td>진행자 칸 왼쪽 위 이름표</td><td><code>진행자 토끼</code></td></tr><tr><td><code>talk</code></td><td>기본 캐릭터의 입을 움직인다. 말하는 쪽에 켠다</td><td><code>true</code></td></tr></tbody></table>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>series</code></td><td>바 왼쪽 초록 딱지. 시리즈 · 영상 이름</td><td><code>양말 실종 사건</code></td></tr><tr><td><code>part</code></td><td>파트 번호. <code>Part 01</code> 꼴로 보인다. 유튜브 챕터와 맞추면 좋다</td><td><code>2</code></td></tr><tr><td><code>label</code></td><td>쪽 제목. 파트 번호 뒤에 붙는다</td><td><code>용의자 셋</code></td></tr><tr><td><code>badge</code></td><td>바 오른쪽 노란 딱지. 출처 · 기준 같은 한마디</td><td><code>탐문 결과</code></td></tr><tr><td><code>host</code></td><td>진행자 칸을 붙인다. <code>right</code> · <code>left</code>(왼쪽에 두면 좌우를 뒤집어 안쪽을 본다)</td><td><code>right</code></td></tr><tr><td><code>hostSrc</code></td><td>진행자 그림 · 영상 경로. 생략하면 동그란 틀 안의 사람 아이콘(<a href="#media">영상 · 그림 파일</a>)</td><td><code>/host/me.png</code></td></tr><tr><td><code>hostName</code></td><td>진행자 칸 왼쪽 위 이름표</td><td><code>진행자</code></td></tr><tr><td><code>talk</code></td><td>진행자 그림을 살짝 들썩인다. 말하는 쪽에 켠다</td><td><code>true</code></td></tr><tr><td><code>hostCamera</code></td><td>진행자 칸에 웹캠 영상을 띄운다(<a href="#camera">웹캠 진행자</a>). 덱 머리말 <code>defaults</code>에 두면 덱 전체에 켜진다</td><td><code>true</code></td></tr></tbody></table>
 <h3 id="f-step">단계와 로봇</h3>
 <table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>clicks</code></td><td>이 쪽의 단계 수</td><td><code>3</code></td></tr><tr><td><code>head</code></td><td>위 제목. 글 하나 또는 단계별 배열. <code>**초록**</code> · <code>*주황*</code>으로 강조</td><td><code>['또 *한 짝*이 없다', '**집 안**에 있다']</code></td></tr><tr><td><code>camera</code></td><td>보드 안 화면 확대. <code>배율 가로위치 세로위치</code>를 단계별로. 위치는 확대의 중심</td><td><code>['1', '1.3 30% 50%']</code></td></tr><tr><td><code>mood</code></td><td>로봇 표정. 글 하나 또는 단계별 배열(<a href="#c-bot">Bot</a>)</td><td><code>['', 'dots', 'sweat']</code></td></tr><tr><td><code>botTag</code></td><td>로봇 아래 빨간 이름표</td><td><code>사장</code></td></tr><tr><td><code>bot</code></td><td>픽셀 로봇을 왼쪽 아래에 세운다. <code>host: left</code>면 오른쪽 아래. 보드와 본문은 로봇 자리만큼 비켜난다</td><td><code>true</code></td></tr><tr><td><code>board</code></td><td><code>false</code>면 흰 판 없이 바탕에 바로 그리고, <code>true</code>면 <code>head</code>가 없어도 보드를 그린다</td><td><code>false</code></td></tr></tbody></table>
 <h2 id="layouts">레이아웃</h2>
@@ -197,8 +197,8 @@ tagTop: 재연
 <figure><img src="img/onair-clip.jpg" alt="Clip 옆에 Card 셋" loading="lazy"><figcaption>Clip 옆에 Card 셋</figcaption></figure>
 <h3 id="c-host">Host — 진행자</h3>
 <p>프런트매터 <code>host</code>로 붙는 진행자 칸과 같은 것을 본문 안에 직접 놓을 때 쓴다.</p>
-<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>src</code></td><td>그림(png · webp · gif) 또는 영상(mp4 · webm · mov). 영상은 쪽과 상관없이 소리 없이 반복 재생한다</td><td>기본 캐릭터(헤드폰 쓴 토끼)</td></tr><tr><td><code>name</code></td><td>왼쪽 위 이름표</td><td>—</td></tr><tr><td><code>talk</code></td><td>기본 캐릭터의 입이 움직이고 살짝 들썩인다. 눈은 늘 가끔 깜빡인다</td><td>끔</td></tr><tr><td><code>mirror</code></td><td>좌우 뒤집기</td><td>끔</td></tr><tr><td><code>bare</code></td><td>테두리와 바탕 없이 캐릭터만</td><td>끔</td></tr></tbody></table>
-<pre><code class="language-md">&lt;Host talk name=&quot;진행자 토끼&quot; /&gt;
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>src</code></td><td>그림(png · webp · gif) 또는 영상(mp4 · webm · mov). 영상은 쪽과 상관없이 소리 없이 반복 재생한다</td><td>동그란 틀 안의 사람 아이콘</td></tr><tr><td><code>name</code></td><td>왼쪽 위 이름표</td><td>—</td></tr><tr><td><code>talk</code></td><td>진행자 칸이 살짝 들썩인다</td><td>끔</td></tr><tr><td><code>mirror</code></td><td>좌우 뒤집기</td><td>끔</td></tr><tr><td><code>bare</code></td><td>테두리와 바탕 없이 그림만</td><td>끔</td></tr><tr><td><code>camera</code></td><td>이 쪽이 발표 화면에 나와 있을 때 웹캠 영상을 동그란 틀에 보인다(<a href="#camera">웹캠 진행자</a>)</td><td>끔</td></tr></tbody></table>
+<pre><code class="language-md">&lt;Host talk name=&quot;진행자&quot; /&gt;
 &lt;Host src=&quot;/host/me.png&quot; name=&quot;진행자&quot; bare /&gt;
 &lt;Host src=&quot;/host/talking.mp4&quot; name=&quot;진행자&quot; /&gt;</code></pre>
 <h3 id="c-chip">Chip — 작은 딱지</h3>
@@ -308,6 +308,21 @@ label: 이렇게 시킨다
 <li>영상은 H.264 mp4를 권한다. 브라우저가 바로 재생하고 용량이 작다. 긴 원본은 미리 필요한 구간만 잘라 두면 덱이 가볍다(<code>ffmpeg -ss 12 -to 20 -i 원본.mp4 -c copy clips/demo.mp4</code>).</li>
 <li>진행자 그림은 바탕이 투명한 png · webp가 잘 어울린다. 칸 아래쪽에 붙어 그려진다.</li>
 <li>AI 립싱크 도구로 만든 말하는 영상도 <code>hostSrc</code>에 그대로 적을 수 있다. 다만 녹화할 때 목소리와 입 모양이 맞지 않으므로, 립싱크는 녹화한 뒤 편집에서 입히는 편이 낫다.</li>
+</ul>
+<h3 id="camera">웹캠 진행자</h3>
+<p>덱 머리말에 <code>hostCamera: true</code>를 적으면 진행자 칸의 동그란 틀에 웹캠 영상이 실시간으로 뜬다. 쪽마다 켜려면 그 쪽 프런트매터에 적는다.</p>
+<pre><code class="language-md">---
+theme: ./slidev-themes/onair
+defaults:
+  hostName: 진행자
+  hostCamera: true
+---</code></pre>
+<ul>
+<li>진행자가 있는 쪽이 발표 화면에 나와 있을 때만 카메라를 켜고(영상만, 소리 없음), 진행자가 없는 쪽으로 넘기면 끈다. 다음 쪽에도 진행자가 있으면 끊기지 않고 이어진다.</li>
+<li>영상은 거울처럼 좌우가 뒤집혀 보이고, 진행자가 왼쪽에 있어도 방향이 바뀌지 않는다.</li>
+<li>내보내기(PDF · PNG · PPTX) · 인쇄 · 개요 화면 · 발표자 창에서는 <code>hostSrc</code> 그림이나 사람 아이콘이 보인다. 카메라 권한을 거절했거나 카메라가 없을 때도 같다.</li>
+<li>녹화 · 저장 · 전송은 하지 않는다. 브라우저 화면에만 보인다.</li>
+<li>VS Code 미리보기 창은 카메라를 막을 수 있다. 발표할 때는 크롬에서 개발 서버 주소(<code>http://localhost:3030</code> 꼴)를 연다. 카메라는 <code>localhost</code>나 <code>https</code> 주소에서만 켜진다.</li>
 </ul>
 <h2 id="classes">클래스</h2>
 <table><thead><tr><th>클래스</th><th>뜻</th></tr></thead><tbody><tr><td><code>.row</code></td><td>안의 칸을 같은 폭으로 나란히 놓는다</td></tr><tr><td><code>.col</code></td><td>안의 칸을 세로로 쌓는다</td></tr><tr><td><code>.g2</code> · <code>.g3</code> · <code>.g4</code></td><td>두 · 세 · 네 칸 격자. 남은 높이를 채운다</td></tr><tr><td><code>.fill</code></td><td>남은 높이를 채운다</td></tr><tr><td><code>.hl</code></td><td>초록 형광펜</td></tr><tr><td><code>.grn</code>(<code>.g</code>) · <code>.amb</code> · <code>.blu</code> · <code>.red</code>(<code>.r</code>) · <code>.mute</code></td><td>글자 색(초록 · 노랑 · 파랑 · 빨강 · 회색). 괄호는 짧은 이름</td></tr><tr><td><code>.mono</code> · <code>.sm</code></td><td>고정폭 글꼴 · 작은 글</td></tr><tr><td><code>.in</code></td><td>쪽이 열릴 때 아래에서 떠오른다</td></tr><tr><td><code>.d1</code> ~ <code>.d5</code></td><td><code>.in</code>과 함께 써서 나타나는 순서를 늦춘다</td></tr><tr><td><code>.big</code></td><td>큰 숫자(56px)</td></tr><tr><td><code>.center</code></td><td>보드 한가운데에 세로로 모아 놓기</td></tr><tr><td><code>.pad</code></td><td>보드 안쪽 여백(26px 30px)</td></tr></tbody></table>

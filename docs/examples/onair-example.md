@@ -5,7 +5,7 @@ layout: cover
 series: 양말 실종 사건
 badge: 가상의 이야기
 host: right
-hostName: 진행자 토끼
+hostName: 진행자
 talk: true
 clicks: 1
 head: ['우리 집에서\n**양말 한 짝**이 사라졌다', '범인은\n**집 안**에 있다']
@@ -219,7 +219,7 @@ part: 3
 label: 역할 나누기
 badge: 가족회의
 host: right
-hostName: 진행자 토끼
+hostName: 진행자
 talk: true
 clicks: 5
 head: ['가족회의를 열었다', '구역을 **한 명씩** 맡는다']
@@ -346,7 +346,7 @@ series: 양말 실종 사건
 part: 4
 label: 진행자 한마디
 host: left
-hostName: 진행자 토끼
+hostName: 진행자
 talk: true
 ---
 

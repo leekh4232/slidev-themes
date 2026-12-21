@@ -3,7 +3,8 @@
   2) 보드 쪽: 쪽 프런트매터에 head · camera · board 중 하나를 쓰면, 위에 단계별 제목을 두고 가운데 흰 보드(1000×500, 안의 좌표는 이 크기 기준 px)에 본문을 그린다
   공통 프런트매터
     series: 바 왼쪽 초록 딱지 · part: 파트 번호(01 꼴) · label: 쪽 제목 · badge: 바 오른쪽 노란 딱지. 넷 다 없으면 바를 그리지 않는다
-    host: right | left → 진행자 칸(hostSrc · hostName · talk 는 Host 프롭과 같음)
+    host: right | left → 진행자 칸(hostSrc · hostName · talk 는 Host 프롭과 같음). 기본 그림은 동그란 틀 안의 사람 아이콘
+    hostCamera: true → 이 쪽이 발표 화면에 나와 있을 때만 웹캠 영상을 진행자 칸에 보임(덱 머리말 defaults 에 두면 덱 전체). 켜지 않으면 카메라에 손대지 않음
     bot: true 면 왼쪽 아래 픽셀 로봇(host: left 면 오른쪽 아래) · mood: 표정(글 하나 또는 단계별 배열) · botTag: 이름표
   보드 쪽 프런트매터
     clicks: 이 쪽의 단계 수. 컴포넌트의 at · 배열 값은 이 단계 번호(0 = 쪽에 들어선 처음)로 움직인다
@@ -49,11 +50,11 @@ const headPos = computed(() => fm.host ? { left: area.value.L + 'px', right: 128
     <template v-if="onBoard">
       <div class="oa-head-wrap" :style="headPos"><StepHead /></div>
       <div class="oa-board" :class="{ bare: fm.board === false }" :style="boardPos"><div class="oa-cam" :style="cam"><slot /></div></div>
-      <Host v-if="fm.host" class="oa-side" :class="{ left: fm.host === 'left' }" :src="fm.hostSrc" :name="fm.hostName" :talk="fm.talk" :mirror="fm.host === 'left'" />
+      <Host v-if="fm.host" class="oa-side" :class="{ left: fm.host === 'left' }" :src="fm.hostSrc" :name="fm.hostName" :talk="fm.talk" :camera="fm.hostCamera" :mirror="fm.host === 'left'" />
     </template>
     <div v-else class="oa-main" :class="{ 'host-left': fm.host === 'left' }">
       <div class="oa-body"><slot /></div>
-      <Host v-if="fm.host" :src="fm.hostSrc" :name="fm.hostName" :talk="fm.talk" :mirror="fm.host === 'left'" />
+      <Host v-if="fm.host" :src="fm.hostSrc" :name="fm.hostName" :talk="fm.talk" :camera="fm.hostCamera" :mirror="fm.host === 'left'" />
     </div>
     <Bot v-if="fm.bot" class="oa-corner" :class="{ right: fm.host === 'left' }" :mood="fm.mood" :tag="fm.botTag" />
     <div class="oa-no">{{ $page }} / {{ $nav.total }}</div>
