@@ -3,5 +3,5 @@
 import { useDeckBase } from '../_core/deck'
 
 export function useDeckOptions() {
-  return useDeckBase('onair')
+  return useDeckBase('onair', 'st-round')
 }

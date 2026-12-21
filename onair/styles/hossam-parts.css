@@ -4,7 +4,7 @@
    --oa-* 를 다시 정하는 자리(흰 보드 · 영상 위 · 어두운 창)마다 같이 다시 이어야 그 자리 바탕에 맞는 색이 된다(onair.css 와 같은 선택자) */
 
 /* ── hossam 색 이름 → onair 토큰 ── */
-html.onair, html.onair .oa-board:not(.bare), html.onair .oa-video, html.onair .win.dark {
+html.onair, html.onair .oa-board:not(.bare), html.onair .oa-video, html.onair .oa-win.dark {
   --py: var(--oa-blu); --ai: var(--oa-red); --ok: var(--oa-grn); --yellow: var(--oa-amb); --warn: var(--oa-amb); --danger: var(--oa-danger); --muted: var(--oa-mute);
   --py-soft: color-mix(in srgb, var(--oa-blu) 12%, transparent); --ai-soft: color-mix(in srgb, var(--oa-red) 12%, transparent);
   --ok-soft: color-mix(in srgb, var(--oa-grn) 12%, transparent); --yellow-soft: color-mix(in srgb, var(--oa-amb) 14%, transparent);
@@ -24,7 +24,7 @@ html.onair, html.onair .oa-board:not(.bare) {
   --py-inv: var(--oa-blu-fill); --ai-inv: var(--oa-red-fill); --ok-inv: var(--oa-grn-fill); --yellow-inv: var(--oa-amb-fill);
   --warn-inv: var(--oa-amb-fill); --danger-inv: var(--oa-red-fill); --muted-inv: var(--oa-gray-fill);
 }
-html.onair.dark, html.onair .oa-video, html.onair .win.dark {
+html.onair.dark, html.onair .oa-video, html.onair .oa-win.dark {
   --cx-ink: var(--oa-on-fill);
   --py-inv: var(--oa-blu); --ai-inv: var(--oa-red); --ok-inv: var(--oa-grn); --yellow-inv: var(--oa-amb);
   --warn-inv: var(--oa-amb); --danger-inv: var(--oa-red); --muted-inv: var(--oa-mute);

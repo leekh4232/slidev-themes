@@ -15,7 +15,7 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 import { useDeckOptions } from '../deck'
-import { useStep } from '../step'
+import { useStep } from '../../_core/step'
 useDeckOptions()
 const { $frontmatter: fm, $page, $nav } = useSlideContext()
 const { pick } = useStep()

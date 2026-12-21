@@ -172,6 +172,7 @@ tagTop: 재연
 <div class="two"><figure><img src="img/onair-cards.jpg" alt="Card num · label · title" loading="lazy"><figcaption>Card num · label · title</figcaption></figure>
 <figure><img src="img/onair-cards-light.jpg" alt="밝은 테마" loading="lazy"><figcaption>밝은 테마</figcaption></figure></div>
 <h3 id="c-stat">Stat — 큰 숫자</h3>
+<p><code>Metric</code>으로도 쓴다. 공용 컴포넌트 이름이며 hossam에서도 같은 이름으로 쓸 수 있다.</p>
 <table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>top</code></td><td>숫자 위 작은 설명</td><td>—</td></tr><tr><td><code>v</code></td><td>숫자와 단위</td><td>—</td></tr><tr><td><code>sub</code></td><td>숫자 아래 설명. 슬롯에 글을 쓰면 슬롯이 우선한다</td><td>—</td></tr><tr><td><code>kind</code></td><td>숫자 색. Card와 같다</td><td><code>grn</code></td></tr><tr><td><code>glow</code></td><td>강조색 테두리와 번짐</td><td>끔</td></tr><tr><td><code>big</code></td><td>가운데 정렬의 아주 큰 숫자(120px)</td><td>끔</td></tr></tbody></table>
 <pre><code class="language-md">&lt;Stat glow big top=&quot;한 달 동안 사라진 양말&quot; v=&quot;14 → 3짝&quot; sub=&quot;찾지 못한 양말은 0짝&quot; /&gt;
 &lt;Stat top=&quot;확인 횟수&quot; v=&quot;3번&quot; sub=&quot;돌리기 전 · 널 때 · 갤 때&quot; /&gt;</code></pre>
@@ -202,9 +203,11 @@ tagTop: 재연
 &lt;Host src=&quot;/host/me.png&quot; name=&quot;진행자&quot; bare /&gt;
 &lt;Host src=&quot;/host/talking.mp4&quot; name=&quot;진행자&quot; /&gt;</code></pre>
 <h3 id="c-chip">Chip — 작은 딱지</h3>
+<p><code>Pill</code>로도 쓴다. 공용 컴포넌트 이름이며 hossam에서도 같은 이름으로 쓸 수 있다.</p>
 <table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>grn</code> · <code>amb</code> · <code>blu</code> · <code>red</code></td><td>회색</td></tr><tr><td><code>dot</code></td><td>앞에 빛나는 점</td><td>끔</td></tr></tbody></table>
 <pre><code class="language-md">&lt;Chip kind=&quot;grn&quot; dot&gt;3분 생활 수사&lt;/Chip&gt;</code></pre>
 <h3 id="c-flow">Flow — 흐름도 · 조직도</h3>
+<p><code>NodeFlow</code>로도 쓴다. 공용 컴포넌트 이름이며 hossam에서도 같은 이름으로 쓸 수 있다.</p>
 <p>노드는 <code>at</code> 단계에 튀어나오고, 선은 두 노드가 모두 보이는 단계에 시작점에서 끝점으로 그어진다. <code>active</code>로 단계마다 초록으로 켤 노드를 고른다.</p>
 <table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>nodes</code></td><td>노드 목록. <code>{ id, x, y, label, sub, at, icon, tag, w, h, ghost }</code>. x · y는 노드 가운데. icon은 <code>user</code> · <code>bot</code> · <code>none</code>, tag는 오른쪽 위 노란 딱지, ghost는 나타나기 전에 점선 빈칸을 그려 둔다</td><td>w 170 · h 72 · icon user</td></tr><tr><td><code>edges</code></td><td><code>[시작 id, 끝 id, 모양, 단계]</code>. 모양 <code>h</code>(옆으로 굽은 선) · <code>v</code>(위에서 아래로 꺾인 선, 조직도) · <code>line</code>(곧은 선) · <code>both</code>(위아래 노란 양쪽 화살표)</td><td>모양 h · 두 노드가 보일 때</td></tr><tr><td><code>active</code></td><td>단계별로 켤 노드 id. 여러 개는 쉼표로 <code>'fe,be'</code></td><td>—</td></tr><tr><td><code>pops</code></td><td>노드 옆에 튀어나오는 작은 그림 <code>{ near, at, until, kind, text, dx, dy }</code>. kind <code>doc</code>(문서) · <code>code</code>(코드) · <code>check</code>(체크리스트) · <code>ui</code>(화면 셋) · <code>text</code>(글)</td><td>—</td></tr><tr><td><code>width</code> · <code>height</code></td><td>그리는 영역 크기</td><td>1000 · 500</td></tr></tbody></table>
 <pre><code class="language-md">&lt;Flow
