@@ -125,8 +125,8 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(hossam · onair · jussam 계열 · lab 공용 컴포넌트) · styles/(layouts.css · jussam.css · jussam-extra.css) · setup/unocss.ts · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
-hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/(Host, 나머지는 _core 다시 내보내기) · setup/(shiki · unocss · shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · deck.ts · global-top.vue · package.json
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(hossam · onair · jussam 계열 · lab 공용 컴포넌트) · styles/(layouts.css · jussam.css · jussam-extra.css) · setup/(unocss · shiki) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
+hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/(Host, 나머지는 _core 다시 내보내기) · setup/(shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · deck.ts · global-top.vue · package.json
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem, 나머지는 _core) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/

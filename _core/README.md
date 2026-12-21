@@ -19,6 +19,7 @@
 | `styles/jussam.css` | jussam · noel · mitten | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
 | `styles/jussam-extra.css` | jussam · mitten | `styles/jussam.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · Figure · Roadmap · NodeMap · Eras · vivid · Grid 칸 안 Card 아래 여백) |
 | `setup/unocss.ts` | hossam · lab · jussam · noel · mitten · editorial | `<테마>/setup/unocss.ts`(다시 내보내기) |
+| `setup/shiki.ts` | 위와 같음 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
 | `components/*.vue` | hossam · onair · jussam · noel · mitten · lab | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄) |
 | `step.ts` · `accent.ts` · `camera.ts` · `look.ts` | 위 컴포넌트, onair 레이아웃, lab `setup/main.ts` | 없음(`../_core/step`처럼 직접 import) |
 

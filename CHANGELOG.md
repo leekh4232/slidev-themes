@@ -7,6 +7,7 @@
 - 사이드바 · 원고 보기 · 넘침 표시(`global-top.vue`), 덱 헤더 옵션(`deck.ts`), 원고 보기(`manuscript.ts`), Slidev 기본 레이아웃 스타일(`styles/layouts.css`), UnoCSS 설정(`setup/unocss.ts`)을 `_core/` 한 벌로 모음
 - hossam · lab · jussam · noel · mitten · editorial · onair가 상대 경로로 불러 씀. 덱 머리말과 쓰는 법은 그대로임
 - 테마 폴더를 따로 옮길 때는 `_core/`를 같은 부모 폴더에 함께 둬야 함
+- 코드 색 설정(`setup/shiki.ts`)도 `_core/setup/`으로 모음. editorial은 이 기반 파일만 공용으로 쓰고 인포그래픽 컴포넌트 15종은 그대로 테마에 둠
 
 ### 공용 컴포넌트 `_core/components/` (hossam · onair)
 
