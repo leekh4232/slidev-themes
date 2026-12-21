@@ -16,6 +16,15 @@
 - hossam `Host`도 `camera` 프롭으로 웹캠 영상을 띄움. 기본 그림은 토끼 그대로임
 - onair CSS의 컴포넌트 클래스가 `oa-`로 시작함(`.card` → `.oa-card`, `.win` → `.oa-win` …). 덱에서 이 클래스를 직접 쓰지 않았으면 고칠 것 없음
 
+### 공용 컴포넌트 · CSS (jussam · noel · mitten · lab)
+
+- jussam · noel · mitten이 따로 두던 컴포넌트를 `_core/components/`로 모음. 세 테마의 `components/`에는 다시 내보내기 파일만 남음
+- jussam의 Card · Bars는 공용 이름 `Panel` · `ColBars`가 생김. 예전 이름은 별칭으로 그대로 씀
+- hossam과 jussam 계열이 따로 두던 `Stat` · `Chip` · `Flow` · `Timeline`이 한 벌이 됨. `Stat`의 `n` 모양과 `Timeline`의 `events` 모양은 jussam 계열에서만 그려짐
+- `jussam.css` 사본 세 벌을 `_core/styles/jussam.css`(공용 규칙) · `jussam-extra.css`(jussam · mitten만)로 줄임. 테마에는 색 토큰(`shared.css`)과 skin css만 남음
+- lab의 Callout · Chip · Core · Grid · Steps · Tile을 공용 판에 흡수함. lab 모양(옅은 색 면)은 `html.st-tint`로 가르고, `Prompt`에 `tag` 프롭이 생김
+- 모든 테마의 화면은 그대로임
+
 ## 1.0.0 (2026-12-21)
 
 - 테마 아홉 가지가 서로 독립된 폴더로 있던 마지막 판(`f8f6bcc`)

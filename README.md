@@ -125,14 +125,14 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · styles/layouts.css · setup/unocss.ts
-hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/ · setup/(shiki · unocss · shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · step.ts · accent.ts · deck.ts · global-top.vue · package.json
-lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem …) · styles/(lecture.css · shared.css: palette-teal)
-jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · styles/(jussam.css · shared.css)
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(hossam · onair · jussam 계열 · lab 공용 컴포넌트) · styles/(layouts.css · jussam.css · jussam-extra.css) · setup/unocss.ts · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
+hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/(Host, 나머지는 _core 다시 내보내기) · setup/(shiki · unocss · shortcuts) · styles/(lecture.css · shared.css · concept.css · stage.css · onair.css) · deck.ts · global-top.vue · package.json
+lab/        실습 테마. layouts/(cover · section · default · cards) · components/(Problem, 나머지는 _core) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
+jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/
 news/       뉴스 영상풍 발표 테마. layouts/(cover · default) · components/(Num · Box · Bars · Dots) · styles/news.css
-onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win, hossam에서 옮긴 Callout · Steps · Tile · Punch · Mascot …) · step.ts(클릭 단계 도우미) · accent.ts · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
-noel/       크리스마스 테마(jussam 바탕). styles/(noel.css · noel-skin.css)
+onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(_core 다시 내보내기: Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win · Callout · Steps · Tile · Punch · Mascot …) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
+noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
 explainer/  개념 설명 영상풍 테마. layouts/(default · section · blank · cover) · styles/(fonts.css · explainer.css) · fonts/(Pretendard woff2 · OFL.txt) · term.ts
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 화면(img/) · 예제 덱(examples/)

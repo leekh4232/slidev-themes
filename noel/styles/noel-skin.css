@@ -1,5 +1,5 @@
 /* noel 테마의 겉모습 — 크리스마스 밤. 짙은 전나무색 바탕 · 금색 선 · 빨강 포인트 · 내리는 눈 · 지팡이 사탕 줄무늬.
-   noel.css(구조 · 컴포넌트) 뒤에 불러와 색 토큰과 장식만 덮어쓴다. 눈 내리는 움직임은 html.no-anim · 동작 줄이기 설정에서 멈춘다. */
+   jussam 계열 공용 CSS(_core/styles/jussam.css, 구조 · 컴포넌트) 뒤에 불러와 색 토큰과 장식만 덮어쓴다. 눈 내리는 움직임은 html.no-anim · 동작 줄이기 설정에서 멈춘다. */
 @import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
 
 /* 밝은 테마: 크림색 카드 종이 */

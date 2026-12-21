@@ -1,5 +1,5 @@
 /* mitten 테마의 겉모습 — 눈 오는 날의 벙어리장갑. 눈빛 하늘색 바탕 · 볼 빨간 분홍 · 민트 · 동글동글한 제목 글꼴 · 내리는 눈 · 바닥에 쌓인 눈 · 목도리 줄무늬.
-   mitten.css(구조 · 컴포넌트) 뒤에 불러와 색 토큰과 장식만 덮어쓴다. 움직임은 html.no-anim · 동작 줄이기 설정 · 인쇄에서 멈춘다. */
+   jussam 계열 공용 CSS(_core/styles/jussam.css · jussam-extra.css, 구조 · 컴포넌트) 뒤에 불러와 색 토큰과 장식만 덮어쓴다. 움직임은 html.no-anim · 동작 줄이기 설정 · 인쇄에서 멈춘다. */
 @import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
 
 /* 밝은 테마: 눈 내린 낮 */

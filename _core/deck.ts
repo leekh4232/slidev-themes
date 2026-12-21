@@ -6,7 +6,8 @@
 //   manuscript: true | false (기본: 켬) — 사이드바에 📄 원고 버튼을 둔다. 누르면 덱 원고(md)를 깃헙 스타일 일반 페이지로 본다
 // 테마 CSS 는 <html> 의 테마 클래스(lecture · jussam …) 아래에 묶여 있어서, 이 함수를 쓰는 곳(레이아웃·global-top)이 클래스를 붙인다.
 // 공용 판: 테마의 deck.ts 가 useDeckBase(<테마 클래스>, …모양 클래스) 를 부르고, 테마만의 옵션(vivid · palette …)은 돌려받은 fm 으로 읽는다.
-// 모양 클래스: st-round 면 공용 컴포넌트(Callout · Tile · Steps)가 둥근 모서리와 안쪽 그림자 막대로 그린다(없으면 직각).
+// 모양 클래스: st-round 면 공용 컴포넌트(Callout · Tile · Steps …)가 둥근 모서리와 안쪽 그림자 막대로(onair), st-jussam 이면 jussam 계열 공용 CSS(_core/styles/jussam.css)와 그 모양으로,
+//   st-tint 면 옅은 색 면 모양으로(lab) 그린다. 없으면 hossam 의 직각 모양.
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 
