@@ -14,19 +14,26 @@ html.onair, html.onair .oa-board:not(.bare), html.onair .oa-video, html.onair .w
   --heading: var(--oa-ink); --text: var(--oa-ink); --fg: var(--oa-ink); --fg-2: var(--oa-sub);
   --bg: var(--oa-panel); --card: var(--oa-panel); --surface: var(--oa-panel2); --surface-2: var(--oa-track);
   --line: var(--oa-line); --line-2: var(--oa-line2); --ease: var(--oa-ease);
-  --cx-ink: var(--oa-on-fill);   /* 색 면 · 띠 위의 글자 */
   /* 반전 타일(Tile kind="fill"): 글자색 바탕에 패널색 글자 */
   --inv: var(--oa-ink); --on-inv: var(--oa-panel); --on-inv-2: var(--oa-line2);
 }
-/* 반전 바탕 위 강조색: 밝은 색 자리(반전 바탕이 어두움)는 채움색 그대로, 어두운 색 자리(반전 바탕이 밝음)는 채움색을 어둡게 */
+/* 색 면 · 띠 위의 글자(--cx-ink): 밝은 색 자리는 강조색이 진해 흰 글자, 어두운 색 자리는 강조색이 밝아 먹색 글자.
+   반전 바탕 위 강조색: 밝은 색 자리(반전 바탕이 어두움)는 채움색 그대로, 어두운 색 자리(반전 바탕이 밝음)는 진한 강조색 */
 html.onair, html.onair .oa-board:not(.bare) {
+  --cx-ink: var(--oa-panel);
   --py-inv: var(--oa-blu-fill); --ai-inv: var(--oa-red-fill); --ok-inv: var(--oa-grn-fill); --yellow-inv: var(--oa-amb-fill);
   --warn-inv: var(--oa-amb-fill); --danger-inv: var(--oa-red-fill); --muted-inv: var(--oa-gray-fill);
 }
 html.onair.dark, html.onair .oa-video, html.onair .win.dark {
+  --cx-ink: var(--oa-on-fill);
   --py-inv: var(--oa-blu); --ai-inv: var(--oa-red); --ok-inv: var(--oa-grn); --yellow-inv: var(--oa-amb);
   --warn-inv: var(--oa-amb); --danger-inv: var(--oa-red); --muted-inv: var(--oa-mute);
 }
+
+/* ── Output: 안에 넣은 코드 펜스는 상자와 한 몸으로(자체 바탕 · 테두리 · 줄 번호를 지움), 글자는 어두운 바탕용 색 ── */
+.onair .callout.output :is(.slidev-code, pre.shiki) { background: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important; }
+.onair .callout.output .slidev-code code .line::before { display: none !important; }
+.onair .callout.output .shiki span { color: var(--shiki-dark, #dbe4f3) !important; }
 
 /* ── Grid ── */
 .onair .grid-cells { display: grid; }
@@ -109,8 +116,9 @@ html.onair:not(.no-anim) .onair .versus-row.slidev-vclick-hidden .versus-bar { t
   min-width: 9rem; padding: 1.6rem 1.4rem; border: 3px solid var(--line-2); border-radius: var(--oa-r); background: var(--surface);
   font-size: 2.2rem; font-weight: 900; color: var(--heading); transition: all 0.4s var(--ease);
 }
-.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)) .pick-item { opacity: 0.3; }
-.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)) .pick-item.chosen { opacity: 1; transform: scale(1.12); color: var(--cx-ink); background: var(--c); border-color: var(--c); }
+/* 애니메이션을 끄면 클릭 단계가 처음부터 다 보이므로(onair.css) 고른 모습도 처음부터 보인다 */
+:is(.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)), html.no-anim .onair .pick) .pick-item { opacity: 0.3; }
+:is(.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)), html.no-anim .onair .pick) .pick-item.chosen { opacity: 1; transform: scale(1.12); color: var(--cx-ink); background: var(--c); border-color: var(--c); }
 .onair .pick-on { min-height: 3.6rem; }
 .onair .pick-note { font-size: 3rem; font-weight: 900; letter-spacing: -0.035em; color: var(--c); }
 
