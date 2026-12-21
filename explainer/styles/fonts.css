@@ -1,5 +1,0 @@
-/* Pretendard 1.3.9 (SIL OFL 1.1, ../fonts/OFL.txt). KS X 1001 한글 2,350자 + 영문 · 숫자만 담은 subset이라 인터넷 없이 나온다 */
-@font-face { font-family: 'Pretendard'; font-weight: 400; font-display: block; src: url('../fonts/Pretendard-Regular.subset.woff2') format('woff2'); }
-@font-face { font-family: 'Pretendard'; font-weight: 600; font-display: block; src: url('../fonts/Pretendard-SemiBold.subset.woff2') format('woff2'); }
-@font-face { font-family: 'Pretendard'; font-weight: 700; font-display: block; src: url('../fonts/Pretendard-Bold.subset.woff2') format('woff2'); }
-@font-face { font-family: 'Pretendard'; font-weight: 800; font-display: block; src: url('../fonts/Pretendard-ExtraBold.subset.woff2') format('woff2'); }
