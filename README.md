@@ -9,13 +9,14 @@
 ![theme onair](https://img.shields.io/badge/theme-onair-17a865)
 ![theme noel](https://img.shields.io/badge/theme-noel-1f6b45)
 ![theme mitten](https://img.shields.io/badge/theme-mitten-c2416b)
+![theme explainer](https://img.shields.io/badge/theme-explainer-15191c)
 [![Last commit](https://img.shields.io/github/last-commit/leekh4232/slidev-themes?color=7c5cff)](https://github.com/leekh4232/slidev-themes/commits/main)
 [![Open with Slidev](https://img.shields.io/badge/Open%20with%20Slidev-VS%20Code-007ACC)](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
 
-[Slidev](https://sli.dev) 테마 여덟 가지를 담은 저장소입니다. 테마는 서로 의존하지 않는 독립 폴더입니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마는 서로 의존하지 않는 독립 폴더입니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -27,6 +28,7 @@
 | `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://slidev-themes.hossam.kr/onair.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 컴포넌트 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
 | `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 장소(place) · 사진(photos) 레이아웃 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
+| `explainer` | 영상 | 개념 설명 영상. 점 격자 바탕 위에 카드 · 앱 창 · 말풍선을 좌표로 놓는 1920×1080 쪽 | [explainer.html](https://slidev-themes.hossam.kr/explainer.html) |
 
 각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다.
 
@@ -79,6 +81,10 @@ onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossa
 ![noel 표지](docs/img/noel-cover.jpg)
 ![mitten 장소 소개](docs/img/mitten-place.jpg)
 
+`explainer`는 개념을 하나씩 짚는 설명 영상처럼 보이는 테마입니다. 캔버스는 1920×1080이고, 밝은 회청 점 격자 바탕에 흰 카드 · 검은 앱 창 · 말풍선 · 컨텍스트 윈도우 격자를 `ex-at` 클래스와 인라인 좌표(px)로 놓습니다. 레이아웃은 왼쪽 위 용어 딱지가 붙는 `default`(`term: '01 에이전트'`), 어두운 제목 카드에 5×3 썸네일을 깔고 `active` 번째 칸만 밝히는 `section`, 바탕만 있는 `blank` 세 가지입니다. 글꼴 Pretendard를 테마 안에 담아 인터넷 없이도 나오고, 목차 사이드바와 어두운 바탕은 없습니다. 자세한 내용은 [explainer 사용법](https://slidev-themes.hossam.kr/explainer.html)과 [explainer/README.md](explainer/README.md)에 있습니다.
+
+![explainer 앱 창과 표 카드](docs/img/explainer-win.jpg)
+
 ## 쓰는 법
 
 이 저장소를 받은 뒤, 슬라이드 md 파일의 프런트매터에 테마 폴더 경로를 적습니다. 경로는 md 파일이 있는 폴더 기준입니다.
@@ -89,7 +95,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · editorial · news · onair · noel · mitten
+theme: ./slidev-themes/hossam   # lab · jussam · editorial · news · onair · noel · mitten · explainer
 sidebar: true        # 생략하면 켬. 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -112,6 +118,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/onair-example.md](docs/examples/onair-example.md): onair · 양말 실종 사건(가상의 이야기). 처음부터 끝까지 이어지는 3분짜리 영상 한 편. 레이아웃 3종, 컴포넌트 13종, 단계별 대본과 동영상 클립(`docs/examples/public/clips/`).
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
+- [docs/examples/explainer-example.md](docs/examples/explainer-example.md): explainer · AI 에이전트 핵심 용어. 레이아웃 3종과 카드 · 앱 창 · 말풍선 · 격자 · 훅 카드 · 자막.
 
 ## 폴더 구조
 
@@ -124,6 +131,7 @@ news/       뉴스 영상풍 발표 테마. layouts/(cover · default) · compon
 onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win, hossam에서 옮긴 Callout · Steps · Tile · Punch · Mascot …) · step.ts(클릭 단계 도우미) · accent.ts · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 바탕). styles/(noel.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
+explainer/  개념 설명 영상풍 테마. layouts/(default · section · blank · cover) · styles/(fonts.css · explainer.css) · fonts/(Pretendard woff2 · OFL.txt) · term.ts
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 화면(img/) · 예제 덱(examples/)
 tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다
 ```

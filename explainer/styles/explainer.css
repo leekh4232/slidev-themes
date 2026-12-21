@@ -1,0 +1,188 @@
+/* explainer: 개념 설명 영상풍 테마. 캔버스 1920×1080이고 px 값은 그 화면 기준이다 */
+:root {
+  --ex-ink: #15191c;      /* 글 · 용어 딱지 · 제목 카드 바탕 */
+  --ex-mute: #6b7177;     /* 흐린 글 */
+  --ex-line: #e2e6ea;     /* 카드 테두리 · 구분선 */
+  --ex-soft: #f1f4f7;     /* 요청 알약 · 아이콘 칸 */
+  --ex-dot: #c8cdd1;      /* 바탕 점 격자 */
+  --ex-green: #22c55e;
+  --ex-blue: #3b72e6;
+  --ex-claude: #d97757;
+  --ex-codex: #2b44f0;
+  --ex-win: #1a1a1a;      /* 앱 창 */
+  --ex-win-2: #2a2a2a;    /* 창 안의 말풍선 · 입력줄 */
+  --ex-shadow: 0 10px 30px rgb(30 40 50 / .06);
+}
+
+.slidev-layout.explainer {
+  position: relative; width: 100%; height: 100%; padding: 0; overflow: hidden; box-sizing: border-box;
+  color: var(--ex-ink);
+  font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 32px; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all;
+}
+.explainer p, .explainer h1, .explainer h2, .explainer h3, .explainer ul { margin: 0; }
+.explainer *, .explainer *::before, .explainer *::after { box-sizing: border-box; }
+
+/* 밝은 회청 그라데이션 + 48px 점 격자 + 가운데 옅은 빛 */
+.ex-bg {
+  background:
+    radial-gradient(circle, var(--ex-dot) 1.5px, transparent 2px) 24px 24px / 48px 48px,
+    radial-gradient(ellipse 60% 55% at 45% 38%, rgb(255 255 255 / .75), transparent 70%),
+    linear-gradient(#eaeff3, #e1e6ea);
+}
+
+/* 왼쪽 위 용어 딱지 */
+.ex-term {
+  position: absolute; left: 48px; top: 40px; z-index: 5; height: 72px; padding: 0 30px 0 26px;
+  display: flex; align-items: center; gap: 24px; border-radius: 16px;
+  background: var(--ex-ink); color: #fff; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.01em;
+}
+
+/* 어두운 제목 카드: 제목 가운데 y≈250, 썸네일 칸 176×132 · 가로 간격 340 · 세로 간격 196 */
+.ex-section { background: var(--ex-ink); color: #fff; }
+.ex-section-title {
+  position: absolute; left: 0; right: 0; top: 190px; height: 120px;
+  display: flex; justify-content: center; align-items: center; gap: 60px;
+  color: #fff; font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+}
+.ex-thumbs {
+  position: absolute; left: 192px; top: 387px;
+  display: grid; grid-template-columns: repeat(5, 176px); grid-auto-rows: 132px; column-gap: 164px; row-gap: 64px;
+}
+.ex-thumb { border-radius: 10px; overflow: hidden; background: #fff; opacity: .32; transition: transform .4s, opacity .4s; }
+.ex-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-thumb.on { opacity: 1; transform: scale(1.16); box-shadow: 0 12px 40px rgb(0 0 0 / .35); z-index: 1; }
+
+/* 공통 */
+.ex-at { position: absolute; }
+.ex-dim { opacity: .35; filter: blur(3px); }
+.ex-label { font-size: 48px; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; color: var(--ex-ink); }
+.ex-label.sm { font-size: 32px; }
+.ex-label.lg { font-size: 64px; }
+
+/* 아이콘: ex-ico + file · folder · bolt · check · plus. 글리프는 글자 색(currentColor), 칸 바탕은 background */
+.ex-ico { display: inline-grid; place-items: center; flex: none; width: 1.2em; height: 1.2em; vertical-align: -.2em; }
+.ex-ico::before { content: ''; width: 72%; height: 72%; background: currentColor; }
+.ex-ico.file { --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3C/svg%3E"); }
+.ex-ico.folder { --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
+.ex-ico.bolt { --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E"); }
+.ex-ico.check, .ex-ok { --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.ex-ico.plus, .ex-plus { --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/svg%3E"); }
+
+/* 아이콘 글리프는 모두 --ex-ico 그림을 마스크로 칠한다 */
+.ex-ico::before, .ex-ok, .ex-plus, .ex-send::before { -webkit-mask: var(--ex-ico) center / contain no-repeat; mask: var(--ex-ico) center / contain no-repeat; }
+
+/* 카드. 크기는 font-size 하나로 함께 줄고 는다 */
+.ex-card { background: #fff; border: 1.5px solid var(--ex-line); border-radius: 24px; box-shadow: var(--ex-shadow); overflow: hidden; }
+.ex-card-head {
+  display: flex; align-items: center; gap: .6em; padding: .9em 1.15em;
+  border-bottom: 1.5px solid var(--ex-line); font-size: 1.2em; font-weight: 700; line-height: 1.2;
+}
+.ex-card-head .ex-ico { width: 1.6em; height: 1.6em; border-radius: .3em; background: var(--ex-soft); color: #3a3f44; }
+.ex-card-head .ex-ico::before { width: 50%; height: 50%; }
+.ex-ask { margin: .75em 1.15em 0; padding: .55em .8em; border-radius: 16px; background: var(--ex-soft); font-size: 1.06em; }
+.ex-checks { list-style: none; padding: .5em 1.15em .7em; }
+.ex-checks li { display: flex; align-items: center; gap: .55em; margin: .55em 0; font-size: 1.06em; }
+.ex-checks li::before { content: ''; flex: none; width: 1.2em; height: 1.2em; border-radius: 50%; border: 2px solid #c9ced3; }
+.ex-checks li.done::before {
+  border: 0; background: var(--ex-green) center / 70% no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.ex-lines { padding: .7em 1.15em .8em; }
+.ex-lines p { margin: .3em 0; }
+.ex-lines.numbered { counter-reset: ex-line; }
+.ex-lines.numbered p { counter-increment: ex-line; display: flex; gap: .7em; }
+.ex-lines.numbered p::before { content: counter(ex-line); flex: none; width: 1em; text-align: right; color: #9aa0a6; font-size: .8em; line-height: 1.75; }
+
+/* 앱 창(Claude Code · Codex). 창 크기는 인라인 width · height로 정한다 */
+.ex-win {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 28px;
+  background: var(--ex-win); color: #fff; font-size: 24px; box-shadow: 0 20px 50px rgb(20 25 30 / .18);
+}
+.ex-win-head { display: flex; align-items: center; gap: 12px; padding: 24px 28px 8px; font-size: 1em; font-weight: 700; flex: none; }
+.ex-win-head img { height: 1.45em; width: auto; border-radius: 6px; }
+.ex-win-body { flex: 1; min-height: 0; padding: 16px 28px; display: flex; flex-direction: column; gap: .9em; overflow: hidden; }
+.ex-user { align-self: flex-end; max-width: 85%; padding: .75em 1.5em; border-radius: 18px; background: var(--ex-win-2); }
+.ex-say { color: inherit; }
+.ex-tool { display: flex; align-items: baseline; gap: .4em; color: #8e8e8e; }
+.ex-tool b { color: #fff; font-weight: 700; }
+.ex-ok { display: inline-block; margin-left: auto; width: 1em; height: 1em; align-self: center; background: var(--ex-green); }
+.ex-win-input {
+  flex: none; margin: 8px 28px 24px; min-height: 3.2em; padding: .55em .65em .55em .8em;
+  display: flex; align-items: flex-end; justify-content: space-between; border-radius: 22px; background: var(--ex-win-2);
+}
+.ex-plus { display: inline-block; width: 1.3em; height: 1.3em; margin-bottom: .35em; background: currentColor; }
+.ex-send {
+  display: inline-grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--ex-claude);
+  --ex-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E");
+}
+.ex-send::before { content: ''; width: 55%; height: 55%; background: #fff; }
+.ex-send.claude { background: var(--ex-claude); }
+.ex-send.codex { background: var(--ex-codex); }
+.ex-send.stop::before { width: 30%; height: 30%; border-radius: 3px; -webkit-mask: none; mask: none; }
+.ex-win.light { background: #fff; color: var(--ex-ink); border: 1.5px solid var(--ex-line); box-shadow: var(--ex-shadow); }
+.ex-win.light .ex-user, .ex-win.light .ex-win-input { background: var(--ex-soft); }
+.ex-win.light .ex-tool b { color: var(--ex-ink); }
+
+/* 말풍선 · 칩 · 단추 */
+.ex-bubble {
+  padding: .55em .8em; border: 2px solid #bfc4c9; border-radius: 14px; background: #fff;
+  color: var(--ex-ink); font-size: 32px; line-height: 1.3; white-space: nowrap;
+}
+.ex-bubble.agent { border-color: var(--ex-blue); }
+.ex-chip {
+  display: inline-block; padding: .12em .5em; border: 1px solid #dde1e5; border-radius: 8px;
+  background: #eef1f4; color: #4a5056; font-size: .8em; line-height: 1.35; white-space: nowrap;
+}
+.ex-stop {
+  padding: .4em 1.1em; border: 2px solid #b5b9be; border-radius: 16px; background: #c9ccd0;
+  color: #6b7076; font-size: 40px; font-weight: 700; line-height: 1.2;
+}
+
+/* 컨텍스트 윈도우 격자: g 초록 · k 회색 · b 파랑 · 없음 빈칸. 칸 크기는 너비와 --cols, 칸 사이는 --gap */
+.ex-ctx {
+  display: grid; grid-template-columns: repeat(var(--cols, 10), 1fr); gap: var(--gap, 10px); padding: 18px;
+  background: #fff; border: 1.5px solid var(--ex-line); border-radius: 20px; box-shadow: var(--ex-shadow);
+}
+.ex-ctx i { display: block; aspect-ratio: 1; border-radius: 20%; background: #e6e9ec; transition: background-color .3s; }
+.ex-ctx i.g { background: var(--ex-green); }
+.ex-ctx i.k { background: #a3aab1; }
+.ex-ctx i.b { background: var(--ex-blue); }
+.ex-ctx.bare { padding: 0; background: none; border: 0; box-shadow: none; }
+
+/* 남은 사용량 */
+.ex-usage {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 18px; width: 418px; padding: 24px 24px 26px;
+  background: #fff; border: 1.5px solid var(--ex-line); border-radius: 20px; box-shadow: var(--ex-shadow);
+}
+.ex-usage span { font-size: 22px; color: #4a5056; }
+.ex-usage b { font-size: 32px; font-weight: 800; }
+.ex-usage i { grid-column: 1 / -1; display: block; height: 12px; border-radius: 99px; background: #e6e9ec; overflow: hidden; }
+.ex-usage i::before { content: ''; display: block; width: var(--p, 0%); height: 100%; border-radius: inherit; background: var(--ex-ink); }
+
+/* 훅 카드: 초록 아이콘 칸 + 이름 + 경로 */
+.ex-hook {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 30px; align-items: center; padding: 36px;
+  background: #fff; border: 1.5px solid var(--ex-line); border-radius: 24px; box-shadow: var(--ex-shadow);
+}
+.ex-hook .ex-ico { grid-row: span 2; width: 90px; height: 90px; border-radius: 18px; background: var(--ex-green); color: #fff; }
+.ex-hook .ex-ico::before { width: 46%; height: 46%; }
+.ex-hook b { font-size: 42px; font-weight: 700; line-height: 1.2; align-self: end; }
+.ex-hook small { font-size: 30px; color: var(--ex-mute); align-self: start; }
+
+/* 선택: 아래 자막 알약 */
+.ex-caption {
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 5; white-space: nowrap;
+  padding: 14px 38px; border-radius: 44px; background: rgb(64 68 72 / .92); color: #fff;
+  font-size: 48px; font-weight: 800; line-height: 1.2;
+}
+
+/* 나타남: 클릭 단계(v-click)와 ex-pop은 살짝 커지며 나타난다 */
+.explainer .slidev-vclick-target { transition: opacity .35s ease, scale .35s ease; }
+.explainer .slidev-vclick-hidden { scale: .94; }
+.ex-pop { animation: ex-pop .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ex-pop { from { opacity: 0; scale: .94; } }
+@media print, (prefers-reduced-motion: reduce) {
+  .ex-pop { animation: none; }
+  .explainer .slidev-vclick-target, .ex-thumb { transition: none; }
+}
