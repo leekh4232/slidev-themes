@@ -8,9 +8,9 @@
   python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 docs/img/gallery/<테마>-<이름>.jpg (640×360)
   python3 tools/gallery.py page               # docs/components.html
 
-- 어느 테마에 어떤 컴포넌트가 있는지는 <테마>/components 의 파일 이름에서 읽는다(_core 다시 내보내기는 원본 이름으로 묶음)
+- 모든 테마가 _core/components 의 같은 컴포넌트를 쓴다. 탭마다 같은 칸이 같은 순서로 있고 그림만 그 테마 모양이다
 - 사용 예(SNIPPETS)는 매뉴얼의 예에서 줄였다. 쪽 본문이 그대로 사용 예로 실린다
-- 테마마다 같은 원본을 다른 이름으로 내보내면(onair 의 Chip = Pill) 사용 예의 태그 이름을 그 테마 이름으로 바꾼다
+- 프롭으로 모양을 고르는 이름(Card · Bars · Flow · Stat · Chip)과 Timeline 은 모양마다 칸을 따로 둔다(add 의 v)
 """
 import html
 import re
@@ -21,18 +21,22 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-# 테마 → (사용 예 계열 h · j · e, 찍을 때의 색 모드). 탭 순서도 이 순서
-THEMES = {'hossam': ('h', 'dark'), 'onair': ('h', 'dark'), 'jussam': ('j', 'dark'), 'noel': ('j', 'dark'),
-          'mitten': ('j', 'light'), 'lab': ('h', 'light'), 'editorial': ('e', 'light')}
-LEGACY = {'OnairChip', 'OnairFlow', 'OnairStat'}         # 예전 이름. 칸 제목에는 쓰지 않고 「다른 이름」에만 적는다
-# 원본 이름 → (한 줄 설명, 사용 예). 같은 원본이라도 테마 계열(h · j)마다 예가 다르면 계열 이름을 붙인 키를 먼저 찾는다
+# 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
+THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
+# 칸 id(이름, 모양이 여럿이면 이름-v) → (이름, 한 줄 설명, 사용 예, 보드 여부). 넣은 순서가 칸 순서
 # 사용 예 앞에 '---\n…\n---\n' 머리말을 두면 그 쪽의 프런트매터가 된다. board=True 는 좌표로 놓는 보드 컴포넌트
 # 사용 예가 None 이면 그림 없는 부품(레이아웃이 그리는 것 · 빈 여백)이라 칸 대신 탭 아래 한 줄로 적는다
 SNIPPETS = {}
 
 
-def add(name, desc, md, board=False, fam=None):
-    SNIPPETS[f'{fam}:{name}' if fam else name] = (desc, md and md.strip('\n'), board)
+def add(name, desc, md, board=False, v=None):
+    SNIPPETS[f'{name}-{v}' if v else name] = (name, desc, md and md.strip('\n'), board)
+
+
+def same_as(name, desc, src, v):
+    """모양 고르기 이름(Bars 등)의 한 모양: src 컴포넌트의 사용 예를 태그 이름만 바꿔 쓴다"""
+    _, _, md, board = SNIPPETS[src]
+    add(name, desc, re.sub(rf'(</?){src}\b', rf'\g<1>{name}', md), board, v)
 
 
 add('SeriesBar', '레이아웃이 그리는 상단 시리즈 바', None)
@@ -68,17 +72,17 @@ add('Steps', '번호 목록', '''<Steps color="py">
 <li>f-문자열로 한 줄을 만든다</li>
 <li><code>print()</code> 로 출력한다</li>
 </Steps>''')
-add('Flow', '가로 흐름도', '''<Flow color="ok">
+add('Flow', '가로 흐름도(li 슬롯)', '''<Flow color="ok">
 <li>📥<b>수집</b>관찰 · 설문 · 실험</li>
 <li>🧮<b>요약</b>표 · 그래프 · 통계량</li>
 <li>🔍<b>분석</b>추론 · 예측</li>
 </Flow>''')
-add('Timeline', '시간 순서 목록', '''<Timeline>
+add('Timeline', '시간 순서 목록(li 슬롯)', '''<Timeline>
 <li><b>1991</b>귀도 반 로섬이 첫 버전을 공개</li>
 <li><b>2008</b>파이썬 3.0</li>
 <li class="now"><b>오늘</b>3강 변수와 자료형</li>
 </Timeline>''')
-add('Stat', '큰 숫자 타일', '''<Grid cols="2">
+add('Stat', '큰 숫자 타일(value · unit)', '''<Grid cols="2">
 <Stat value="1,024" unit="TB" label="= 1 페타바이트" />
 <Stat value="4" unit="PB" label="페이스북이 하루에 만드는 데이터" color="ai">2021년 기준</Stat>
 </Grid>''')
@@ -88,7 +92,7 @@ add('Tile', '머리표 · 제목 · 값이 있는 타일', '''<Grid cols="3" gap
 <Tile tag="결과" value="4" color="ok">기본 자료형의 수</Tile>
 </Grid>''')
 add('Core', '핵심 한 줄', '<Core>값에 이름표를 붙이면, 이름만으로 값을 꺼내 쓴다</Core>')
-add('Chip', '글 사이의 작은 칩', '''<p><Chip color="ai">자료형</Chip> int · float · str · <Chip kind="fill">함수</Chip> type()</p>
+add('Chip', '글 사이의 작은 칩(color · kind)', '''<p><Chip color="ai">자료형</Chip> int · float · str · <Chip kind="fill">함수</Chip> type()</p>
 
 <p><Chip kind="outline" color="ink">필수</Chip> <Chip kind="dashed" color="muted">선택</Chip></p>''')
 add('YoutubeCard', '누르면 재생되는 유튜브 썸네일', '<YoutubeCard id="3VG2OgkRJK0" width="100%" height="360" />')
@@ -104,7 +108,7 @@ add('Pick', '여럿 중 하나 고르기', '<Pick lead="어느 테마를 쓸까"
 add('Mascot', '말하는 캐릭터', '<Mascot pose="wave" :size="260" name="Claude Code" />')
 add('Glyph', '파일 · 폴더 같은 그림 글자', '<p><Glyph name="folder" /> → <Glyph name="file" :size="120" /></p>')
 add('AgentLoop', '에이전트가 도는 고리 그림', '<AgentLoop />')
-add('Card', '둥근 카드(번호 · 이름표 · 제목)', '''<div class="g3">
+add('Card', '카드(label · title · num · kind)', '''<div class="g3">
 <Card label="침실" title="침대 밑">
 
 - 벗어 던진 양말이 굴러 들어감
@@ -119,11 +123,11 @@ add('Card', '둥근 카드(번호 · 이름표 · 제목)', '''<div class="g3">
 </div>''')
 add('Metric', '큰 숫자 칸', '''<Metric glow big top="한 달 동안 사라진 양말" v="14 → 3짝" sub="찾지 못한 양말은 0짝" />
 <Metric top="확인 횟수" v="3번" sub="돌리기 전 · 널 때 · 갤 때" />''')
-add('Bars', '쪽이 열리면 차오르는 가로 막대', '''<Bars :max="6" :rows="[
+add('Bars', '쪽이 열리면 차오르는 가로 막대(rows)', '''<Bars :max="6" :rows="[
   ['침대 밑', 5, '5짝', 'on', '침실'],
   ['세탁기 문 틈', 4, '4짝', 'blu', '세탁실'],
   ['소파 틈', 2, '2짝', 'gray', '거실'],
-]" />''', fam='h')
+]" />''')
 add('Clip', '쪽에 들어서면 재생되는 동영상', '<Clip src="/clips/onair-demo.mp4" :start="2" :end="7" title="짝 맞추기" />')
 add('Host', '진행자 캐릭터', '<Host talk name="진행자" />')
 add('Pill', '점이 붙는 작은 딱지', '<p><Pill kind="grn" dot>3분 생활 수사</Pill> <Pill kind="blu">2편</Pill></p>')
@@ -172,20 +176,20 @@ add('Problem', '코딩 문제 상자(난이도 · 번호 · 시간)', '''<Proble
 </Problem>''')
 
 # ── jussam · noel · mitten 계열 ──────────────────────────────────────────
-add('Grid', '칸을 나눠 놓는 격자', '''<Grid cols="2" gap="18">
+add('Card', '머리표 · 제목 카드(k · t, Panel 모양)', '''<Grid cols="2" gap="18">
 <Card acc k="web" t="리뷰어 쏠림">리뷰의 70%가 두 사람에게 몰린다</Card>
 <Card acc k="mobile" t="큰 PR">PR 평균 900줄, 리뷰 대기 2.5일</Card>
-</Grid>''', fam='j')
+</Grid>''', v='kt')
 add('Panel', '머리표 · 제목이 있는 카드', '''<Panel lg acc k="why it matters" t="리뷰가 빨라진 이유">
 
 테스트가 있으면 리뷰어가 직접 돌려 보지 않아도 된다
 
 </Panel>''')
-add('Stat', '큰 숫자 카드(눈금 막대)', '''<Grid cols="3">
+add('Stat', '큰 숫자 카드(n · fill 눈금 막대)', '''<Grid cols="3">
 <Stat n="42" unit="회" label="9월 배포 횟수" :fill="84" :mark="50" scale="50회" />
 <Stat n="2.1" unit="%" label="배포 실패율" :fill="21" scale="10%" />
 <Stat n="40" unit="분" label="핫픽스 리드타임" :fill="33" scale="2시간" />
-</Grid>''', fam='j')
+</Grid>''', v='n')
 add('Kicker', '쪽 끝 맺음말', '''<Kicker>알림 확인이 배포 작업의 세 배</Kicker>
 
 <Kicker muted>규칙보다 먼저, 기다리는 시간이 보이게 만든다</Kicker>''')
@@ -218,7 +222,7 @@ add('Side', 'BeforeAfter 의 한쪽', '''<BeforeAfter>
 <Side from k="before" v="빨리 끄기">복구 시간만 재고 끝</Side>
 <Side to k="after" v="다시 안 나게">재발 건수를 지표로 본다</Side>
 </BeforeAfter>''')
-add('Timeline', '날짜 축 타임라인', '''---
+add('Timeline', '날짜 축 타임라인(events)', '''---
 timeline:
   start: 2026-07-01
   end: 2026-10-01
@@ -226,7 +230,7 @@ timeline:
     - { date: 2026.07.14, name: CI 캐시 도입, org: platform, desc: 빌드 시간 14분 → 6분 }
     - { date: 2026.09.22, name: 카나리 배포, org: platform · sre, desc: 5% 트래픽으로 먼저 검증, hl: true }
 ---
-<Timeline v-bind="$frontmatter.timeline" />''', fam='j')
+<Timeline v-bind="$frontmatter.timeline" />''', v='events')
 add('Gauge', '반원 게이지', '<Gauge :value="91" label="자동 배포 비율" note="수동 배포는 핫픽스뿐" />')
 add('Slope', '두 시점을 잇는 기울기', '<Slope k="deploy frequency" t="주당 배포 횟수" :from="[\'7월\', 3]" :to="[\'9월\', 11]" :max="12" unit="회" />')
 add('Funnel', '단계마다 좁아지는 퍼널', '''<Funnel title="분기 장애 처리 단계 · 건수" :rows="[['알림 발생', '184', 100], ['사람이 확인', '61', 72], ['장애로 분류', '12', 46], ['포스트모템', '5', 30]]" />''')
@@ -300,7 +304,7 @@ add('Review', '잘한 점과 한계를 맞대는 총평판', '''<Review :good="[
   {text:'날씨와 생활인구를 따로 보여 주었습니다.'},
   {text:'어느 쪽이 대여를 늘렸는지 가를 수 없습니다.'}
 ]" foot="이 한계는 그래프를 더 그려서는 풀리지 않습니다." />''')
-add('Bars', '비율 가로 막대', '''<Bars title="맑은 날 대여 비율" :items="[{label:'도심권',value:71.2},{label:'동남권',value:82.9}]" note="최종 보고서 p.12" />''', fam='e')
+add('Bars', '비율 가로 막대(items)', '''<Bars title="맑은 날 대여 비율" :items="[{label:'도심권',value:71.2},{label:'동남권',value:82.9}]" note="최종 보고서 p.12" />''', v='items')
 add('Trend', '꺾은선 추세와 사실 칸', '''<Trend title="월별 대여 건수(만 건)" :points="[
   {label:'25.01',value:82},{label:'25.02',value:88},{label:'25.03',value:121},{label:'25.04',value:168}
 ]" :marks="[{at:2,text:'대여소 증설'}]" :min="50" :max="250" unit="만 건"
@@ -308,11 +312,11 @@ add('Trend', '꺾은선 추세와 사실 칸', '''<Trend title="월별 대여 �
 add('Dumbbell', '두 값을 잇는 덤벨 비교', '''<Dumbbell title="요인과 월 대여 건수의 상관계수" aLabel="25개 자치구" bLabel="1위 구 제외" :rows="[
   {label:'대여소 수',a:0.78,b:0.52},{label:'생활인구',a:0.61,b:0.34}
 ]" />''')
-add('Flow', '단계 카드 흐름도', '''<Flow :steps="[
+add('Flow', '단계 카드 흐름도(steps)', '''<Flow :steps="[
   {kicker:'출발점', title:'따로 그린 날씨와 생활인구', text:'둘을 함께 맞춘 관계에는 아직 답하지 않았습니다.'},
   {kicker:'필요한 결론', title:'다른 조건을 맞춘 관계', text:'대여소 수가 같을 때, 기온이 높은 달에 대여가 더 많은가'},
   {kicker:'필요한 분석', title:'선형회귀', text:'여러 요인을 한 모델에 함께 넣습니다.'}
-]" />''', fam='e')
+]" />''', v='steps')
 add('Lanes', '질문별 흐름 띠', '''<Lanes :heads="['출발점','필요한 결론','필요한 분석']" :lanes="[
   {tag:'Q1', title:'날씨', steps:[
     {kicker:'맑은 날 비율 비교', text:'기온과 강수가 함께 움직입니다.'},
@@ -357,31 +361,36 @@ add('CanCannot', '말할 수 있는 것과 없는 것', '''<CanCannot :can="['�
 ]" />''')
 
 
-def components(theme):
-    """[(원본 이름, [내보내는 이름 …])]. 원본 이름이 같은 다시 내보내기는 한 칸으로 묶는다"""
-    groups = {}
-    for f in sorted((ROOT / theme / 'components').iterdir()):
-        m = re.search(r"_core/components/(\w+)", f.read_text()) if f.suffix == '.ts' else None
-        groups.setdefault(m.group(1) if m else f.stem, []).append(f.stem)
-    # 칸 제목은 그 테마의 이름(onair 는 Chip, jussam 은 Card)을 먼저, 원본 이름 · 예전 이름은 뒤에
-    return [(src, sorted(names, key=lambda n: (n in LEGACY, n == src, n))) for src, names in groups.items()]
+# 모양 고르기 이름의 나머지 모양: 같은 그림을 그리는 컴포넌트의 사용 예를 이름만 바꿔 쓴다
+same_as('Bars', '묶음 세로 막대(labels · groups, ColBars 모양)', 'ColBars', 'groups')
+same_as('Flow', '좌표로 놓는 흐름도(nodes · edges, NodeFlow 모양)', 'NodeFlow', 'nodes')
+same_as('Stat', '큰 숫자 칸(v · top · sub, Metric 모양)', 'Metric', 'v')
+same_as('Chip', '점이 붙는 작은 딱지(kind=grn · blu … · dot, Pill 모양)', 'Pill', 'dot')
 
 
-def cells(theme):
-    """(그림을 찍을 칸 [(원본, 이름들, 설명, 사용 예, 보드 여부)], 그림 없는 부품 [(이름, 설명)])"""
+def aliases(theme):
+    """{원본 이름: [다른 이름 …]}: 테마 components 의 다시 내보내기 가운데 파일 이름이 원본과 다른 것(OnairChip → Pill …)"""
+    out = {}
+    for p in sorted((ROOT / theme / 'components').glob('*.ts')):
+        m = re.search(r"_core/components/(\w+)", p.read_text())
+        if m and m.group(1) != p.stem:
+            out.setdefault(m.group(1), []).append(p.stem)
+    return out
+
+
+def cells():
+    """(그림을 찍을 칸 [(칸 id, 이름, 설명, 사용 예, 보드 여부)], 그림 없는 부품 [(이름, 설명)]). 모양이 여럿인 이름은 붙여 놓는다"""
+    names = {p.stem for p in (ROOT / '_core/components').glob('*.vue')}
+    missing = names - {e[0] for e in SNIPPETS.values()}
+    if missing:
+        sys.exit(f'사용 예가 없는 컴포넌트: {" · ".join(sorted(missing))}. tools/gallery.py 의 add() 로 더하세요')
+    order = list(dict.fromkeys(e[0] for e in SNIPPETS.values()))
     out, parts = [], []
-    for src, names in components(theme):
-        e = SNIPPETS.get(f'{THEMES[theme][0]}:{src}') or SNIPPETS.get(src)
-        if not e:
-            sys.exit(f'{theme}: {src} 의 사용 예가 없습니다. tools/gallery.py 의 add() 로 더하세요')
-        desc, md, board = e
+    for cid, (name, desc, md, board) in sorted(SNIPPETS.items(), key=lambda kv: order.index(kv[1][0])):
         if md is None:
-            parts.append((src, desc))
-            continue
-        shown = names[0]
-        if shown != src:   # 사용 예 태그를 그 테마가 쓰는 이름으로
-            md = re.sub(rf'(</?){src}\b', rf'\g<1>{shown}', md)
-        out.append((src, names, desc, md, board))
+            parts.append((name, desc))
+        else:
+            out.append((cid, name, desc, md, board))
     return out, parts
 
 
@@ -391,19 +400,19 @@ def split_front(md):
 
 
 def slide(theme, cell):
-    src, names, desc, md, board = cell
+    _, name, desc, md, board = cell
     front, body = split_front(md)
     if board:   # 좌표 컴포넌트는 보드(1000×500) 위에: onair 는 head 머리말이 보드 쪽을 만들고, hossam 은 oa-stage 상자
         if theme == 'onair':
-            front = (front + '\n' if front else '') + f'head: {names[0]}'
+            front = (front + '\n' if front else '') + f'head: {name}'
         else:
             body = f'<div class="oa-stage">\n{body}\n</div>'
     return f'\n---\n{front}\n---\n\n{body}\n' if front else f'\n---\n\n{body}\n'
 
 
 def decks():
-    for t, (_, mode) in THEMES.items():
-        cs, _ = cells(t)
+    cs, _ = cells()
+    for t, mode in THEMES.items():
         head = f'---\ntheme: ../../{t}\ntitle: {t} 컴포넌트 갤러리\nsidebar: false\n'
         if mode == 'light':
             head += 'colorMode: light\n'
@@ -417,32 +426,34 @@ def decks():
 def shots(dist_root):
     out_dir = ROOT / 'docs/img/gallery'
     out_dir.mkdir(parents=True, exist_ok=True)
-    for t, (_, mode) in THEMES.items():
-        cs, _ = cells(t)
+    cs, _ = cells()
+    for t, mode in THEMES.items():
         prefix = Path('/tmp/gallery-shots') / t
-        spec = ','.join(f'{i + 2}?clicks=9:{src}' for i, (src, *_) in enumerate(cs))   # 단계 컴포넌트는 마지막 단계
+        spec = ','.join(f'{i + 2}?clicks=9:{cid}' for i, (cid, *_) in enumerate(cs))   # 단계 컴포넌트는 마지막 단계
         subprocess.run([sys.executable, str(ROOT / 'tools/capture.py'), f'{dist_root}/{t}', str(prefix), spec,
                         '--mode', mode, '--anim'], check=True)
-        for src, *_ in cs:
-            im = Image.open(f'{prefix}-{src}.jpg').convert('RGB').resize((640, 360), Image.LANCZOS)
-            im.save(out_dir / f'{t}-{src}.jpg', quality=72, optimize=True, progressive=True)
+        for cid, *_ in cs:
+            im = Image.open(f'{prefix}-{cid}.jpg').convert('RGB').resize((640, 360), Image.LANCZOS)
+            im.save(out_dir / f'{t}-{cid}.jpg', quality=72, optimize=True, progressive=True)
 
 
 def page():
     tabs, panels = [], []
+    cs, parts = cells()
+    count = len({c[1] for c in cs}) + len(parts)
+    note = f'<p class="parts">그림 없는 부품: {" · ".join(f"{n}({d})" for n, d in parts)}</p>'
     for i, t in enumerate(THEMES):
         checked = ' checked' if i == 0 else ''
         tabs.append(f'<input type="radio" name="theme" id="t-{t}"{checked}><label for="t-{t}">{t}</label>')
-        cs, parts = cells(t)
+        alias = aliases(t)
         items = []
-        for src, names, desc, md, _ in cs:
-            alias = f'<span class="alias">다른 이름 {" · ".join(names[1:])}</span>' if len(names) > 1 else ''
+        for cid, name, desc, md, _ in cs:
+            other = f'<span class="alias">다른 이름 {" · ".join(alias[name])}</span>' if name in alias else ''
             items.append(
-                f'<article><img src="img/gallery/{t}-{src}.jpg" alt="{t}의 {names[0]}" width="640" height="360" loading="lazy" decoding="async">'
-                f'<h2>{names[0]}{alias}</h2><p>{html.escape(desc)}</p>'
+                f'<article><img src="img/gallery/{t}-{cid}.jpg" alt="{t}의 {name}" width="640" height="360" loading="lazy" decoding="async">'
+                f'<h2>{name}{other}</h2><p>{html.escape(desc)}</p>'
                 f'<pre><code>{html.escape(md)}</code></pre></article>')
-        note = f'<p class="parts">그림 없는 부품: {" · ".join(f"{n}({d})" for n, d in parts)}</p>' if parts else ''
-        panels.append(f'<section class="panel" id="p-{t}"><p class="lead"><a href="{t}.html">{t} 매뉴얼</a>의 컴포넌트 {len(items)}종</p>'
+        panels.append(f'<section class="panel" id="p-{t}"><p class="lead"><a href="{t}.html">{t} 매뉴얼</a> · 컴포넌트 {count}종, 그림 {len(items)}칸</p>'
                       f'<div class="grid">{"".join(items)}</div>{note}</section>')
     # 고른 탭의 칸만 보이게: 테마 목록에서 만든다
     show = ', '.join(f'#t-{t}:checked ~ #p-{t}' for t in THEMES) + ' { display: block; }'
@@ -465,7 +476,7 @@ TEMPLATE = '''<!doctype html>
 <body>
 <!-- tools/gallery.py page 가 만든 파일. 그림은 docs/img/gallery/ -->
 <header><a class="brand" href="index.html">Slidev Themes</a><h1>컴포넌트 갤러리</h1>
-<p>테마 탭을 누르면 그 테마로 실제 빌드해 찍은 모양으로 바뀝니다. 그림 아래 코드는 그 그림을 만든 쪽 본문입니다.</p></header>
+<p>모든 테마가 같은 컴포넌트를 씁니다. 테마 탭을 누르면 같은 코드를 그 테마로 빌드해 찍은 모양으로 바뀝니다. 그림 아래 코드는 그 그림을 만든 쪽 본문입니다. Card · Bars · Flow · Stat · Chip은 받은 프롭으로 모양을 고르므로 모양마다 칸을 따로 둡니다.</p></header>
 <main>
 {{TABS}}
 {{PANELS}}

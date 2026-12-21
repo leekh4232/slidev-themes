@@ -7,7 +7,7 @@
 - 사이드바 · 원고 보기 · 넘침 표시(`global-top.vue`), 덱 헤더 옵션(`deck.ts`), 원고 보기(`manuscript.ts`), Slidev 기본 레이아웃 스타일(`styles/layouts.css`), UnoCSS 설정(`setup/unocss.ts`)을 `_core/` 한 벌로 모음
 - hossam · lab · jussam · noel · mitten · editorial · onair가 상대 경로로 불러 씀. 덱 머리말과 쓰는 법은 그대로임
 - 테마 폴더를 따로 옮길 때는 `_core/`를 같은 부모 폴더에 함께 둬야 함
-- 코드 색 설정(`setup/shiki.ts`)도 `_core/setup/`으로 모음. editorial은 이 기반 파일만 공용으로 쓰고 인포그래픽 컴포넌트 15종은 그대로 테마에 둠
+- 코드 색 설정(`setup/shiki.ts`)도 `_core/setup/`으로 모음
 
 ### 공용 컴포넌트 `_core/components/` (hossam · onair)
 
@@ -21,10 +21,19 @@
 
 - jussam · noel · mitten이 따로 두던 컴포넌트를 `_core/components/`로 모음. 세 테마의 `components/`에는 다시 내보내기 파일만 남음
 - jussam의 Card · Bars는 공용 이름 `Panel` · `ColBars`가 생김. 예전 이름은 별칭으로 그대로 씀
-- hossam과 jussam 계열이 따로 두던 `Stat` · `Chip` · `Flow` · `Timeline`이 한 벌이 됨. `Stat`의 `n` 모양과 `Timeline`의 `events` 모양은 jussam 계열에서만 그려짐
+- hossam과 jussam 계열이 따로 두던 `Stat` · `Chip` · `Flow` · `Timeline`이 한 벌이 됨. `Stat`의 `n` 모양과 `Timeline`의 `events` 모양도 모든 테마에서 그려짐
 - `jussam.css` 사본 세 벌을 `_core/styles/jussam.css`(공용 규칙) · `jussam-extra.css`(jussam · mitten만)로 줄임. 테마에는 색 토큰(`shared.css`)과 skin css만 남음
 - lab의 Callout · Chip · Core · Grid · Steps · Tile을 공용 판에 흡수함. lab 모양(옅은 색 면)은 `html.st-tint`로 가르고, `Prompt`에 `tag` 프롭이 생김
 - 모든 테마의 화면은 그대로임
+
+### 모든 테마가 같은 컴포넌트(테마는 스킨)
+
+- 모든 테마가 `_core/components`의 같은 컴포넌트 73종을 씀. editorial의 인포그래픽 15종과 lab의 Problem도 `_core`로 옮김. 예전 이름 OnairChip · OnairFlow · OnairStat도 모든 테마에 있음
+- 테마는 색 · 글꼴 · 모서리 · 그림자만 정함. 공통 토큰 `_core/styles/tokens.css`와 스킨 손잡이 `--skin-*`(모서리 · 그림자 · 글꼴 · 강조색 · 차트 색)로 다른 테마의 컴포넌트도 그 테마 모양으로 그려짐
+- 같은 이름이 테마마다 다른 컴포넌트였던 Card · Bars · Flow · Stat · Chip은 받은 프롭으로 모양을 고름. 프롭이 겹치지 않아 기존 덱은 예전과 같은 모양으로 그려짐
+- 모양이 같던 레이아웃 cards · infographic · magazine(과 lab default)을 `_core/layouts`로 모음. 테마마다 다른 레이아웃은 그대로 테마에 둠
+- 매뉴얼마다 「모든 컴포넌트」 절이 생김. 갤러리는 모든 탭에 같은 칸이 같은 순서로 있음
+- 다른 테마에서 온 컴포넌트는 처음 만든 테마의 글자 크기에 맞춰져 있어 쪽 안에서 크기가 조금 다르게 보일 수 있음
 
 ### 컴포넌트 갤러리
 
