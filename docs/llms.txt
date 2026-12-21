@@ -40,6 +40,7 @@ author: 홍길동 강사    # 생략 가능. 표지 부제 아래 작성자
 - [onair 매뉴얼](https://slidev-themes.hossam.kr/onair.html): 미리보기, 설정, 사이드바와 테마, 카드 쪽과 보드 쪽, 단계로 움직이기, 쪽 프런트매터, 레이아웃, 컴포넌트, hossam에서 옮긴 컴포넌트, 영상 · 그림 파일, 클래스, 녹화하기, 옛 이름 대응, 전체 예제
 - [noel 매뉴얼](https://slidev-themes.hossam.kr/noel.html): 미리보기, 설정, jussam과 다른 점, 레이아웃, 컴포넌트, 전체 예제
 - [mitten 매뉴얼](https://slidev-themes.hossam.kr/mitten.html): 미리보기, 설정, jussam과 다른 점, place · photos 레이아웃, 컴포넌트, 전체 예제
+- [컴포넌트 갤러리](https://slidev-themes.hossam.kr/components.html): 테마별 컴포넌트를 실제 그린 그림 · 한 줄 설명 · 사용 예로 모은 페이지
 - [README](https://raw.githubusercontent.com/leekh4232/slidev-themes/main/README.md): 테마 고르기 표, 쓰는 법, 폴더 구조
 
 ## Examples

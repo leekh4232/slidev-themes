@@ -26,6 +26,11 @@
 - lab의 Callout · Chip · Core · Grid · Steps · Tile을 공용 판에 흡수함. lab 모양(옅은 색 면)은 `html.st-tint`로 가르고, `Prompt`에 `tag` 프롭이 생김
 - 모든 테마의 화면은 그대로임
 
+### 컴포넌트 갤러리
+
+- 새 페이지 [components.html](https://slidev-themes.hossam.kr/components.html): 테마 탭(hossam · onair · jussam · noel · mitten · lab · editorial)을 누르면 그 테마로 실제 빌드해 찍은 컴포넌트 그림으로 바뀜. 칸마다 이름 · 한 줄 설명 · 사용 예
+- 그림과 페이지는 `tools/gallery.py`가 만듦(갤러리 덱 `docs/examples/gallery-<테마>.md` → 빌드 → 640×360 jpg). 매뉴얼 사이드바에서 링크함
+
 ### news 테마 삭제
 
 - news 테마(폴더 · 매뉴얼 · 예제 덱 · 미리보기 그림)를 뺌. 이 맥의 덱 중 news를 쓰는 것이 없음을 확인함(2026-12-22)

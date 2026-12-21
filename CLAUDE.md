@@ -30,6 +30,7 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 | `docs/img/` | 매뉴얼과 소개 페이지의 화면 캡처 (960×540 jpg, `<테마>-<이름>.jpg`. hossam의 옛 캡처는 `lecture-*`). Open with Slidev 소개 페이지도 여기 그림을 씁니다 |
 | `docs/examples/` | 예제 덱 `lecture-example.md`(hossam) · `lab-example.md` · `lab-teal-example.md` · `jussam-example.md` · `editorial-example.md` · `onair-example.md` · `noel-example.md` · `mitten-example.md`. 예제 그림은 `img/`, 예제 영상은 `public/clips/` |
 | `tools/capture.py` | 빌드한 예제 덱에서 미리보기 그림을 찍는 도구(사용법은 파일 머리 주석) |
+| `docs/components.html` · `tools/gallery.py` | 테마 탭으로 바꿔 보는 컴포넌트 갤러리. 그림은 테마마다 갤러리 덱(`docs/examples/gallery-<테마>.md`, 도구가 만듦)을 빌드해 찍은 640×360 jpg(`docs/img/gallery/`). 컴포넌트를 더하거나 사용 예를 바꾸면 `tools/gallery.py`의 `add()`를 고치고 decks → 빌드 → shots → page 순서로 다시 만듭니다(사용법은 파일 머리 주석). 스타일 `docs/gallery.css`, 외부 자원 · 스크립트 없음 |
 | `README.md` | 배지, 테마 고르기 표, 쓰는 법, 예제 덱, 폴더 구조 |
 
 ## 테마를 고친 뒤에는 항상 아래 1~3을 이 순서로 합니다

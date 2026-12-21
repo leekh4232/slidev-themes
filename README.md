@@ -26,7 +26,7 @@
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 컴포넌트 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
 | `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 장소(place) · 사진(photos) 레이아웃 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
 
-각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다.
+각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 컴포넌트만 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://slidev-themes.hossam.kr/components.html)를 엽니다.
 
 `hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://slidev-themes.hossam.kr/hossam.html)에 있습니다.
 
@@ -119,8 +119,8 @@ editorial/  보고서 발표 테마. layouts/(cover · section · default · blo
 onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(_core 다시 내보내기: Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win · Callout · Steps · Tile · Punch · Mascot …) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
-docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 화면(img/) · 예제 덱(examples/)
-tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다
+docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 컴포넌트 갤러리(components.html) · 화면(img/) · 예제 덱(examples/)
+tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(docs/components.html)와 그 그림을 만든다
 ```
 
 각 테마의 `package.json` `slidev.defaults`에 화면 비율 · 캔버스 폭 · 글꼴 기본값이 있습니다. 컴포넌트의 프롭은 각 `.vue` 파일 머리 주석과 매뉴얼에 있습니다.
