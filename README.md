@@ -116,7 +116,7 @@ hossam/     강의 테마. layouts/(cover · section · default · cards · maga
 lab/        실습 테마. layouts/(cover · section · default · cards) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/(_core 다시 내보내기) · styles/
-onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
+onair/      영상 녹화용 테마. layouts/(cover · section · default · video) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 컴포넌트 갤러리(components.html) · 화면(img/) · 예제 덱(examples/)

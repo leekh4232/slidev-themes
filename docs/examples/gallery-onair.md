@@ -1,13 +1,35 @@
 ---
 theme: ../../onair
-title: onair 컴포넌트 갤러리
 sidebar: false
+title: 양말 실종 사건
+layout: cover
+series: 양말 실종 사건
+badge: 가상의 이야기
+host: right
+hostName: 진행자
+talk: true
+clicks: 1
+head: ['우리 집에서\n**양말 한 짝**이 사라졌다', '범인은\n**집 안**에 있다']
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# onair
 
+<Chip kind="grn" dot>3분 생활 수사</Chip>
+
+지어낸 집, 지어낸 숫자로 만든 예제 영상입니다
+
+---
+layout: section
+part: 1
+series: 양말 실종 사건
+label: 사건 접수
+---
+
+
+# 사건 접수
+
+토요일 아침, 가족 채팅방에서 시작된 이야기
 
 ---
 

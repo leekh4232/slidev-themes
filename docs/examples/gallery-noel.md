@@ -1,13 +1,29 @@
 ---
 theme: ../../noel
-title: noel 컴포넌트 갤러리
 sidebar: false
+title: 겨울 여행 · 강릉 연말 2박 3일
+author: 여행 준비팀
+layout: cover
+eyebrow: winter trip · 2026.12.29 – 12.31
+footer: 여행 준비팀 / 2026년 12월
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# noel
 
+# 바다 앞에서 맞는<br>**한 해의 마지막 밤**
+
+강릉 연말 2박 3일, 가족 여섯 명의 여행 계획
+
+---
+layout: section
+part: 1
+---
+
+
+# 준비 과정
+
+석 달 전부터 하나씩 채워 온 것들
 
 ---
 

@@ -94,13 +94,16 @@ html.has-toc .oa-bar { padding-left: 58px; }   /* 접힌 ☰ 버튼 자리 */
 .no-bar > .oa-side { top: 44px; }
 .has-bot .oa-main { padding-left: 160px; }
 .has-bot .oa-main.host-left { padding-left: 0; padding-right: 160px; }
-.onair.cover .oa-main { align-items: center; }
-.onair.cover .oa-body { justify-content: center; gap: 22px; }
+.onair:is(.cover, .section) .oa-main { align-items: center; }
+.onair:is(.cover, .section) .oa-body { justify-content: center; gap: 22px; }
 .onair.cover .oa-main > .oa-host { width: 440px; align-self: stretch; }
-.onair.cover h1 { font-size: 72px; } .onair.cover h2 { font-size: 54px; }
-.onair.cover h1 + p { font-size: 26px; color: var(--oa-sub); }
+.onair:is(.cover, .section) h1 { font-size: 72px; } .onair:is(.cover, .section) h2 { font-size: 54px; }
+.onair:is(.cover, .section) h1 + p, .onair.section h2 + p { font-size: 26px; color: var(--oa-sub); }
 .onair.cover.mid .oa-body { align-items: center; text-align: center; }
 .onair.cover.mid h1 { font-size: 64px; }
+.onair.section .oa-body { gap: 14px; }
+.onair.section .oa-sec-no { font: 800 96px/1 var(--oa-mono); color: var(--oa-grn); letter-spacing: -0.02em; }
+.onair.section .oa-sec-eyebrow { font: 700 22px/1.2 var(--oa-mono); color: var(--oa-sub); letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* 단계별 제목 */
 .oa-head-wrap { position: absolute; z-index: 5; left: 0; right: 0; top: 34px; height: 64px; display: flex; justify-content: center; align-items: center; }

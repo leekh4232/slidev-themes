@@ -1,14 +1,51 @@
 ---
 theme: ../../lab
-title: lab 컴포넌트 갤러리
 sidebar: false
 colorMode: light
+title: LAB-02 · AI 활용 학습 활동
+author: ITWILL · 홍길동 강사
+layout: cover
+footer: 파이썬 기초 과정
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# lab
 
+# AI 활용 학습 활동
+
+코딩 테스트 문제의 풀이 과정을 AI의 도움으로 찾아간다
+
+총 예상 소요시간 80분 (3문제)
+
+<p class="sub">[LAB-02] 변수・함수 / 파이썬 기초 과정</p>
+
+---
+layout: section
+---
+
+
+# 변수와 출력 다시 보기
+
+문제를 풀기 전에 오늘 쓸 문법을 짚는다
+
+---
+
+## #01. 변수 — 값에 붙이는 이름표
+
+- 변수는 값을 담는 **이름표**다. `=` 로 값을 넣는다
+- 이름은 뜻이 드러나게 짓는다: `age`, `user_name`
+  - 숫자로 시작할 수 없다
+  - 파이썬 예약어(`if`, `for`)는 쓸 수 없다
+
+```python
+age = 20          # 정수
+name = "하늘"     # 문자열
+print(f"{name}님은 {age}살")
+```
+
+<Callout kind="eli5">
+상자에 이름표를 붙여 두면, 나중에 상자를 열지 않아도 이름만으로 찾을 수 있다.
+</Callout>
 
 ---
 

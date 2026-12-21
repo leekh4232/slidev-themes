@@ -1,13 +1,45 @@
 ---
 theme: ../../hossam
-title: hossam 컴포넌트 갤러리
 sidebar: false
+title: 파이썬 기초 · 3. 변수와 자료형
+author: 홍길동 강사
+layout: cover
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# hossam
 
+# 변수와 자료형
+
+값에 이름을 붙여 두고 다시 쓰는 방법
+
+<p class="sub">파이썬 기초 과정 · 3강</p>
+
+---
+layout: section
+---
+
+
+# #01. 변수
+
+값에 이름을 붙이면 다시 꺼내 쓸 수 있다
+
+---
+
+## 변수란 — 값에 붙이는 이름표
+
+- 변수는 값을 담는 **이름표**다. `=` 로 값을 넣는다
+- 이름은 뜻이 드러나게 짓는다: `age`, `user_name`
+
+```python
+age = 20          # 정수
+name = "하늘"     # 문자열
+print(name, age)
+```
+
+<Callout kind="eli5">
+상자에 이름표를 붙여 두면, 나중에 상자를 열지 않아도 이름만으로 찾을 수 있다.
+</Callout>
 
 ---
 

@@ -1,14 +1,35 @@
 ---
 theme: ../../editorial
-title: editorial 컴포넌트 갤러리
 sidebar: false
 colorMode: light
+title: 프로젝트 평가 및 후속 분석 가이드
+author: 데이터 분석 과정 강사
+layout: cover
+eyebrow: 파랑새조 · 시각화 프로젝트 지도
+date: 2026.11.26
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# editorial
 
+# 프로젝트 평가와 다음 프로젝트 방향
+
+서울시 공공자전거 대여량과 날씨 · 생활 여건의 관계 분석
+
+<div class="mt-10 px-4 py-3 border-l-4 border-[var(--gold)] bg-white/10 text-sm leading-relaxed text-white/85">
+<div class="font-bold text-[var(--gold)] mb-1">읽기 전에</div>
+이 자료는 팀의 다음 결정을 돕기 위한 가이드입니다. 지금 주제를 이어 가는 갈래와 새 주제를 고르는 갈래를 함께 담았고, 어느 쪽으로 갈지는 팀이 스스로 정합니다.
+</div>
+
+---
+layout: section
+no: 1
+---
+
+
+## 갈래 A. 지금 주제 이어 가기
+
+날씨와 생활 여건을 자치구 · 월 단위로 묶어 선형회귀로 발전시키는 방향입니다.
 
 ---
 

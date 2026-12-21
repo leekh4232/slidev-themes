@@ -1,13 +1,29 @@
 ---
 theme: ../../jussam
-title: jussam 컴포넌트 갤러리
 sidebar: false
+title: 엔지니어링 리뷰 · 분기 개발 생산성
+author: 플랫폼팀
+layout: cover
+eyebrow: engineering review · 2026 Q3
+footer: 플랫폼팀 / 2026년 10월
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
 
-# jussam
 
+# 분기 개발 생산성,<br>**숫자로 돌아보기**
+
+배포 주기 · 리뷰 시간 · 장애 복구, 세 지표의 세 달
+
+---
+layout: section
+part: 1
+---
+
+
+# 배포 파이프라인
+
+자동화 전후를 같은 자로 재기
 
 ---
 

@@ -11,6 +11,8 @@
 - 모든 테마가 _core/components 의 같은 컴포넌트를 쓴다. 탭마다 같은 칸이 같은 순서로 있고 그림만 그 테마 모양이다
 - 사용 예(SNIPPETS)는 매뉴얼의 예에서 줄였다. 쪽 본문이 그대로 사용 예로 실린다
 - 프롭으로 모양을 고르는 이름(Card · Bars · Flow · Stat · Chip)과 Timeline 은 모양마다 칸을 따로 둔다(add 의 v)
+- 탭마다 맨 앞에 그 테마의 표지 · 간지 쪽을 둔다. 예제 덱(docs/examples/<예제>-example.md)의 표지와 첫 간지를 그대로 쓴다
+- 칸마다 유형(KINDS)이 있고, 페이지 위의 유형 단추(라디오 · CSS)로 고른 유형만 보인다. 탭을 바꿔도 고른 유형은 그대로임
 """
 import html
 import re
@@ -23,6 +25,29 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 # 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
 THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
+EXAMPLE = {'hossam': 'lecture'}                          # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
+# 예제 덱에 간지 쪽이 없는 테마의 간지 사용 예
+SECTION = {'onair': '''---
+layout: section
+part: 1
+series: 양말 실종 사건
+label: 사건 접수
+---
+
+# 사건 접수
+
+토요일 아침, 가족 채팅방에서 시작된 이야기'''}
+# 유형 필터 단추. 표지 · 간지 칸은 layout, 컴포넌트 칸의 유형은 KIND
+KINDS = {'layout': '표지 · 간지', 'text': '글 · 목록', 'card': '카드 · 패널', 'chart': '숫자 · 차트', 'flow': '흐름 · 도식', 'media': '미디어 · 캐릭터'}
+KIND = {cid: k for k, ids in {
+    'text': 'Callout Prompt Output Core Chip Chip-dot Pill Punch Strike Quote DoDont Pick Kicker Note Problem '
+            'Steps Timeline Agenda NumList Item Checklist CanCannot Review',
+    'card': 'Grid Tile Card Card-kt Panel Hero BeforeAfter Side Stats Mul Win Hypo HypoGrid VarGrid',
+    'chart': 'Stat Stat-n Stat-v Metric Bars Bars-items Bars-groups ColBars HBar Meter Gauge Slope Funnel Versus '
+             'Trend Dumbbell Donut Waffle Gantt',
+    'flow': 'Flow Flow-steps Flow-nodes NodeFlow NodeMap Branch Roadmap Eras Timeline-events Lanes StepTrack AgentLoop Formula',
+    'media': 'YoutubeCard Clip Host Mascot Glyph Bot Figure Cursor Chat Stamp',
+}.items() for cid in ids.split()}
 # 칸 id(이름, 모양이 여럿이면 이름-v) → (이름, 한 줄 설명, 사용 예, 보드 여부). 넣은 순서가 칸 순서
 # 사용 예 앞에 '---\n…\n---\n' 머리말을 두면 그 쪽의 프런트매터가 된다. board=True 는 좌표로 놓는 보드 컴포넌트
 # 사용 예가 None 이면 그림 없는 부품(레이아웃이 그리는 것 · 빈 여백)이라 칸 대신 탭 아래 한 줄로 적는다
@@ -386,6 +411,9 @@ def cells():
     missing = names - {e[0] for e in SNIPPETS.values()}
     if missing:
         sys.exit(f'사용 예가 없는 컴포넌트: {" · ".join(sorted(missing))}. tools/gallery.py 의 add() 로 더하세요')
+    drawn = {cid for cid, e in SNIPPETS.items() if e[2]}
+    if set(KIND) != drawn:
+        sys.exit(f'유형이 없거나 남는 칸: {" · ".join(sorted(set(KIND) ^ drawn))}. KIND 를 고치세요')
     order = list(dict.fromkeys(e[0] for e in SNIPPETS.values()))
     out, parts = [], []
     for cid, (name, desc, md, board) in sorted(SNIPPETS.items(), key=lambda kv: order.index(kv[1][0])):
@@ -412,17 +440,33 @@ def slide(theme, cell):
     return f'\n---\n{front}\n---\n\n{body}\n' if front else f'\n---\n\n{body}\n'
 
 
+# 표지 사용 예에서 뺄 덱 옵션(_core/deck.ts 의 공통 옵션과 theme)
+DECK_KEYS = ('theme', 'sidebar', 'colorMode', 'exportDark', 'fontScale', 'manuscript')
+COMMENT = re.compile(r'<!--.*?-->\n*', re.S)
+
+
+def layouts(theme):
+    """탭 맨 앞의 두 칸(cells() 의 칸 모양): 예제 덱의 표지(첫 쪽)와 첫 간지(없으면 SECTION)"""
+    md = (ROOT / 'docs/examples' / f'{EXAMPLE.get(theme, theme)}-example.md').read_text()
+    front, rest = split_front(md)
+    front = '\n'.join(ln for ln in front.split('\n') if ln.split(':')[0] not in DECK_KEYS)
+    cover = f'---\n{front}\n---\n\n' + COMMENT.sub('', rest.split('\n---\n', 1)[0]).strip()
+    m = re.search(r'\n---\n(layout: section\n.*?)\n---\n(.*?)(?=\n---\n)', md, re.S)
+    section = f'---\n{m.group(1)}\n---\n\n' + COMMENT.sub('', m.group(2)).strip() if m else SECTION[theme]
+    return [('cover', 'cover', '표지 레이아웃', cover, False), ('section', 'section', '간지 레이아웃', section, False)]
+
+
 def decks():
     cs, _ = cells()
     for t, mode in THEMES.items():
-        head = f'---\ntheme: ../../{t}\ntitle: {t} 컴포넌트 갤러리\nsidebar: false\n'
-        if mode == 'light':
-            head += 'colorMode: light\n'
-        head += '---\n\n<!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->\n\n'
-        # 첫 쪽은 표지 레이아웃이 되므로 빈 쪽으로 두고 컴포넌트는 둘째 쪽부터
-        body = ''.join(slide(t, c) for c in cs)
-        (ROOT / 'docs/examples' / f'gallery-{t}.md').write_text(head + '# ' + t + '\n\n' + body)
-        print(t, len(cs), '쪽')
+        cover, section = layouts(t)
+        front, body = split_front(cover[3])   # 표지는 덱 머리말과 한 쪽이 된다
+        head = f'---\ntheme: ../../{t}\nsidebar: false\n' + ('colorMode: light\n' if mode == 'light' else '') + front + '\n---\n\n'
+        head += '<!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->\n\n'
+        # 1쪽 표지, 2쪽 간지, 컴포넌트는 셋째 쪽부터
+        out = head + body + '\n' + ''.join(slide(t, c) for c in [section] + cs)
+        (ROOT / 'docs/examples' / f'gallery-{t}.md').write_text(out)
+        print(t, len(cs) + 2, '쪽')
 
 
 def shots(dist_root):
@@ -431,10 +475,11 @@ def shots(dist_root):
     cs, _ = cells()
     for t, mode in THEMES.items():
         prefix = Path('/tmp/gallery-shots') / t
-        spec = ','.join(f'{i + 2}?clicks=9:{cid}' for i, (cid, *_) in enumerate(cs))   # 단계 컴포넌트는 마지막 단계
+        ids = [c[0] for c in layouts(t) + cs]
+        spec = ','.join(f'{i + 1}?clicks=9:{cid}' for i, cid in enumerate(ids))   # 단계가 있는 쪽은 마지막 단계
         subprocess.run([sys.executable, str(ROOT / 'tools/capture.py'), f'{dist_root}/{t}', str(prefix), spec,
                         '--mode', mode, '--anim'], check=True)
-        for cid, *_ in cs:
+        for cid in ids:
             im = Image.open(f'{prefix}-{cid}.jpg').convert('RGB').resize((640, 360), Image.LANCZOS)
             im.save(out_dir / f'{t}-{cid}.jpg', quality=72, optimize=True, progressive=True)
 
@@ -449,16 +494,22 @@ def page():
         tabs.append(f'<input type="radio" name="theme" id="t-{t}"{checked}><label for="t-{t}">{t}</label>')
         alias = aliases(t)
         items = []
-        for cid, name, desc, md, _ in cs:
+        for cid, name, desc, md, _ in layouts(t) + cs:
+            k = KIND.get(cid, 'layout')
             other = f'<span class="alias">다른 이름 {" · ".join(alias[name])}</span>' if name in alias else ''
             items.append(
-                f'<article><img src="img/gallery/{t}-{cid}.jpg" alt="{t}의 {name}" width="640" height="360" loading="lazy" decoding="async">'
+                f'<article class="k-{k}"><img src="img/gallery/{t}-{cid}.jpg" alt="{t}의 {name}" width="640" height="360" loading="lazy" decoding="async">'
                 f'<h2>{name}{other}</h2><p>{html.escape(desc)}</p>'
                 f'<pre><code>{html.escape(md)}</code></pre></article>')
-        panels.append(f'<section class="panel" id="p-{t}"><p class="lead"><a href="{t}.html">{t} 매뉴얼</a> · 컴포넌트 {count}종, 그림 {len(items)}칸</p>'
+        panels.append(f'<section class="panel" id="p-{t}"><p class="lead"><a href="{t}.html">{t} 매뉴얼</a> · 표지 · 간지와 컴포넌트 {count}종, 그림 {len(items)}칸</p>'
                       f'<div class="grid">{"".join(items)}</div>{note}</section>')
     # 고른 탭의 칸만 보이게: 테마 목록에서 만든다
     show = ', '.join(f'#t-{t}:checked ~ #p-{t}' for t in THEMES) + ' { display: block; }'
+    # 유형 단추: 고른 유형이 아닌 칸을 숨긴다. 탭과 다른 라디오 묶음이라 탭을 바꿔도 그대로
+    tabs += ['<div class="fbar">유형</div>', '<input type="radio" name="kind" id="f-all" checked><label class="f" for="f-all">전체</label>']
+    for k, label in KINDS.items():
+        tabs.append(f'<input type="radio" name="kind" id="f-{k}"><label class="f" for="f-{k}">{label}</label>')
+        show += f'\n#f-{k}:checked ~ .panel article:not(.k-{k}) {{ display: none; }}'
     out = TEMPLATE.replace('{{SHOW}}', show).replace('{{TABS}}', '\n'.join(tabs)).replace('{{PANELS}}', '\n'.join(panels))
     (ROOT / 'docs/components.html').write_text(out)
 
@@ -478,7 +529,7 @@ TEMPLATE = '''<!doctype html>
 <body>
 <!-- tools/gallery.py page 가 만든 파일. 그림은 docs/img/gallery/ -->
 <header><a class="brand" href="index.html">Slidev Themes</a><h1>컴포넌트 갤러리</h1>
-<p>모든 테마가 같은 컴포넌트를 씁니다. 테마 탭을 누르면 같은 코드를 그 테마로 빌드해 찍은 모양으로 바뀝니다. 그림 아래 코드는 그 그림을 만든 쪽 본문입니다. Card · Bars · Flow · Stat · Chip은 받은 프롭으로 모양을 고르므로 모양마다 칸을 따로 둡니다.</p></header>
+<p>모든 테마가 같은 컴포넌트를 씁니다. 테마 탭을 누르면 같은 코드를 그 테마로 빌드해 찍은 모양으로 바뀝니다. 그림 아래 코드는 그 그림을 만든 쪽 본문입니다. Card · Bars · Flow · Stat · Chip은 받은 프롭으로 모양을 고르므로 모양마다 칸을 따로 둡니다. 탭마다 맨 앞에 그 테마의 표지 · 간지가 있고, 유형 단추로 고른 유형만 볼 수 있습니다.</p></header>
 <main>
 {{TABS}}
 {{PANELS}}

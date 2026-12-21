@@ -18,6 +18,10 @@ main > label:hover { color: var(--fg); }
 main > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 main > input:checked + label { color: #fff; background: var(--fg); border-color: var(--fg); }
 
+/* 유형 단추: 탭 아래 한 줄, 탭보다 작게. 고른 유형만 보이게 하는 규칙도 tools/gallery.py 가 페이지에 넣는다 */
+main > .fbar { margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
+main > label.f { margin-top: 6px; padding: 4px 12px; font-family: var(--sans); font-size: 0.85rem; }
+
 .panel { display: none; padding-top: 18px; }
 .panel .lead { margin: 0 0 14px; color: var(--muted); }
 .panel .parts { margin: 18px 0 0; color: var(--muted); font-size: 0.92rem; }
