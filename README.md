@@ -61,6 +61,17 @@ hossam에 더 들어 있는 것
 
 `onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 캐릭터(기본 캐릭터 · 내 그림 · 립싱크 영상)를 세웁니다. 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://slidev-themes.hossam.kr/onair.html)에 있습니다.
 
+onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossam과 같고 색 · 둥근 모서리는 onair에 맞춤)
+
+- 상자: Callout(콜아웃, `kind`로 모양) · Prompt(복사 버튼 프롬프트) · Output(출력 상자)
+- 목록: Steps(`type`: list · flow · timeline) · Timeline. 가로 흐름도는 `<Steps type="flow">`로 씀(onair의 Flow는 좌표 흐름도)
+- 칸: Tile(라벨 · 제목 · 큰 숫자 타일) · Core(핵심 한 줄) · Grid(격자 배치) · YoutubeCard(유튜브 썸네일)
+- 개념 설명: Punch(한 방 문장) · Strike(오해에 X 긋고 바로잡기) · Versus(굵은 막대 비교) · Quote(큰 인용) · DoDont(✕ · ✓ 두 칸) · Pick(후보 중 하나 고르기), 클릭마다 차례로 나옴
+- 그림: Mascot(claude · codex · genai · user 캐릭터, `pose` 배열이면 단계별) · Glyph(folder · file · terminal · chat) · AgentLoop(목표 → 계획 → 실행 → 확인 반복 도식)
+- 색 이름은 hossam과 같음(`py` 파랑 · `ai` 주황 · `ok` 초록 · `yellow` · `warn` 노랑 · `danger` 빨강 · `muted` 회색)
+- hossam의 Chip · Stat은 onair에 같은 이름이 있어 옮기지 않음. onair의 Chip · Stat을 씀
+- 쓰는 법은 [onair 사용법 · hossam에서 옮긴 컴포넌트](https://slidev-themes.hossam.kr/onair.html#hossam-parts)에 있음
+
 ![onair 흐름도](docs/img/onair-flow-4.jpg)
 
 `noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos) 레이아웃이 더 있습니다. 두 테마 모두 jussam의 레이아웃과 컴포넌트를 자체 사본으로 갖고 있어 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
@@ -110,7 +121,7 @@ lab/        실습 테마. layouts/(cover · section · default · cards) · com
 jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/ · styles/(jussam.css · shared.css)
 editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/ · styles/
 news/       뉴스 영상풍 발표 테마. layouts/(cover · default) · components/(Num · Box · Bars · Dots) · styles/news.css
-onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win) · step.ts(클릭 단계 도우미) · styles/onair.css · deck.ts · global-top.vue
+onair/      영상 녹화용 테마. layouts/(cover · default · video) · components/(Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win, hossam에서 옮긴 Callout · Steps · Tile · Punch · Mascot …) · step.ts(클릭 단계 도우미) · accent.ts · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 바탕). styles/(noel.css · noel-skin.css)
 mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 화면(img/) · 예제 덱(examples/)

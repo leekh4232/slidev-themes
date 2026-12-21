@@ -2,7 +2,7 @@
   "name": "slidev-theme-onair",
   "version": "1.0.0",
   "private": true,
-  "description": "유튜브 영상 녹화용 Slidev 테마(처음 열면 어두운 바탕, d 키로 밝게). 상단 시리즈 바 · 둥근 카드 · 진행자, 클릭 단계마다 움직이는 흰 보드 · 단계별 제목 · 커서 · 픽셀 로봇, 쪽에 들어서면 재생되는 동영상. sidebar: true/false(왼쪽 목차 사이드바). 레이아웃 cover · default · video. 컴포넌트 Card · Stat · Bars · Chip · Host · Clip · Flow · Chat · Gantt · Win · Stamp · Cursor · Bot.",
+  "description": "유튜브 영상 녹화용 Slidev 테마(처음 열면 어두운 바탕, d 키로 밝게). 상단 시리즈 바 · 둥근 카드 · 진행자, 클릭 단계마다 움직이는 흰 보드 · 단계별 제목 · 커서 · 픽셀 로봇, 쪽에 들어서면 재생되는 동영상. sidebar: true/false(왼쪽 목차 사이드바). 레이아웃 cover · default · video. 컴포넌트 Card · Stat · Bars · Chip · Host · Clip · Flow · Chat · Gantt · Win · Stamp · Cursor · Bot, hossam에서 옮긴 Callout · Prompt · Output · Steps · Timeline · Tile · Core · Grid · YoutubeCard · Punch · Strike · Versus · Quote · DoDont · Pick · Mascot · Glyph · AgentLoop.",
   "keywords": ["slidev-theme", "slidev"],
   "slidev": {
     "colorSchema": "both",

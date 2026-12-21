@@ -1,0 +1,165 @@
+/* hossam 에서 옮긴 컴포넌트의 스타일. 상자 Callout · Prompt · Output, 번호 목록 Steps · Timeline, Tile · Core · Grid · YoutubeCard,
+   개념 설명 Punch · Strike · Versus · Quote · DoDont · Pick, 그림 Mascot · Glyph · AgentLoop.
+   컴포넌트는 hossam 의 색 이름(--py · --ai · --ok …)을 그대로 쓰고, 아래 첫 묶음이 그 이름을 onair 의 --oa-* 토큰에 잇는다.
+   --oa-* 를 다시 정하는 자리(흰 보드 · 영상 위 · 어두운 창)마다 같이 다시 이어야 그 자리 바탕에 맞는 색이 된다(onair.css 와 같은 선택자) */
+
+/* ── hossam 색 이름 → onair 토큰 ── */
+html.onair, html.onair .oa-board:not(.bare), html.onair .oa-video, html.onair .win.dark {
+  --py: var(--oa-blu); --ai: var(--oa-red); --ok: var(--oa-grn); --yellow: var(--oa-amb); --warn: var(--oa-amb); --danger: var(--oa-danger); --muted: var(--oa-mute);
+  --py-soft: color-mix(in srgb, var(--oa-blu) 12%, transparent); --ai-soft: color-mix(in srgb, var(--oa-red) 12%, transparent);
+  --ok-soft: color-mix(in srgb, var(--oa-grn) 12%, transparent); --yellow-soft: color-mix(in srgb, var(--oa-amb) 14%, transparent);
+  --danger-soft: color-mix(in srgb, var(--oa-danger) 12%, transparent);
+  --pastel-1: var(--oa-red-fill); --pastel-2: var(--oa-amb-fill); --pastel-3: color-mix(in srgb, var(--oa-amb-fill), var(--oa-grn-fill));
+  --pastel-4: var(--oa-grn-fill); --pastel-5: var(--oa-blu-fill); --pastel-6: color-mix(in srgb, var(--oa-blu-fill), var(--oa-red-fill));
+  --heading: var(--oa-ink); --text: var(--oa-ink); --fg: var(--oa-ink); --fg-2: var(--oa-sub);
+  --bg: var(--oa-panel); --card: var(--oa-panel); --surface: var(--oa-panel2); --surface-2: var(--oa-track);
+  --line: var(--oa-line); --line-2: var(--oa-line2); --ease: var(--oa-ease);
+  --cx-ink: var(--oa-on-fill);   /* 색 면 · 띠 위의 글자 */
+  /* 반전 타일(Tile kind="fill"): 글자색 바탕에 패널색 글자 */
+  --inv: var(--oa-ink); --on-inv: var(--oa-panel); --on-inv-2: var(--oa-line2);
+}
+/* 반전 바탕 위 강조색: 밝은 색 자리(반전 바탕이 어두움)는 채움색 그대로, 어두운 색 자리(반전 바탕이 밝음)는 채움색을 어둡게 */
+html.onair, html.onair .oa-board:not(.bare) {
+  --py-inv: var(--oa-blu-fill); --ai-inv: var(--oa-red-fill); --ok-inv: var(--oa-grn-fill); --yellow-inv: var(--oa-amb-fill);
+  --warn-inv: var(--oa-amb-fill); --danger-inv: var(--oa-red-fill); --muted-inv: var(--oa-gray-fill);
+}
+html.onair.dark, html.onair .oa-video, html.onair .win.dark {
+  --py-inv: var(--oa-blu); --ai-inv: var(--oa-red); --ok-inv: var(--oa-grn); --yellow-inv: var(--oa-amb);
+  --warn-inv: var(--oa-amb); --danger-inv: var(--oa-red); --muted-inv: var(--oa-mute);
+}
+
+/* ── Grid ── */
+.onair .grid-cells { display: grid; }
+.onair .chart-title { font-size: 14px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-2); }
+.onair .grid-box > .chart-title { margin-bottom: 20px; }
+
+/* ── 개념 설명 공통: 카드 쪽 본문에 이 컴포넌트가 있으면 남은 높이를 다 차지한다 ── */
+.oa-body > .cx { flex: 1; min-height: 0; }
+.onair .cx { display: flex; flex-direction: column; justify-content: center; gap: 1.4rem; }
+.onair .cx :is(p, li) { margin: 0; font-size: inherit; }
+.onair .cx-lead { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--muted); }
+.onair .cx-big { font-size: 5.4rem; font-weight: 900; line-height: 1.18; letter-spacing: -0.045em; color: var(--heading); }
+.onair .cx :is(b, strong) { color: var(--c); font-weight: 900; }
+/* <mark>: 강조색 띠(형광펜). v-click 을 주면 숨김 대신 띠가 왼쪽부터 칠해진다 */
+.onair .cx mark {
+  padding: 0 0.12em; border-radius: 6px;
+  color: var(--cx-ink);
+  background: linear-gradient(var(--c), var(--c)) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.5s var(--ease), color 0.3s ease;
+}
+html.onair:not(.no-anim) .onair .cx mark.slidev-vclick-hidden { opacity: 1 !important; transform: none; color: inherit; background-size: 0% 100%; }
+/* 클릭 등장: cx-rise 는 아래에서 떠오르고, cx-pop 은 크게 찍힌다 */
+.onair .cx :is(.cx-rise, .cx-pop) { transition: opacity 0.3s ease, transform 0.4s var(--ease); }
+html.onair:not(.no-anim) .onair .cx .cx-rise.slidev-vclick-hidden { transform: translateY(1.2rem); }
+html.onair:not(.no-anim) .onair .cx .cx-pop.slidev-vclick-hidden { transform: scale(1.4); }
+
+/* ── Punch: 가운데 정렬 큰 글. xl 은 숫자용, fill 은 쪽 전체를 강조색 면으로 ── */
+.onair .punch { align-items: center; text-align: center; }
+.onair .punch.xl .punch-main { font-size: 8rem; line-height: 1.05; }
+.onair .punch.fill { position: absolute; inset: 0; z-index: 2; margin: 0 !important; padding: 3rem; background: var(--c); }
+.onair .punch.fill :is(.cx-lead, .punch-main, b, strong) { color: var(--cx-ink); }
+.onair .punch.fill :is(b, strong) { box-shadow: inset 0 -0.14em 0 var(--cx-ink); }
+.onair .punch.fill mark { color: var(--c); background-image: linear-gradient(var(--cx-ink), var(--cx-ink)); }
+
+/* ── Strike: 오해 위에 큰 빨간 X, 아래에 ✓ 맞는 말 ── */
+.onair .strike { align-items: center; text-align: center; gap: 1rem; }
+.onair .strike-wrong { position: relative; padding: 0 0.3em; font-size: 3.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--muted); }
+.onair .strike-x {
+  position: absolute; inset: -0.15em -0.1em;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.07em), var(--danger) calc(50% - 0.07em), var(--danger) calc(50% + 0.07em), transparent calc(50% + 0.07em)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.07em), var(--danger) calc(50% - 0.07em), var(--danger) calc(50% + 0.07em), transparent calc(50% + 0.07em));
+}
+.onair .strike-right { color: var(--c); }
+.onair .strike-right :is(b, strong) { color: var(--heading); }
+.onair .cx-check { margin-right: 0.25em; color: var(--ok); }
+
+/* ── Versus: 아주 굵은 막대. 줄이 나올 때 막대가 왼쪽부터 자란다 ── */
+.onair .versus { gap: 2rem; }
+.onair .versus-row { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: 1.6rem; }
+.onair .versus-label { font-size: 2.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--heading); }
+.onair .versus-track { display: flex; align-items: center; gap: 1.2rem; min-width: 0; }
+.onair .versus-bar {
+  flex: none; display: flex; align-items: center; padding: 0 1.4rem; box-sizing: border-box; height: 6rem; border-radius: var(--oa-r2);
+  background: var(--c); color: var(--cx-ink); font-size: 2rem; font-weight: 900; white-space: nowrap; overflow: hidden;
+  transform-origin: left center; transition: transform 0.7s var(--ease);
+}
+.onair .versus-text { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; color: var(--c); white-space: nowrap; }
+html.onair:not(.no-anim) .onair .versus-row.slidev-vclick-hidden .versus-bar { transform: scaleX(0); }
+
+/* ── Quote: 왼쪽 굵은 막대 + 출처 띠 + 큰 인용 ── */
+.onair .bigquote { margin: 0; padding-left: 2.2rem; border-left: 14px solid var(--c); border-radius: 4px; align-items: flex-start; }
+.onair .bigquote-from { padding: 0.15em 0.6em; border-radius: 6px; font-size: 1.6rem; font-weight: 800; color: var(--cx-ink); background: var(--c); }
+.onair .bigquote-text { margin: 0; padding: 0; border: 0; background: none; font-size: 4.2rem; font-weight: 900; line-height: 1.3; letter-spacing: -0.04em; color: var(--heading); }
+
+/* ── DoDont: 두 칸, 큰 ✕ · ✓ ── */
+.onair .dodont-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.onair .dodont-col { --c: var(--danger); display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem 2.2rem; border-radius: var(--oa-r); background: color-mix(in srgb, var(--c) 12%, transparent); border-top: 8px solid var(--c); }
+.onair .dodont-col.good { --c: var(--ok); }
+.onair .dodont-mark { font-size: 6rem; font-weight: 900; line-height: 1; color: var(--c); }
+.onair .dodont-text { font-size: 3rem; font-weight: 900; line-height: 1.25; letter-spacing: -0.035em; color: var(--heading); }
+.onair .dodont-note { font-size: 1.5rem; font-weight: 600; color: var(--fg-2); }
+
+/* ── Pick: 후보 칸을 늘어놓고, 클릭하면 고른 칸만 강조색으로 채운다 ── */
+.onair .pick { align-items: center; text-align: center; }
+.onair .pick-row { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+.onair .pick-item {
+  min-width: 9rem; padding: 1.6rem 1.4rem; border: 3px solid var(--line-2); border-radius: var(--oa-r); background: var(--surface);
+  font-size: 2.2rem; font-weight: 900; color: var(--heading); transition: all 0.4s var(--ease);
+}
+.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)) .pick-item { opacity: 0.3; }
+.onair .pick:has(.pick-on:not(.slidev-vclick-hidden)) .pick-item.chosen { opacity: 1; transform: scale(1.12); color: var(--cx-ink); background: var(--c); border-color: var(--c); }
+.onair .pick-on { min-height: 3.6rem; }
+.onair .pick-note { font-size: 3rem; font-weight: 900; letter-spacing: -0.035em; color: var(--c); }
+
+/* ── 캐릭터(Mascot). 몸 색은 두 화면 모두에서 바탕과 대비가 나는 값, 같은 계열의 진한 테두리 ── */
+html.onair {
+  --m-claude: #d9693a; --m-claude-dark: #a84a22; --m-codex: #3d6bf0; --m-codex-dark: #2347b8;
+  --m-user: #c5ccd6; --m-user-dark: #7d8796; --m-genai: #7a55e8; --m-genai-dark: #5235b8; --m-star: #e0a400; --m-ink: #1b1410;
+}
+html.onair.dark {
+  --m-claude: #f0915f; --m-claude-dark: #c4653c; --m-codex: #6b93ff; --m-codex-dark: #3d6bf0;
+  --m-user: #aab4c2; --m-user-dark: #6f7a8a; --m-genai: #a58bff; --m-genai-dark: #7a55e8; --m-star: #ffd36b;
+}
+.onair .mascot { display: inline-flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: none; }
+.onair .mascot svg { overflow: visible; animation: mascot-bob 2.4s ease-in-out infinite; }
+.onair .mascot.still svg, html.no-anim .onair .mascot svg { animation: none; }
+.onair .mascot.claude { --m-c: var(--m-claude); --m-d: var(--m-claude-dark); }
+.onair .mascot.codex { --m-c: var(--m-codex); --m-d: var(--m-codex-dark); }
+.onair .mascot.genai { --m-c: var(--m-genai); --m-d: var(--m-genai-dark); }
+.onair .mascot.user { --m-c: var(--m-user); --m-d: var(--m-user-dark); }
+.onair .mascot .m-body { fill: var(--m-c); stroke: var(--m-d); stroke-width: 4; }
+.onair .mascot .m-dark { fill: var(--m-d); stroke: var(--m-d); }
+.onair .mascot .m-star { fill: var(--m-star); }
+.onair .mascot .m-limb path { fill: none; stroke: var(--m-c); stroke-width: 14; stroke-linecap: round; }
+.onair .mascot .m-eye { fill: var(--m-ink); }
+.onair .mascot .m-shine { fill: #fff; }
+.onair .mascot .m-line { fill: none; stroke: var(--m-ink); stroke-width: 5; stroke-linecap: round; }
+.onair .mascot .m-cheek { fill: #ff9e8a; opacity: 0.55; }
+.onair .mascot .m-laptop rect { fill: #2a3440; }
+.onair .mascot .m-laptop .m-screen { fill: #0f1722; }
+.onair .mascot .m-laptop .m-code { stroke: #5fe3a1; stroke-width: 4; }
+.onair .mascot .m-bubble rect { fill: var(--muted); }
+.onair .mascot .m-badge rect { fill: var(--ok); }
+.onair .mascot .m-badge path { fill: none; stroke: var(--cx-ink); stroke-width: 6; }
+.onair .mascot-name { padding: 0.15em 0.6em; border-radius: 6px; font-size: 1.1rem; font-weight: 800; background: var(--heading); color: var(--bg); white-space: nowrap; }
+@keyframes mascot-bob { 50% { transform: translateY(-6px); } }
+
+/* ── 그림: Glyph(작은 그림) · AgentLoop(반복 도식) ── */
+.onair .glyph { flex: none; }
+.onair .glyph .g-acc { fill: var(--yellow); }
+.onair .glyph .g-tab { fill: color-mix(in srgb, var(--yellow) 72%, #000); }
+.onair .glyph .g-paper { fill: var(--card); stroke: var(--muted); stroke-width: 4; }
+.onair .glyph .g-line { fill: none; stroke: var(--muted); stroke-width: 8; }
+.onair .glyph .g-ok { fill: var(--ok); }
+.onair .glyph .g-tick { fill: none; stroke: var(--cx-ink); stroke-width: 6; }
+.onair .glyph .g-term { fill: #1b2330; stroke: var(--muted); stroke-width: 3; } /* 명령 창은 두 화면 모두 어둡게, 테두리로 어두운 바탕과 나눈다 */
+.onair .glyph .g-term-bar { fill: #2f3a4c; }
+.onair .glyph .g-prompt { fill: none; stroke: #5fe3a1; stroke-width: 9; }
+.onair .agent-loop { display: block; width: 100%; max-height: 22rem; }
+.onair .agent-loop .al-box { font-size: 48px; font-weight: 800; text-anchor: middle; fill: var(--cx-ink); }
+.onair .agent-loop .al-arrow { fill: none; stroke: var(--muted); stroke-width: 6; }
+.onair .agent-loop .al-head { fill: var(--muted); }
+.onair .agent-loop .al-note { font-size: 36px; font-weight: 700; text-anchor: middle; fill: var(--muted); }
