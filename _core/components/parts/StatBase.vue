@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 큰 숫자. 프롭에 따라 두 모양 중 하나를 그린다.
 //  - value 를 주면 타일: value 숫자(글), unit 단위(작게), label 아래 한 줄 설명, color: py | ai | ok. 슬롯에 보충 설명. 여러 개는 Grid 로 나란히 둔다.
-//  - n 을 주면 큰 숫자 카드(스타일은 _core/styles/jussam.css 라 jussam 계열만): n 숫자(파트 그라디언트 글자), unit 단위, label 설명, fill 미터 채움 %(있으면 미터 표시), mark 미터 위 기준선 %,
+//  - n 을 주면 큰 숫자 카드(스타일은 _core/styles/talk.css): n 숫자(파트 그라디언트 글자), unit 단위, label 설명, fill 미터 채움 %(있으면 미터 표시), mark 미터 위 기준선 %,
 //    scale 미터 오른쪽 끝 라벨(기본 100%), sm 작은 흰 숫자. 슬롯은 미터 아래 작은 보충 설명.
 withDefaults(defineProps<{
   value?: string | number; n?: string | number; unit?: string; label?: string; color?: string

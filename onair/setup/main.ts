@@ -1,4 +1,4 @@
-// 공용 컴포넌트(_core/components)에 테마 모양을 알린다(_core/look.ts)
-import { lookSetup } from '../../_core/look'
+// 테마 클래스와 공용 컴포넌트 모양을 알린다(_core/look.ts)
+import { themeSetup } from '../../_core/look'
 
-export default lookSetup('st-round')
+export default themeSetup('onair', 'st-round')

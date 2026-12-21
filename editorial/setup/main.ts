@@ -1,0 +1,4 @@
+// 테마 클래스와 공용 컴포넌트 모양을 알린다(_core/look.ts)
+import { themeSetup } from '../../_core/look'
+
+export default themeSetup('editorial')

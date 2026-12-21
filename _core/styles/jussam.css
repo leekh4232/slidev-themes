@@ -1,6 +1,6 @@
 /* jussam 계열(jussam · noel · mitten) 공용 규칙 — 검정 바탕에 메시 그라디언트 표지 · 파트 시그니처 색 · 둥근 카드(12px)와 그림자.
    처음 열면 어두운 테마(global-top.vue), d 키로 밝게. 규칙은 html.st-jussam(테마 deck.ts 가 useDeckBase 로 붙임) 아래에 묶는다.
-   noel 은 이 파일만, jussam · mitten 은 뒤에 jussam-extra.css 까지 불러온다. 테마마다 다른 색 · 장식은 테마 폴더의 skin css 가 덮어쓴다.
+   컴포넌트 규칙은 talk.css(모든 테마가 불러옴, 이 파일 바로 뒤). jussam · mitten 은 그 뒤에 jussam-extra.css 까지 불러온다. 테마마다 다른 색 · 장식은 테마 폴더의 skin css 가 덮어쓴다.
    html.no-anim 규칙은 애니메이션 끔(사이드바 버튼 · a 키)이다. */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 
@@ -323,7 +323,7 @@ html.st-jussam, :where(html.st-jussam) .slidev-layout {
 }
 
 
-/* 라벨 (kicker) — 모노 글꼴 작은 대문자. <Kicker> 컴포넌트(.kicker.acc)는 아래 talk 컴포넌트 절에서 따로 칠한다 */
+/* 라벨 (kicker) — 모노 글꼴 작은 대문자. <Kicker> 컴포넌트(.kicker.acc)는 talk.css 에서 따로 칠한다 */
 :where(html.st-jussam) .kicker:where(:not(.acc)) {
   font-family: var(--mono);
   font-size: 0.7rem;
@@ -346,7 +346,7 @@ html.st-jussam, :where(html.st-jussam) .slidev-layout {
 }
 
 /* 카드(.card 클래스를 준 마크다운 칸): 둥근 상자(12px)에 그림자. .py .ai .ok 를 주면 위에 2px 색 선, 기본은 파트 그라디언트 선 없음.
-   <Card> 컴포넌트(안에 .d 가 있는 카드)는 아래 talk 컴포넌트 절의 규칙을 쓴다 */
+   <Card> 컴포넌트(안에 .d 가 있는 카드)는 talk.css 의 규칙을 쓴다 */
 :where(html.st-jussam) .card:where(:not(:has(> .d))) {
   position: relative;
   overflow: hidden;
@@ -832,9 +832,7 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
   animation: none !important;
 }
 
-/* Grid 격자와 위에 붙는 작은 제목 */
-:where(html.st-jussam) .grid-cells { display: grid; }
-:where(html.st-jussam) .chart-title { font-size: 14px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-2); }
+/* Grid 위에 붙는 작은 제목의 아래 여백. 격자(.grid-cells) · 제목 글자(.chart-title)는 컴포넌트도 써서 talk.css 에 있다 */
 :where(html.st-jussam) .grid-box > .chart-title { margin-bottom: 20px; }
 
 /* ── 아이콘 ──────────────────────────────────────────────
@@ -986,256 +984,20 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
   font-weight: 400;
 }
 
-/* ══ talk 컴포넌트 ══════════════════════════════════════
-   Card · Stat(n) · Hero · Agenda/NumList/Item · BeforeAfter/Side · Kicker · Note · Mul/Formula · Funnel · Branch · Gauge · Slope · Meter · HBar · Bars · Timeline(events) · Spacer.
-   1280×720 캔버스 기준 px 값. 색은 토큰을 써서 밝은 · 어두운 테마 모두에서 보인다. */
-
-/* ── 글자 클래스 ── */
+/* ── 글자 클래스 ── talk 컴포넌트 규칙과 컴포넌트가 쓰는 글자 클래스(.title-sub · .lead · .body-s · .note · .grad · .gp · .u)는 talk.css(모든 테마가 불러옴).
+   .lead-lg · .fg 도 그 앞 규칙과의 순서를 지키려고 talk.css 에 있다 */
 :where(html.st-jussam) .title-hero { font-size: 72px; font-weight: 600; line-height: 1.06; letter-spacing: -0.05em; }
 :where(html.st-jussam) .h-part { font-size: 62px; font-weight: 600; line-height: 1.08; letter-spacing: -0.05em; }
 :where(html.st-jussam) .title { font-size: 44px; font-weight: 600; line-height: 1.16; letter-spacing: -0.042em; }
-:where(html.st-jussam) .title-sub { font-size: 26px; font-weight: 600; line-height: 1.34; letter-spacing: -0.03em; color: var(--fg); }
-:where(html.st-jussam) .lead { font-size: 20px; font-weight: 400; line-height: 1.62; color: var(--fg-2); letter-spacing: -0.012em; }
-:where(html.st-jussam) .lead-lg { font-size: 24px; line-height: 1.55; color: var(--fg-2); letter-spacing: -0.015em; }
-:where(html.st-jussam) .body-s { font-size: 14px; line-height: 1.6; color: var(--fg-3); }
 :where(html.st-jussam) .mono { font-family: var(--mono); }
-:where(html.st-jussam) .fg { color: var(--fg); }
-:where(html.st-jussam) .note { font-size: 13px; line-height: 1.6; color: var(--fg-4); }
 :where(html.st-jussam) .slidev-layout p.note { font-size: 13px; color: var(--fg-4); }
 :where(html.st-jussam) .slidev-layout p.title-sub { font-size: 26px; font-weight: 600; line-height: 1.34; letter-spacing: -0.03em; color: var(--fg); }
 :where(html.st-jussam) .slidev-layout p.lead-lg { font-size: 24px; line-height: 1.55; }
-/* 전체 메시 그라디언트 글자 (표지 제목) */
-:where(html.st-jussam) .grad {
-  background-image: linear-gradient(96deg, #007cf0 0%, #00dfd8 20%, #7928ca 48%, #ff0080 70%, #ff4d4d 86%, #f9cb28 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-}
-/* 파트 시그니처 그라디언트 글자 (제목 핵심어 · 큰 숫자) */
-:where(html.st-jussam) .gp {
-  background-image: linear-gradient(96deg, var(--g1), var(--g2));
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-}
-:where(html.st-jussam) .u { font-size: 0.58em; letter-spacing: -0.02em; }
 :where(html.st-jussam) .head { margin-bottom: 36px; }
 :where(html.st-jussam) .head .eyebrow { margin-bottom: 14px; }
 :where(html.st-jussam) .head .lead { margin-top: 16px; }
 :where(html.st-jussam) .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 :where(html.st-jussam) .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-/* ── Kicker: 왼쪽에 그라디언트 세로선이 붙는 맺음말 ── */
-:where(html.st-jussam) .kicker.acc { position: relative; padding-left: 22px; margin-top: 44px; color: var(--fg); }
-:where(html.st-jussam) .kicker.acc::before {
-  content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px;
-  border-radius: 2px; background: linear-gradient(180deg, var(--g1), var(--g2));
-}
-:where(html.st-jussam) .kicker.acc.muted { color: var(--fg-2); }
-
-/* ── Card (안에 .k · .t · .d) ── */
-:where(html.st-jussam) .card:has(> .d) {
-  position: relative; overflow: hidden;
-  background: var(--card); color: var(--fg); line-height: 1.5;
-  border-radius: var(--radius); padding: 24px; box-shadow: var(--sh);
-}
-:where(html.st-jussam) .card-sm { padding: 20px; border-radius: 10px; box-shadow: var(--sh-lo); }
-:where(html.st-jussam) .card-lg { padding: 30px; }
-:where(html.st-jussam) .card.acc::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
-  background: linear-gradient(90deg, var(--g1), var(--g2));
-}
-:where(html.st-jussam) .card .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--fg-4); margin-bottom: 12px; text-transform: uppercase; }
-:where(html.st-jussam) .card .t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 10px; }
-:where(html.st-jussam) .card-lg .t { margin-bottom: 14px; }
-:where(html.st-jussam) .card .d { font-size: 14px; line-height: 1.66; color: var(--fg-2); }
-:where(html.st-jussam) .card .d p, :where(html.st-jussam) .kicker p, :where(html.st-jussam) .note p, :where(html.st-jussam) .item .dd p, :where(html.st-jussam) .stat-big .s p { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
-:where(html.st-jussam) .card .d p + p { margin-top: 14px; }
-:where(html.st-jussam) .card.dim { background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line); }
-:where(html.st-jussam) .card.dim .t { color: var(--fg-3); }
-:where(html.st-jussam) .card.dim .d { color: var(--fg-4); }
-/* 한 줄로 쓴 컴포넌트(<Kicker>…</Kicker>)는 마크다운이 <p> 로 감싼다 → 그 문단의 글꼴·색·여백이 새지 않게 되돌린다 */
-:where(html.st-jussam) .slidev-layout p:has(> .kicker.acc, > .note, > .card, > .tlx, > .bars, > .hero) { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg); letter-spacing: 0; }
-
-/* ── Stat(n): 큰 숫자 카드 (n 을 주면 이 모양, value 를 주면 기본 타일) ── */
-:where(html.st-jussam) .stat-big .n { font-family: var(--mono); font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; color: var(--fg); }
-:where(html.st-jussam) .stat-big .n.sm { font-size: 42px; }
-:where(html.st-jussam) .stat-big .l { margin-top: 14px; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
-:where(html.st-jussam) .stat-big .s { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--fg-3); }
-:where(html.st-jussam) .hero-n { font-family: var(--mono); font-size: 132px; font-weight: 600; line-height: 0.92; letter-spacing: -0.055em; }
-
-/* ── Agenda · NumList: 한 줄은 Item, 번호는 자동 ── */
-:where(html.st-jussam) .agenda, :where(html.st-jussam) .numlist { counter-reset: item; color: var(--fg); line-height: 1.5; }
-:where(html.st-jussam) .item { display: flex; align-items: flex-start; gap: 22px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-:where(html.st-jussam) .item:first-child { border-top: 1px solid var(--line); }
-:where(html.st-jussam) .item .no { font-family: var(--mono); font-weight: 500; flex: none; }
-:where(html.st-jussam) .item .no::before {
-  counter-increment: item; content: counter(item, decimal-leading-zero);
-  background-image: linear-gradient(96deg, var(--g1), var(--g2));
-  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-}
-:where(html.st-jussam) .item-body { flex: 1; min-width: 0; }
-:where(html.st-jussam) .agenda .item { align-items: baseline; gap: 24px; padding: 22px 0; }
-:where(html.st-jussam) .agenda .item .no { font-size: 14px; width: 34px; }
-:where(html.st-jussam) .agenda .item-body { display: flex; align-items: baseline; gap: 24px; }
-:where(html.st-jussam) .agenda .tt { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; flex: none; width: 330px; }
-:where(html.st-jussam) .agenda .dd { font-size: 16px; color: var(--fg-2); flex: 1; }
-:where(html.st-jussam) .numlist .item .no { font-size: 12px; width: 28px; padding-top: 6px; }
-:where(html.st-jussam) .numlist .tt { font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.45; }
-:where(html.st-jussam) .numlist .dd { margin-top: 5px; font-size: 14px; line-height: 1.55; color: var(--fg-3); }
-
-/* ── BeforeAfter · Side ── */
-:where(html.st-jussam) .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; color: var(--fg); line-height: 1.5; }
-:where(html.st-jussam) .ba::after { content: '→'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--mono); font-size: 20px; color: var(--fg-4); }
-:where(html.st-jussam) .ba .side { padding: 28px 26px; border-radius: var(--radius); position: relative; overflow: hidden; }
-:where(html.st-jussam) .ba .from { background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line); }
-:where(html.st-jussam) .ba .to { background: var(--card); box-shadow: var(--sh); }
-:where(html.st-jussam) .ba .to::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--g1), var(--g2)); }
-:where(html.st-jussam) .ba .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--fg-4); margin-bottom: 12px; text-transform: uppercase; }
-:where(html.st-jussam) .ba .v { font-size: 28px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.25; }
-:where(html.st-jussam) .ba .from .v { color: var(--fg-3); }
-:where(html.st-jussam) .ba .d { margin-top: 12px; font-size: 14px; line-height: 1.62; color: var(--fg-2); }
-:where(html.st-jussam) .ba .from .d { color: var(--fg-4); }
-:where(html.st-jussam) .ba .d p { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
-:where(html.st-jussam) .ba .d ul { margin-top: 4px; display: flex; flex-direction: column; gap: 10px; }
-:where(html.st-jussam) .slidev-layout .ba li { margin: 0; font-size: 14.5px; line-height: 1.55; color: inherit; }
-:where(html.st-jussam) .slidev-layout .ba li + li { margin-top: 0; }
-
-/* ── 차트 공통 ── */
-:where(html.st-jussam) .axis-t { font-family: var(--mono); font-size: 11px; color: var(--fg-4); font-variant-numeric: tabular-nums; }
-:where(html.st-jussam) .legend { display: flex; gap: 22px; align-items: center; }
-:where(html.st-jussam) .legend .li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
-:where(html.st-jussam) .dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--k); flex: none; }
-:where(html.st-jussam) .svg-axis text { font-family: var(--mono); font-size: 11px; fill: var(--fg-4); }
-:where(html.st-jussam) .svg-val { font-family: var(--mono); font-size: 15px; font-weight: 600; }
-:where(html.st-jussam) .svg-val.big { font-size: 18px; }
-:where(html.st-jussam) .svg-grid { stroke: var(--line); }
-:where(html.st-jussam) .svg-base { stroke: var(--line-2); }
-
-/* Timeline(events): 수평 날짜 축 */
-:where(html.st-jussam) .tlx { position: relative; color: var(--fg); line-height: 1.5; }
-:where(html.st-jussam) .tlx-cards { position: relative; height: 150px; margin-top: 4px; }
-:where(html.st-jussam) .tlx-card { position: absolute; top: 0; width: 320px; }
-:where(html.st-jussam) .tlx-card .date { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--g2); }
-:where(html.st-jussam) .tlx-card .name { margin-top: 9px; font-size: 23px; font-weight: 600; letter-spacing: -0.032em; }
-:where(html.st-jussam) .tlx-card .org { margin-top: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--fg-4); }
-:where(html.st-jussam) .tlx-card .desc { margin-top: 11px; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
-
-/* Gauge: --d (0~377) 만큼 채운다 */
-:where(html.st-jussam) .gauge-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; background: var(--card); border-radius: var(--radius); box-shadow: var(--sh); color: var(--fg); }
-:where(html.st-jussam) .gauge { position: relative; width: 210px; height: 170px; flex: none; }
-:where(html.st-jussam) .gauge svg { width: 210px; height: 170px; overflow: visible; }
-:where(html.st-jussam) .gauge .gtrack { stroke: var(--track); }
-:where(html.st-jussam) .gauge .gv { stroke-dasharray: var(--d) 503; stroke-dashoffset: 0; animation: gauge-in 0.85s var(--ease) 0.25s both; }
-:where(html.st-jussam) .gauge .cap { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-family: var(--mono); font-size: 46px; font-weight: 600; letter-spacing: -0.04em; }
-:where(html.st-jussam) .gauge .cap-s { position: absolute; left: 0; right: 0; top: 106px; text-align: center; font-size: 13px; color: var(--fg-3); }
-
-/* Slope: 두 점 기울기 */
-:where(html.st-jussam) .slope .ln { stroke-dasharray: 600; stroke-dashoffset: 0; animation: dash-in 0.8s var(--ease) 0.3s both; }
-:where(html.st-jussam) .slope .marks { animation: fade-in 0.3s ease 0.95s both; }
-:where(html.st-jussam) .slope .mk { stroke: var(--bg); }
-:where(html.st-jussam) .slope .v-from { fill: var(--fg-2); }
-:where(html.st-jussam) .slope .v-to { fill: var(--fg); }
-
-/* Meter: --w 가 채움 폭 */
-:where(html.st-jussam) .meter { color: var(--fg); }
-:where(html.st-jussam) .meter + .meter { margin-top: 24px; }
-:where(html.st-jussam) .meter-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-:where(html.st-jussam) .meter-head .meter-label { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
-:where(html.st-jussam) .meter-head .meter-value { font-family: var(--mono); font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
-:where(html.st-jussam) .meter-track { position: relative; height: 14px; border-radius: 9999px; background: var(--track); box-shadow: inset 0 0 0 1px var(--line); }
-:where(html.st-jussam) .meter-fill { position: absolute; left: 0; top: 0; height: 14px; border-radius: 9999px; background: var(--c1); min-width: 6px; width: var(--w); animation: grow-w 0.7s var(--ease) 0.3s both; }
-:where(html.st-jussam) .meter-fill.is-part { background: linear-gradient(90deg, var(--g1), var(--g2)); }
-:where(html.st-jussam) .meter-ref { position: absolute; top: -5px; width: 1px; height: 24px; background: var(--line-2); }
-:where(html.st-jussam) .meter-scale { display: flex; justify-content: space-between; margin-top: 8px; }
-:where(html.st-jussam) .meter-foot { margin-top: 10px; font-size: 13.5px; color: var(--fg-3); }
-
-/* HBar: --w 가 막대 길이 */
-:where(html.st-jussam) .hbar-box { color: var(--fg); }
-:where(html.st-jussam) .hbar { display: flex; flex-direction: column; gap: 22px; }
-:where(html.st-jussam) .hbar-row { display: flex; align-items: center; gap: 18px; }
-:where(html.st-jussam) .hbar-key { width: 150px; flex: none; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; text-align: right; }
-:where(html.st-jussam) .hbar-track { position: relative; flex: 1; height: 24px; border-left: 1px solid var(--line-2); }
-:where(html.st-jussam) .hbar-fill { position: absolute; left: 0; top: 0; height: 24px; border-radius: 0 4px 4px 0; background: var(--c-mute); width: var(--w); animation: grow-w 0.7s var(--ease) 0.3s both; }
-:where(html.st-jussam) .hbar-fill.is-hi { background: var(--c1); }
-:where(html.st-jussam) .hbar-val {
-  position: absolute; top: 0; left: var(--w); line-height: 24px; transform: translateX(14px);
-  font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--fg);
-  font-variant-numeric: tabular-nums; white-space: nowrap;
-  animation: slide-l 0.7s var(--ease) 0.3s both;
-}
-:where(html.st-jussam) .hbar-val.is-mute { color: var(--fg-3); font-weight: 400; }
-
-/* Bars: 스몰 멀티플 세로 막대, --h 가 막대 높이 */
-:where(html.st-jussam) .bars { color: var(--fg); line-height: 1.5; }
-:where(html.st-jussam) .sm { display: flex; align-items: flex-start; }
-:where(html.st-jussam) .sm-y { width: 46px; flex: none; }
-:where(html.st-jussam) .sm-ruler { position: relative; height: 220px; }
-:where(html.st-jussam) .sm-y .yt { position: absolute; right: 12px; transform: translateY(50%); }
-:where(html.st-jussam) .sm-panels { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
-:where(html.st-jussam) .sm-panel .sm-head, :where(html.st-jussam) .sm-y .sm-head { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; font-size: 17px; font-weight: 600; letter-spacing: -0.025em; }
-:where(html.st-jussam) .sm-plot { position: relative; height: 220px; }
-:where(html.st-jussam) .sm-grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
-:where(html.st-jussam) .sm-grid.base { background: var(--line-2); }
-:where(html.st-jussam) .sm-cols { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; }
-:where(html.st-jussam) .sm-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 64px; }
-:where(html.st-jussam) .sm-val { font-family: var(--mono); font-size: 15px; font-weight: 600; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
-:where(html.st-jussam) .sm-val.is-na { color: var(--fg-4); font-weight: 400; font-size: 11px; letter-spacing: 0.02em; margin: auto 0; }
-:where(html.st-jussam) .sm-bar { width: 24px; border-radius: 4px 4px 0 0; height: var(--h); animation: grow-h 0.7s var(--ease) 0.3s both; }
-:where(html.st-jussam) .sm-xrow { display: flex; justify-content: space-around; margin-top: 10px; }
-:where(html.st-jussam) .sm-x { width: 64px; text-align: center; }
-:where(html.st-jussam) .sm-foot { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
-
-/* Funnel */
-:where(html.st-jussam) .funnel { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-:where(html.st-jussam) .fn-row {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 52px; padding: 0 22px; border-radius: 8px;
-  background: var(--card); box-shadow: inset 0 0 0 1px var(--line); width: 100%;
-}
-:where(html.st-jussam) .fn-row .fl { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-2); }
-:where(html.st-jussam) .fn-row .fv { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--fg-3); }
-:where(html.st-jussam) .fn-row.is-final { background: linear-gradient(90deg, var(--g1), var(--g2)); box-shadow: none; }
-:where(html.st-jussam) .fn-row.is-final .fl, :where(html.st-jussam) .fn-row.is-final .fv { color: #0a0a0a; font-weight: 600; }
-
-/* Branch: 분기 도식 */
-:where(html.st-jussam) .brx { display: flex; flex-direction: column; align-items: center; color: var(--fg); }
-:where(html.st-jussam) .brx-src { padding: 16px 28px; border-radius: 9999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 18px; font-weight: 600; letter-spacing: -0.025em; }
-:where(html.st-jussam) .brx-wire { width: 100%; height: 46px; display: block; }
-:where(html.st-jussam) .brx-wire g { stroke: var(--line-2); }
-
-/* Mul · Formula: 곱셈 도식(카드 셋 사이 ×), 수식 한 줄 */
-:where(html.st-jussam) .mul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px; position: relative; }
-:where(html.st-jussam) .mul::before, :where(html.st-jussam) .mul::after {
-  content: '×'; position: absolute; top: 50%; transform: translate(-50%, -50%);
-  font-family: var(--mono); font-size: 26px; font-weight: 600;
-  background-image: linear-gradient(96deg, var(--g1), var(--g2));
-  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-}
-:where(html.st-jussam) .mul::before { left: calc(100% / 3 - 8px); }
-:where(html.st-jussam) .mul::after { left: calc(200% / 3 + 8px); }
-:where(html.st-jussam) .formula {
-  margin-top: 26px; display: flex; align-items: center; gap: 14px;
-  padding: 18px 24px; border-radius: 10px;
-  background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line);
-  font-family: var(--mono); font-size: 17px; color: var(--fg-4); letter-spacing: -0.01em;
-}
-:where(html.st-jussam) .formula .z { color: var(--fg); font-size: 22px; font-weight: 600; }
-:where(html.st-jussam) .formula-note { margin-left: 16px; font-family: var(--sans); font-size: 15px; color: var(--fg-2); }
-
-/* Hero: 왼쪽 큰 숫자 + 오른쪽 제목 · 설명 */
-:where(html.st-jussam) .hero { display: flex; align-items: flex-end; gap: 60px; color: var(--fg); line-height: 1.5; }
-:where(html.st-jussam) .hero-left { flex: none; }
-:where(html.st-jussam) .hero-right { flex: 1; }
-:where(html.st-jussam) .hero-u { font-size: 56px; letter-spacing: -0.03em; }
-:where(html.st-jussam) .slidev-layout .hero-right h2 { margin: 0; font-size: 1.3rem !important; }
-:where(html.st-jussam) .slidev-layout .hero-right h2 + p { font-size: 20px; line-height: 1.62; letter-spacing: -0.012em; margin: 20px 0 0; }
-
-@keyframes grow-w { from { width: 0; } }
-@keyframes grow-h { from { height: 0; } }
-@keyframes slide-l { from { left: 0; } }
-@keyframes gauge-in { from { stroke-dashoffset: var(--d); } }
-@keyframes dash-in { from { stroke-dashoffset: 600; } }
-@keyframes fade-in { from { opacity: 0; } }
-html.no-anim .slidev-layout :is(.gv, .ln, .marks, .meter-fill, .hbar-fill, .hbar-val, .sm-bar) { animation: none !important; }
 
 /* ── 기본 컴포넌트(Callout · Prompt · Output · Tile · Stat · Core · YoutubeCard)도 jussam 계열에서는 둥근 상자 ── */
 :where(html.st-jussam) .slidev-layout :is(.callout, .tile, .stat, .yt-thumb) { border-radius: var(--radius); }
@@ -1247,5 +1009,4 @@ html.no-anim .slidev-layout :is(.gv, .ln, .marks, .meter-fill, .hbar-fill, .hbar
   color: var(--heading) !important;
   -webkit-text-fill-color: var(--heading) !important;
 }
-:where(html.st-jussam) .print-slide-container .item .no::before { background: none !important; color: var(--g1) !important; -webkit-text-fill-color: var(--g1) !important; }
 :where(html.st-jussam) .print-slide-container .slidev-layout .gp { color: var(--g1) !important; -webkit-text-fill-color: var(--g1) !important; }

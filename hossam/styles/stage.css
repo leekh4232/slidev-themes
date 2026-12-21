@@ -1,17 +1,12 @@
-/* 무대 쪽(layout: stage) · 캐릭터(Mascot) · 그림(Glyph · AgentLoop) · 무대 위 배치 클래스.
+/* 무대 쪽(layout: stage) · 무대 위 배치 클래스. 캐릭터(Mascot) · 그림(Glyph · AgentLoop)은 _core/styles/mascot.css.
    영상 해설 화면처럼 넓은 여백 위에 그림 하나와 큰 글 한 줄만 둔다. 모서리는 모두 직각, 그림자 없음.
-   색은 밝은 화면 값(html.lecture)과 어두운 화면 값(html.lecture.dark)을 따로 둔다. 캐릭터 몸은 두 화면 모두에서
-   바탕과 3:1 이상 대비가 나는 값을 고르고, 같은 계열의 진한 테두리를 둘러 모양이 바탕에 묻히지 않게 한다 */
+   색은 밝은 화면 값(html.lecture)과 어두운 화면 값(html.lecture.dark)을 따로 둔다 */
 
 html.lecture {
   --stage-top: #f7f8fa; --stage-bottom: #e3e7ed; --stage-glow: rgb(255 255 255 / 0.9); --stage-grid: rgb(10 20 40 / 0.07);
-  --m-claude: #d9693a; --m-claude-dark: #a84a22; --m-codex: #3d6bf0; --m-codex-dark: #2347b8;
-  --m-user: #c5ccd6; --m-user-dark: #7d8796; --m-genai: #7a55e8; --m-genai-dark: #5235b8; --m-star: #e0a400; --m-ink: #1b1410;
 }
 html.lecture.dark {
   --stage-top: #14203a; --stage-bottom: #070c16; --stage-glow: rgb(95 201 248 / 0.1); --stage-grid: rgb(255 255 255 / 0.06);
-  --m-claude: #f0915f; --m-claude-dark: #c4653c; --m-codex: #6b93ff; --m-codex-dark: #3d6bf0;
-  --m-user: #aab4c2; --m-user-dark: #6f7a8a; --m-genai: #a58bff; --m-genai-dark: #7a55e8; --m-star: #ffd36b;
 }
 
 /* ── 무대 바탕: 세로 조명 + 가운데 빛 + 가장자리로 사라지는 40px 격자 ── */
@@ -34,54 +29,12 @@ html.lecture.dark {
 .slidev-layout.stage .stage-title b { padding: 0.15em 0.55em; font-weight: 900; background: var(--heading); color: var(--bg); }
 .slidev-layout.stage .stage-mascot { position: absolute; right: 48px; bottom: 28px; }
 
-/* ── 캐릭터 ── */
-.mascot { display: inline-flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: none; }
-.mascot svg { overflow: visible; animation: mascot-bob 2.4s ease-in-out infinite; }
-.mascot.still svg, html.no-anim .mascot svg { animation: none; }
-.mascot.claude { --m-c: var(--m-claude); --m-d: var(--m-claude-dark); }
-.mascot.codex { --m-c: var(--m-codex); --m-d: var(--m-codex-dark); }
-.mascot.genai { --m-c: var(--m-genai); --m-d: var(--m-genai-dark); }
-.mascot.user { --m-c: var(--m-user); --m-d: var(--m-user-dark); }
-.mascot .m-body { fill: var(--m-c); stroke: var(--m-d); stroke-width: 4; }
-.mascot .m-dark { fill: var(--m-d); stroke: var(--m-d); }
-.mascot .m-star { fill: var(--m-star); }
-.mascot .m-limb path { fill: none; stroke: var(--m-c); stroke-width: 14; stroke-linecap: round; }
-.mascot .m-eye { fill: var(--m-ink); }
-.mascot .m-shine { fill: #fff; }
-.mascot .m-line { fill: none; stroke: var(--m-ink); stroke-width: 5; stroke-linecap: round; }
-.mascot .m-cheek { fill: #ff9e8a; opacity: 0.55; }
-.mascot .m-laptop rect { fill: #2a3440; }
-.mascot .m-laptop .m-screen { fill: #0f1722; }
-.mascot .m-laptop .m-code { stroke: #5fe3a1; stroke-width: 4; }
-.mascot .m-bubble rect { fill: var(--muted); }
-.mascot .m-badge rect { fill: var(--ok); }
-.mascot .m-badge path { fill: none; stroke: var(--cx-ink); stroke-width: 6; }
-.mascot-name { padding: 0.15em 0.6em; font-size: 1.1rem; font-weight: 800; background: var(--heading); color: var(--bg); white-space: nowrap; }
-@keyframes mascot-bob { 50% { transform: translateY(-6px); } }
-
 /* ── 무대 위 배치 ── */
 /* 가운데 한 덩어리(캐릭터 + 큰 글) */
 .slidev-layout .st-hero { display: flex; align-items: center; justify-content: center; gap: 3rem; }
 .slidev-layout .st-title { font-size: 4.6rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.045em; color: var(--heading); }
 .slidev-layout .st-title b { color: var(--ai); }
 .slidev-layout .st-sub { margin-top: 0.6rem; font-size: 1.9rem; font-weight: 700; color: var(--muted); }
-
-/* ── 그림: Glyph(작은 그림) · AgentLoop(반복 도식) ── */
-.glyph { flex: none; }
-.glyph .g-acc { fill: var(--yellow); }
-.glyph .g-tab { fill: color-mix(in srgb, var(--yellow) 72%, #000); }
-.glyph .g-paper { fill: var(--card); stroke: var(--muted); stroke-width: 4; }
-.glyph .g-line { fill: none; stroke: var(--muted); stroke-width: 8; }
-.glyph .g-ok { fill: var(--ok); }
-.glyph .g-tick { fill: none; stroke: var(--cx-ink); stroke-width: 6; }
-.glyph .g-term { fill: #1b2330; stroke: var(--muted); stroke-width: 3; } /* 명령 창은 두 화면 모두 어둡게, 테두리로 어두운 바탕과 나눈다 */
-.glyph .g-term-bar { fill: #2f3a4c; }
-.glyph .g-prompt { fill: none; stroke: #5fe3a1; stroke-width: 9; }
-.agent-loop { display: block; width: 100%; max-height: 22rem; }
-.agent-loop .al-box { font-size: 48px; font-weight: 800; text-anchor: middle; fill: var(--cx-ink); }
-.agent-loop .al-arrow { fill: none; stroke: var(--muted); stroke-width: 6; }
-.agent-loop .al-head { fill: var(--muted); }
-.agent-loop .al-note { font-size: 36px; font-weight: 700; text-anchor: middle; fill: var(--muted); }
 
 /* 두 쪽 나눔(카드 없이 가운데 세로선 하나). 칸마다 .who(작은 머리줄) · .big(큰 글), .ag 칸은 큰 글을 강조색으로 */
 .slidev-layout .st-split { display: grid; grid-template-columns: 1fr 1fr; }

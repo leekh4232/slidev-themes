@@ -1,0 +1,328 @@
+/* talk 컴포넌트(예전 jussam 계열 전용): Card(Panel) · Stat(n) · Hero · Agenda/NumList/Item · BeforeAfter/Side · Kicker · Note · Mul/Formula · Funnel · Branch · Gauge · Slope · Meter · HBar ·
+   Bars(ColBars) · Timeline(events) · Figure · Roadmap · NodeMap · Eras. 모든 테마가 불러온다(jussam · noel · mitten 은 jussam.css 바로 뒤).
+   1280×720 캔버스 기준 px 값. 색은 토큰(tokens.css)을 써서 밝은 · 어두운 테마 모두에서 보인다.
+   선택자 범위: jussam 계열(html.st-jussam)에서는 jussam.css 에 있던 때와 같은 요소에 같은 특이도 · 순서로 걸리고, 다른 테마에서는 그 컴포넌트 마크업 안에서만 걸린다.
+   :where() 는 특이도가 0 이라 아래 세 꼴 모두 jussam 계열의 결과를 바꾸지 않는다.
+   - .agenda .item 처럼 다른 테마 · 컴포넌트가 쓰지 않는 루트 클래스로 시작하면 앞머리 없이 쓴다
+   - .item · .legend 처럼 흔한 이름은 앞머리 :where(html.st-jussam, <루트>) 로 jussam 계열이거나 그 컴포넌트 루트 안일 때만 건다
+   - 루트 자신이 흔한 이름(.card · .kicker …)이면 그 자리에 :where(html.st-jussam *, <그 컴포넌트만의 조건>) 을 붙인다(Panel 은 늘 > .d 가 있다) */
+
+/* ── 컴포넌트가 함께 쓰는 Grid 클래스(Branch 격자 · Funnel · HBar 제목) ── */
+:where(html.st-jussam, .brx) .grid-cells { display: grid; }
+:where(html.st-jussam, .funnel-box, .hbar-box) .chart-title { font-size: 14px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-2); }
+
+/* ── 글자 클래스 ── .lead-lg · .fg 는 jussam 계열 전용이지만 같은 요소에서 .lead · .body-s 를 이기던 순서를 지키려고 여기 둔다 */
+.title-sub:where(html.st-jussam *, .kicker.acc) { font-size: 26px; font-weight: 600; line-height: 1.34; letter-spacing: -0.03em; color: var(--fg); }
+.lead:where(html.st-jussam *, .kicker.acc) { font-size: 20px; font-weight: 400; line-height: 1.62; color: var(--fg-2); letter-spacing: -0.012em; }
+:where(html.st-jussam) .lead-lg { font-size: 24px; line-height: 1.55; color: var(--fg-2); letter-spacing: -0.015em; }
+:where(html.st-jussam, .hero, .gauge-card) .body-s { font-size: 14px; line-height: 1.6; color: var(--fg-3); }
+:where(html.st-jussam) .fg { color: var(--fg); }
+.note:where(html.st-jussam *, .funnel-box *, .talk-note) { font-size: 13px; line-height: 1.6; color: var(--fg-4); }
+/* 전체 메시 그라디언트 글자 (표지 제목) */
+:where(html.st-jussam, .hero-n) .grad {
+  background-image: linear-gradient(96deg, #007cf0 0%, #00dfd8 20%, #7928ca 48%, #ff0080 70%, #ff4d4d 86%, #f9cb28 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+/* 파트 시그니처 그라디언트 글자 (제목 핵심어 · 큰 숫자) */
+:where(html.st-jussam, .stat-big) .gp {
+  background-image: linear-gradient(96deg, var(--g1), var(--g2));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+:where(html.st-jussam, .stat-big) .u { font-size: 0.58em; letter-spacing: -0.02em; }
+
+/* ── Kicker: 왼쪽에 그라디언트 세로선이 붙는 맺음말 ── */
+.kicker.acc { position: relative; padding-left: 22px; margin-top: 44px; color: var(--fg); }
+.kicker.acc::before {
+  content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px;
+  border-radius: 2px; background: linear-gradient(180deg, var(--g1), var(--g2));
+}
+.kicker.acc.muted { color: var(--fg-2); }
+
+/* ── Card (안에 .k · .t · .d) ──
+   Slope · Stat(n) 도 .card 다. jussam 계열에서는 jussam.css 의 마크다운 카드 규칙이 상자를 그리고, 다른 테마에서는 둘째 선택자(특이도 0, 테마의 .card 규칙이 있으면 그것이 이김)가 그린다 */
+.card:has(> .d),
+:where(html:not(.st-jussam)) :where(.card.slope, .card.stat-big) {
+  position: relative; overflow: hidden;
+  background: var(--card); color: var(--fg); line-height: 1.5;
+  border-radius: var(--radius); padding: 24px; box-shadow: var(--sh);
+}
+.card-sm { padding: 20px; border-radius: 10px; box-shadow: var(--sh-lo); }
+.card-lg { padding: 30px; }
+.card.acc:where(html.st-jussam *, :has(> .d))::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+}
+.card:where(html.st-jussam *, :has(> .d), .slope) .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--fg-4); margin-bottom: 12px; text-transform: uppercase; }
+.card:where(html.st-jussam *, :has(> .d), .slope) .t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 10px; }
+.card-lg .t { margin-bottom: 14px; }
+.card:where(html.st-jussam *, :has(> .d)) .d { font-size: 14px; line-height: 1.66; color: var(--fg-2); }
+.card:where(html.st-jussam *, :has(> .d)) .d p, .kicker:where(html.st-jussam *, .acc) p, .note:where(html.st-jussam *, .funnel-box *, .talk-note) p, :where(html.st-jussam, .agenda, .numlist) .item .dd p, .stat-big .s p { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.card:where(html.st-jussam *, :has(> .d)) .d p + p { margin-top: 14px; }
+.card.dim:where(html.st-jussam *, :has(> .d)) { background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line); }
+.card.dim:where(html.st-jussam *, :has(> .d)) .t { color: var(--fg-3); }
+.card.dim:where(html.st-jussam *, :has(> .d)) .d { color: var(--fg-4); }
+/* 한 줄로 쓴 컴포넌트(<Kicker>…</Kicker>)는 마크다운이 <p> 로 감싼다 → 그 문단의 글꼴·색·여백이 새지 않게 되돌린다(:has() 안에는 :has() 를 못 써서 .note · .card 는 jussam 계열만) */
+.slidev-layout p:has(> .kicker.acc, > .tlx, > .bars, > .hero, > :where(html.st-jussam *):is(.note, .card)) { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg); letter-spacing: 0; }
+
+/* ── Stat(n): 큰 숫자 카드 (n 을 주면 이 모양, value 를 주면 기본 타일) ── */
+.stat-big .n { font-family: var(--mono); font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; color: var(--fg); }
+.stat-big .n.sm { font-size: 42px; }
+.stat-big .l { margin-top: 14px; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
+.stat-big .s { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--fg-3); }
+.hero-n { font-family: var(--mono); font-size: 132px; font-weight: 600; line-height: 0.92; letter-spacing: -0.055em; }
+
+/* ── Agenda · NumList: 한 줄은 Item, 번호는 자동 ── */
+.agenda, .numlist { counter-reset: item; color: var(--fg); line-height: 1.5; }
+:where(html.st-jussam, .agenda, .numlist) .item { display: flex; align-items: flex-start; gap: 22px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+:where(html.st-jussam, .agenda, .numlist) .item:first-child { border-top: 1px solid var(--line); }
+:where(html.st-jussam, .agenda, .numlist) .item .no { font-family: var(--mono); font-weight: 500; flex: none; }
+:where(html.st-jussam, .agenda, .numlist) .item .no::before {
+  counter-increment: item; content: counter(item, decimal-leading-zero);
+  background-image: linear-gradient(96deg, var(--g1), var(--g2));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.item-body { flex: 1; min-width: 0; }
+.agenda .item { align-items: baseline; gap: 24px; padding: 22px 0; }
+.agenda .item .no { font-size: 14px; width: 34px; }
+.agenda .item-body { display: flex; align-items: baseline; gap: 24px; }
+.agenda .tt { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; flex: none; width: 330px; }
+.agenda .dd { font-size: 16px; color: var(--fg-2); flex: 1; }
+.numlist .item .no { font-size: 12px; width: 28px; padding-top: 6px; }
+.numlist .tt { font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.45; }
+.numlist .dd { margin-top: 5px; font-size: 14px; line-height: 1.55; color: var(--fg-3); }
+
+/* ── BeforeAfter · Side ── */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; color: var(--fg); line-height: 1.5; }
+.ba::after { content: '→'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--mono); font-size: 20px; color: var(--fg-4); }
+.ba .side { padding: 28px 26px; border-radius: var(--radius); position: relative; overflow: hidden; }
+.ba .from { background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line); }
+.ba .to { background: var(--card); box-shadow: var(--sh); }
+.ba .to::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--g1), var(--g2)); }
+.ba .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--fg-4); margin-bottom: 12px; text-transform: uppercase; }
+.ba .v { font-size: 28px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.25; }
+.ba .from .v { color: var(--fg-3); }
+.ba .d { margin-top: 12px; font-size: 14px; line-height: 1.62; color: var(--fg-2); }
+.ba .from .d { color: var(--fg-4); }
+.ba .d p { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.ba .d ul { margin-top: 4px; display: flex; flex-direction: column; gap: 10px; }
+.slidev-layout .ba li { margin: 0; font-size: 14.5px; line-height: 1.55; color: inherit; }
+.slidev-layout .ba li + li { margin-top: 0; }
+
+/* ── 차트 공통 ── */
+:where(html.st-jussam, .bars, .meter, .stat-big) .axis-t { font-family: var(--mono); font-size: 11px; color: var(--fg-4); font-variant-numeric: tabular-nums; }
+:where(html.st-jussam, .bars) .legend { display: flex; gap: 22px; align-items: center; }
+:where(html.st-jussam, .bars) .legend .li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+:where(html.st-jussam, .bars) .dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--k); flex: none; }
+:where(html.st-jussam, .slope, .tlx) .svg-axis text { font-family: var(--mono); font-size: 11px; fill: var(--fg-4); }
+:where(html.st-jussam, .slope) .svg-val { font-family: var(--mono); font-size: 15px; font-weight: 600; }
+:where(html.st-jussam, .slope) .svg-val.big { font-size: 18px; }
+:where(html.st-jussam, .slope) .svg-grid { stroke: var(--line); }
+:where(html.st-jussam, .slope, .tlx) .svg-base { stroke: var(--line-2); }
+
+/* Timeline(events): 수평 날짜 축 */
+.tlx { position: relative; color: var(--fg); line-height: 1.5; }
+.tlx-cards { position: relative; height: 150px; margin-top: 4px; }
+.tlx-card { position: absolute; top: 0; width: 320px; }
+.tlx-card .date { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--g2); }
+.tlx-card .name { margin-top: 9px; font-size: 23px; font-weight: 600; letter-spacing: -0.032em; }
+.tlx-card .org { margin-top: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--fg-4); }
+.tlx-card .desc { margin-top: 11px; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+
+/* Gauge: --d (0~377) 만큼 채운다 */
+.gauge-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; background: var(--card); border-radius: var(--radius); box-shadow: var(--sh); color: var(--fg); }
+.gauge { position: relative; width: 210px; height: 170px; flex: none; }
+.gauge svg { width: 210px; height: 170px; overflow: visible; }
+.gauge .gtrack { stroke: var(--track); }
+.gauge .gv { stroke-dasharray: var(--d) 503; stroke-dashoffset: 0; animation: gauge-in 0.85s var(--ease) 0.25s both; }
+.gauge .cap { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-family: var(--mono); font-size: 46px; font-weight: 600; letter-spacing: -0.04em; }
+.gauge .cap-s { position: absolute; left: 0; right: 0; top: 106px; text-align: center; font-size: 13px; color: var(--fg-3); }
+
+/* Slope: 두 점 기울기 */
+.slope .ln { stroke-dasharray: 600; stroke-dashoffset: 0; animation: dash-in 0.8s var(--ease) 0.3s both; }
+.slope .marks { animation: fade-in 0.3s ease 0.95s both; }
+.slope .mk { stroke: var(--bg); }
+.slope .v-from { fill: var(--fg-2); }
+.slope .v-to { fill: var(--fg); }
+
+/* Meter: --w 가 채움 폭 */
+.meter { color: var(--fg); }
+.meter + .meter { margin-top: 24px; }
+.meter-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.meter-head .meter-label { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.meter-head .meter-value { font-family: var(--mono); font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+.meter-track { position: relative; height: 14px; border-radius: 9999px; background: var(--track); box-shadow: inset 0 0 0 1px var(--line); }
+.meter-fill { position: absolute; left: 0; top: 0; height: 14px; border-radius: 9999px; background: var(--c1); min-width: 6px; width: var(--w); animation: grow-w 0.7s var(--ease) 0.3s both; }
+.meter-fill.is-part { background: linear-gradient(90deg, var(--g1), var(--g2)); }
+.meter-ref { position: absolute; top: -5px; width: 1px; height: 24px; background: var(--line-2); }
+.meter-scale { display: flex; justify-content: space-between; margin-top: 8px; }
+.meter-foot { margin-top: 10px; font-size: 13.5px; color: var(--fg-3); }
+
+/* HBar: --w 가 막대 길이 */
+.hbar-box { color: var(--fg); }
+.hbar { display: flex; flex-direction: column; gap: 22px; }
+.hbar-row { display: flex; align-items: center; gap: 18px; }
+.hbar-key { width: 150px; flex: none; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; text-align: right; }
+.hbar-track { position: relative; flex: 1; height: 24px; border-left: 1px solid var(--line-2); }
+.hbar-fill { position: absolute; left: 0; top: 0; height: 24px; border-radius: 0 4px 4px 0; background: var(--c-mute); width: var(--w); animation: grow-w 0.7s var(--ease) 0.3s both; }
+.hbar-fill.is-hi { background: var(--c1); }
+.hbar-val {
+  position: absolute; top: 0; left: var(--w); line-height: 24px; transform: translateX(14px);
+  font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--fg);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  animation: slide-l 0.7s var(--ease) 0.3s both;
+}
+.hbar-val.is-mute { color: var(--fg-3); font-weight: 400; }
+
+/* Bars: 스몰 멀티플 세로 막대, --h 가 막대 높이 */
+.bars { color: var(--fg); line-height: 1.5; }
+:where(html.st-jussam, .bars) .sm { display: flex; align-items: flex-start; }
+.sm-y { width: 46px; flex: none; }
+.sm-ruler { position: relative; height: 220px; }
+.sm-y .yt { position: absolute; right: 12px; transform: translateY(50%); }
+.sm-panels { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.sm-panel .sm-head, .sm-y .sm-head { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; font-size: 17px; font-weight: 600; letter-spacing: -0.025em; }
+.sm-plot { position: relative; height: 220px; }
+.sm-grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+.sm-grid.base { background: var(--line-2); }
+.sm-cols { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; }
+.sm-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 64px; }
+.sm-val { font-family: var(--mono); font-size: 15px; font-weight: 600; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.sm-val.is-na { color: var(--fg-4); font-weight: 400; font-size: 11px; letter-spacing: 0.02em; margin: auto 0; }
+.sm-bar { width: 24px; border-radius: 4px 4px 0 0; height: var(--h); animation: grow-h 0.7s var(--ease) 0.3s both; }
+.sm-xrow { display: flex; justify-content: space-around; margin-top: 10px; }
+.sm-x { width: 64px; text-align: center; }
+.sm-foot { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
+
+/* Funnel */
+.funnel { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.fn-row {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 0 22px; border-radius: 8px;
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--line); width: 100%;
+}
+.fn-row .fl { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-2); }
+.fn-row .fv { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--fg-3); }
+.fn-row.is-final { background: linear-gradient(90deg, var(--g1), var(--g2)); box-shadow: none; }
+.fn-row.is-final .fl, .fn-row.is-final .fv { color: #0a0a0a; font-weight: 600; }
+
+/* Branch: 분기 도식 */
+.brx { display: flex; flex-direction: column; align-items: center; color: var(--fg); }
+.brx-src { padding: 16px 28px; border-radius: 9999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 18px; font-weight: 600; letter-spacing: -0.025em; }
+.brx-wire { width: 100%; height: 46px; display: block; }
+.brx-wire g { stroke: var(--line-2); }
+
+/* Mul · Formula: 곱셈 도식(카드 셋 사이 ×), 수식 한 줄 */
+.mul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px; position: relative; }
+.mul::before, .mul::after {
+  content: '×'; position: absolute; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--mono); font-size: 26px; font-weight: 600;
+  background-image: linear-gradient(96deg, var(--g1), var(--g2));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.mul::before { left: calc(100% / 3 - 8px); }
+.mul::after { left: calc(200% / 3 + 8px); }
+.formula {
+  margin-top: 26px; display: flex; align-items: center; gap: 14px;
+  padding: 18px 24px; border-radius: 10px;
+  background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono); font-size: 17px; color: var(--fg-4); letter-spacing: -0.01em;
+}
+.formula .z { color: var(--fg); font-size: 22px; font-weight: 600; }
+.formula-note { margin-left: 16px; font-family: var(--sans); font-size: 15px; color: var(--fg-2); }
+
+/* Hero: 왼쪽 큰 숫자 + 오른쪽 제목 · 설명 */
+.hero { display: flex; align-items: flex-end; gap: 60px; color: var(--fg); line-height: 1.5; }
+.hero-left { flex: none; }
+.hero-right { flex: 1; }
+.hero-u { font-size: 56px; letter-spacing: -0.03em; }
+.slidev-layout .hero-right h2 { margin: 0; font-size: 1.3rem !important; }
+.slidev-layout .hero-right h2 + p { font-size: 20px; line-height: 1.62; letter-spacing: -0.012em; margin: 20px 0 0; }
+
+@keyframes grow-w { from { width: 0; } }
+@keyframes grow-h { from { height: 0; } }
+@keyframes slide-l { from { left: 0; } }
+@keyframes gauge-in { from { stroke-dashoffset: var(--d); } }
+@keyframes dash-in { from { stroke-dashoffset: 600; } }
+@keyframes fade-in { from { opacity: 0; } }
+html.no-anim .slidev-layout :is(:where(html.st-jussam, .gauge) .gv, :where(html.st-jussam, .slope) :is(.ln, .marks), .meter-fill, .hbar-fill, .hbar-val, .sm-bar) { animation: none !important; }
+
+/* 인쇄·PDF 내보내기: 그라디언트 글자는 단색으로 (일부 Chromium 이 글자 대신 상자를 칠한다).
+   jussam 계열의 .grad · .gp 는 jussam.css 의 인쇄 규칙(특이도가 더 높음)이 맡고, 아래 둘째 규칙은 다른 테마에서만 결과가 달라진다 */
+.print-slide-container .item:where(html.st-jussam *, .agenda *, .numlist *) .no::before { background: none !important; color: var(--g1) !important; -webkit-text-fill-color: var(--g1) !important; }
+.print-slide-container :is(.hero-n .grad, .stat-big .gp) { background: none !important; color: var(--heading) !important; -webkit-text-fill-color: var(--heading) !important; }
+
+/* ── 그림(Figure) ─────────────────────────────────────────
+   슬라이드 직계 블록이면(fig-fill) 남은 세로 공간을 채우고, h 를 주면 그 높이. 그림은 비율 그대로 칸 안에서 가장 크게.
+   paper: 그림 크기에 맞춘 흰 받침(투명 배경 + 어두운 글자 그림용). */
+.fig { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+.slidev-layout > .fig-fill { flex: 1 1 0; min-height: 160px; }
+.fig-box { position: relative; flex: 1 1 0; min-height: 0; }
+.fig-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.fig-in > p { display: contents; }
+.fig-in img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; margin: 0; object-fit: contain; border-radius: var(--radius); box-shadow: var(--sh-lo); }
+.fig.paper .fig-in img { background: #fff; padding: 10px; box-sizing: border-box; }
+.fig-cap { margin-top: 10px; text-align: center; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
+
+/* ── 로드맵(Roadmap) ───────────────────────────────────────
+   단계 꺾쇠 띠 위에 양방향 화살표 띠(bands), 아래에 단계 눈금에 맞춘 막대(rows). */
+.roadmap { display: flex; flex-direction: column; gap: 10px; color: var(--text); }
+.rm-track { position: relative; height: 38px; }
+.rm-band, .rm-bar { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.rm-band { height: 44px; top: -3px; color: #fff; background: linear-gradient(90deg, var(--g1), var(--g2)); clip-path: polygon(0 50%, 22px 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 22px 100%); }
+.rm-stages { display: flex; margin: 6px 0 8px; }
+.rm-stage { flex: 1 1 0; height: 64px; margin-left: -14px; display: flex; align-items: center; justify-content: center; padding: 0 22px; background: var(--surface-2); color: var(--text); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; text-align: center; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); }
+.rm-stage:nth-child(even) { background: var(--surface); box-shadow: inset 0 0 0 999px var(--line); }
+.rm-stage.first { margin-left: 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+.rm-bar { border-radius: 9999px; color: #0a0a0a; }
+.rm-bar.c1 { background: var(--pastel-5); }
+.rm-bar.c2 { background: var(--pastel-4); }
+.rm-bar.c3 { background: var(--pastel-3); }
+.rm-bar.c4 { background: var(--pastel-2); }
+.rm-bar.c5 { background: var(--pastel-1); }
+.rm-bar.c6 { background: var(--pastel-6); }
+
+/* ── 좌표 흐름도(NodeMap) ─────────────────────────────────
+   상자는 좌표 % 로 놓고, 선은 같은 좌표의 SVG. 상자 글은 가운데 정렬. */
+.nodemap { position: relative; margin: 0 auto; flex: none; }
+.nm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nm-edge { fill: none; stroke: var(--fg-2); stroke-width: 1.4; }
+.nm-head { fill: var(--fg-2); }
+.nm-node { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 2px 6px; text-align: center; font-size: var(--nm-size); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; }
+.nm-node.term { border-radius: 9999px; color: #fff; border: 0; background: linear-gradient(96deg, var(--g1), var(--g2)); font-weight: 600; }
+.nm-node.io { border: 1.5px solid var(--g1); }
+
+/* ── 시대 영역도(Eras) ─────────────────────────────────────
+   층마다 반투명 파트 색 그라디언트(안쪽일수록 진하게) · 위 테두리 빛 · 흐림 유리. 아래 축은 그라디언트 선과 눈금. */
+.eras { position: relative; width: 100%; }
+.eras-stage { position: relative; }
+.era {
+  position: absolute; right: 0; bottom: 0; box-sizing: border-box;
+  border-radius: 18px 18px 0 0; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--g1) 45%, transparent); border-bottom: 0;
+  backdrop-filter: blur(6px);
+}
+.era::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+}
+.era-1 { background: linear-gradient(160deg, color-mix(in srgb, var(--g1) 16%, transparent), color-mix(in srgb, var(--g2) 8%, transparent)); }
+.era-2 { background: linear-gradient(160deg, color-mix(in srgb, var(--g1) 30%, transparent), color-mix(in srgb, var(--g2) 18%, transparent)); box-shadow: -18px 0 40px -24px color-mix(in srgb, var(--g1) 80%, transparent); }
+.era-3 { background: linear-gradient(160deg, color-mix(in srgb, var(--g1) 48%, transparent), color-mix(in srgb, var(--g2) 34%, transparent)); box-shadow: -18px 0 44px -22px color-mix(in srgb, var(--g2) 85%, transparent); }
+.era-body { width: var(--era-w); box-sizing: border-box; padding: 22px 22px 16px 26px; }
+.era-t {
+  font-size: 26px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 14px;
+  background-image: linear-gradient(96deg, var(--heading) 30%, color-mix(in srgb, var(--g2) 60%, var(--heading)));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.slidev-layout .era-items { list-style: none; margin: 0; padding: 0; }
+.slidev-layout .era-items li { margin: 0; padding: 0; font-size: 15px; line-height: 1.75; color: var(--fg-2); }
+.slidev-layout .era-items li::before { content: none; }
+/* 항목 아래 한글 설명({ t, d } 의 d): 작고 옅게, 다음 항목과 조금 띄운다 */
+.slidev-layout .era-items li:has(> .era-d) { line-height: 1.35; margin-bottom: 8px; font-weight: 700; color: var(--heading); }   /* 설명이 있으면 영문 이름은 굵고 밝게 → 한글 설명과 구분 */
+.slidev-layout .era-d { display: block; font-size: 11px; line-height: 1.4; font-weight: 400; color: var(--fg-3); }
+.eras-axis { position: relative; height: 44px; border-top: 2px solid transparent; border-image: linear-gradient(90deg, var(--g1), var(--g2)) 1; }
+.era-tick { position: absolute; top: -2px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--fg-3); white-space: nowrap; }
+.era-tick i { display: block; width: 3px; height: 12px; border-radius: 2px; background: linear-gradient(180deg, var(--g1), var(--g2)); }
+.print-slide-container .era-t { background: none !important; color: var(--heading) !important; -webkit-text-fill-color: var(--heading) !important; }

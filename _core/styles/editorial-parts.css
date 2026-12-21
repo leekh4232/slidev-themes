@@ -1,0 +1,279 @@
+/* editorial 인포그래픽 컴포넌트(Bars · Flow · Hypo · Stats · Review · Trend · Dumbbell · Lanes · VarGrid · HypoGrid · Checklist · CanCannot · StepTrack · Donut · Waffle) 스타일.
+   모든 테마가 쓰도록 html.st-base 아래에 걸고, 규칙마다 ed-* 바깥 클래스에 묶여 있어 다른 마크업에는 걸리지 않는다.
+   색은 editorial 이름(--blue · --gold · --paper …)을 읽는다. editorial 밖에서는 _core/styles/tokens.css 가 그 테마 색으로 잇는다. */
+
+/* ---------- 인포그래픽: 가로 막대 (Bars) ---------- */
+:where(html.st-base) .ed-bars { margin: 0; background: var(--paper); border-top: 4px solid var(--blue); padding: 0.9rem 1.1rem 0.8rem; }
+:where(html.st-base) .ed-bars-title { font-weight: 800; color: var(--heading); font-size: 0.95rem; margin-bottom: 0.7rem; }
+:where(html.st-base) .ed-bars-row { display: grid; grid-template-columns: 8.2rem 1fr 3.6rem; align-items: center; gap: 0.7rem; margin: 0.42rem 0; font-size: 0.82rem; }
+:where(html.st-base) .ed-bars-row .lab { color: var(--text); white-space: nowrap; }
+:where(html.st-base) .ed-bars-row .track { height: 1.05rem; background: var(--blue-soft); position: relative; }
+:where(html.st-base) .ed-bars-row .fill { position: absolute; inset: 0 auto 0 0; background: var(--blue-3); }
+:where(html.st-base) .ed-bars-row .val { font-weight: 800; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+:where(html.st-base) .ed-bars-row.hi .fill { background: var(--blue); }
+:where(html.st-base) .ed-bars-row.hi .val { color: var(--heading); }
+:where(html.st-base) .ed-bars-note { margin-top: 0.6rem; font-size: 0.7rem; color: var(--muted); }
+
+/* ---------- 인포그래픽: 흐름도 (Flow) — 직각 꺾쇠 머리띠 ---------- */
+:where(html.st-base) .ed-flow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.4rem; }
+:where(html.st-base) .ed-flow-step { display: flex; flex-direction: column; min-width: 0; }
+:where(html.st-base) .ed-flow-step .head {
+  display: flex; align-items: center; gap: 0.6rem; height: 2.6rem; padding: 0 1.6rem 0 1rem;
+  background: var(--blue-3); color: var(--on-blue); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.04em;
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 1rem 50%);
+}
+:where(html.st-base) .ed-flow-step:first-child .head { clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%); }
+:where(html.st-base) .ed-flow-step:nth-child(2) .head { background: var(--blue-2); }
+:where(html.st-base) .ed-flow-step.last .head { background: var(--blue); }
+:where(html.st-base) .ed-flow-step .head .no { font-weight: 200; font-size: 1.35rem; color: #fff; opacity: 0.9; padding-left: 0.4rem; }
+:where(html.st-base) .ed-flow-step .body { flex: 1; background: var(--paper); padding: 0.9rem 1rem 1rem; margin-right: 1rem; border-bottom: 2px solid var(--line); }
+:where(html.st-base) .ed-flow-step.last .body { border-bottom-color: var(--gold); }
+:where(html.st-base) .ed-flow-step .ttl { font-weight: 800; color: var(--heading); font-size: 1rem; line-height: 1.35; margin-bottom: 0.4rem; }
+:where(html.st-base) .ed-flow-step .body p { margin: 0; }
+
+/* ---------- 인포그래픽: 가설 비교표 (Hypo) ---------- */
+:where(html.st-base) .ed-hypo { display: grid; gap: 0.35rem; margin-top: 0.3rem; }
+:where(html.st-base) .ed-hypo-head, :where(html.st-base) .ed-hypo-row { display: grid; grid-template-columns: 11rem 1fr 1fr; gap: 0.35rem; }
+:where(html.st-base) .ed-hypo-head > span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); padding: 0 1rem; }
+:where(html.st-base) .ed-hypo-head > span.yes { color: var(--blue-2); }
+:where(html.st-base) .ed-hypo-row > div { padding: 0.75rem 1rem; font-size: 0.84rem; line-height: 1.5; }
+:where(html.st-base) .ed-hypo-row .name { background: var(--blue); color: var(--on-blue); display: grid; grid-template-columns: auto 1fr; column-gap: 0.6rem; align-content: center; }
+:where(html.st-base) .ed-hypo-row .name .no { grid-row: span 2; font-size: 1.7rem; font-weight: 200; line-height: 1; color: var(--gold); align-self: center; }
+:where(html.st-base) .ed-hypo-row .name b { font-size: 0.95rem; }
+:where(html.st-base) .ed-hypo-row .name small { font-size: 0.7rem; opacity: 0.75; }
+:where(html.st-base) .ed-hypo-row .nodiff { background: var(--paper); color: var(--muted); border-left: 3px solid var(--silver); }
+:where(html.st-base) .ed-hypo-row .yes { background: var(--blue-soft); color: var(--text); border-left: 3px solid var(--blue-2); }
+:where(html.st-base) .ed-hypo-row .yes em { display: block; font-style: normal; font-size: 0.74rem; color: var(--gold); font-weight: 700; margin-top: 0.3rem; }
+
+/* ---------- 인포그래픽: 큰 숫자 칸 (Stats) ---------- */
+:where(html.st-base) .ed-stats { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.4rem; }
+:where(html.st-base) .ed-stat { background: var(--paper); border-top: 4px solid var(--blue-3); padding: 0.9rem 1rem 1rem; min-width: 0; }
+:where(html.st-base) .ed-stat:first-child { background: var(--blue); border-top-color: var(--gold); color: var(--on-blue); }
+:where(html.st-base) .ed-stat .lab { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: var(--blue-2); }
+:where(html.st-base) .ed-stat:first-child .lab { color: var(--gold); }
+:where(html.st-base) .ed-stat .num { font-size: 2.5rem; line-height: 1.1; font-weight: 200; letter-spacing: -0.04em; color: var(--heading); margin: 0.35rem 0 0.5rem; white-space: nowrap; }
+:where(html.st-base) .ed-stat:first-child .num { color: #fff; }
+:where(html.st-base) .ed-stat .unit { font-size: 0.95rem; font-weight: 700; letter-spacing: 0; margin-left: 0.25rem; }
+:where(html.st-base) .ed-stat p { margin: 0; font-size: 0.8rem; line-height: 1.55; }
+:where(html.st-base) .ed-stat:first-child p { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- 추가 인포그래픽: Review · Trend · Dumbbell · Lanes · VarGrid · HypoGrid · Checklist · CanCannot ---------- */
+/* 총평 대조판 */
+:where(html.st-base) .ed-review { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0.3rem; }
+:where(html.st-base) .ed-review section { padding: 1rem 1.3rem 1.1rem; }
+:where(html.st-base) .ed-review h4 { margin: 0 0 0.7rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; }
+:where(html.st-base) .ed-review ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+:where(html.st-base) .ed-review li { display: grid; grid-template-columns: 1.8rem 1fr; gap: 0.3rem; font-size: 0.84rem; line-height: 1.5; margin: 0; padding: 0; }
+:where(html.st-base) .ed-review li::before { display: none; }
+:where(html.st-base) .ed-review .good { background: var(--paper); border-top: 4px solid var(--gold); }
+:where(html.st-base) .ed-review .good h4 { color: var(--gold); }
+:where(html.st-base) .ed-review .good .mk { color: var(--gold); font-weight: 800; }
+:where(html.st-base) .ed-review .limit { background: var(--blue); color: rgba(255, 255, 255, 0.92); border-top: 4px solid var(--blue); }
+:where(html.st-base) .ed-review .limit h4 { color: #fff; }
+:where(html.st-base) .ed-review .limit .mk { color: var(--gold); font-weight: 200; font-size: 1.1rem; line-height: 1.3; }
+:where(html.st-base) .ed-review .limit em { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.76rem; color: rgba(255, 255, 255, 0.7); border-left: 2px solid var(--gold); padding-left: 0.6rem; }
+:where(html.st-base) .ed-review .foot { grid-column: 1 / -1; background: var(--gold); color: #fff; font-weight: 800; padding: 0.55rem 1.3rem; font-size: 0.88rem; }
+
+/* 꺾은선 추세 */
+:where(html.st-base) .ed-trend { margin: 0.2rem 0 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+:where(html.st-base) .ed-trend.has-facts { grid-template-columns: 1fr 13rem; }
+:where(html.st-base) .ed-trend .chart { background: var(--paper); padding: 0.8rem 1rem 0.6rem; border-left: 4px solid var(--blue); }
+:where(html.st-base) .ed-trend .ttl { font-weight: 800; color: var(--heading); font-size: 0.95rem; }
+:where(html.st-base) .ed-trend svg { width: 100%; height: auto; display: block; }
+:where(html.st-base) .ed-trend .gl { stroke: var(--line); stroke-width: 1; }
+:where(html.st-base) .ed-trend .ytick { fill: var(--muted); font-size: 12px; text-anchor: end; }
+:where(html.st-base) .ed-trend .xtick { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+:where(html.st-base) .ed-trend .mark { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 4 4; }
+:where(html.st-base) .ed-trend .mtext { fill: var(--gold); font-size: 12.5px; font-weight: 800; text-anchor: middle; }
+:where(html.st-base) .ed-trend .path { fill: none; stroke: var(--blue-2); stroke-width: 3; stroke-linejoin: round; }
+:where(html.st-base) .ed-trend circle { fill: var(--blue-2); }
+:where(html.st-base) .ed-trend circle.top { fill: var(--gold); stroke: var(--paper); stroke-width: 2; }
+:where(html.st-base) .ed-trend .topval { fill: var(--heading); font-size: 14px; font-weight: 800; text-anchor: start; }
+:where(html.st-base) .ed-trend .note { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+:where(html.st-base) .ed-trend .facts { display: flex; flex-direction: column; gap: 0.5rem; }
+:where(html.st-base) .ed-trend .ftitle { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); }
+:where(html.st-base) .ed-trend .fact { background: var(--blue); color: #fff; padding: 0.55rem 0.9rem; display: flex; flex-direction: column; }
+:where(html.st-base) .ed-trend .fact b { font-size: 1.6rem; font-weight: 200; color: var(--gold); line-height: 1.1; }
+:where(html.st-base) .ed-trend .fact span { font-size: 0.74rem; opacity: 0.85; }
+
+/* 덤벨 비교 */
+:where(html.st-base) .ed-dumbbell { margin: 0.2rem 0 0; background: var(--paper); padding: 1rem 1.4rem 0.9rem; border-left: 4px solid var(--blue); }
+:where(html.st-base) .ed-dumbbell .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.1rem; }
+:where(html.st-base) .ed-dumbbell figcaption { font-weight: 800; color: var(--heading); font-size: 0.95rem; }
+:where(html.st-base) .ed-dumbbell .legend { display: flex; gap: 1.2rem; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+:where(html.st-base) .ed-dumbbell .legend span::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: -0.05rem; }
+:where(html.st-base) .ed-dumbbell .legend .a::before { background: var(--blue); }
+:where(html.st-base) .ed-dumbbell .legend .b::before { border: 3px solid var(--gold); box-sizing: border-box; }
+:where(html.st-base) .ed-dumbbell .row, :where(html.st-base) .ed-dumbbell .scale { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 1rem; }
+:where(html.st-base) .ed-dumbbell .row { height: 3.3rem; border-bottom: 1px solid var(--line); }
+:where(html.st-base) .ed-dumbbell .lab { font-weight: 800; color: var(--heading); font-size: 0.9rem; }
+:where(html.st-base) .ed-dumbbell .track { position: relative; height: 100%; }
+:where(html.st-base) .ed-dumbbell .bar { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--silver); }
+:where(html.st-base) .ed-dumbbell .dot { position: absolute; top: 50%; width: 1.05rem; height: 1.05rem; margin: -0.525rem 0 0 -0.525rem; border-radius: 50%; box-sizing: border-box; }
+:where(html.st-base) .ed-dumbbell .dot.a { background: var(--blue); }
+:where(html.st-base) .ed-dumbbell .dot.b { background: var(--paper); border: 3px solid var(--gold); }
+:where(html.st-base) .ed-dumbbell .dot i { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 0.74rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(html.st-base) .ed-dumbbell .dot.a i { bottom: 1.15rem; color: var(--heading); }
+:where(html.st-base) .ed-dumbbell .dot.b i { top: 1.15rem; color: var(--gold); }
+:where(html.st-base) .ed-dumbbell .scale { margin-top: 0.3rem; font-size: 0.68rem; color: var(--muted); }
+:where(html.st-base) .ed-dumbbell .scale { grid-template-columns: 9rem 1fr 1fr 0; }
+:where(html.st-base) .ed-dumbbell .scale span:nth-child(3) { text-align: left; transform: translateX(-50%); }
+:where(html.st-base) .ed-dumbbell .scale span:nth-child(4) { text-align: right; transform: translateX(-100%); white-space: nowrap; }
+:where(html.st-base) .ed-dumbbell .note { margin-top: 0.4rem; font-size: 0.7rem; color: var(--muted); }
+
+/* 질문별 흐름 띠 */
+:where(html.st-base) .ed-lanes { display: grid; gap: 0.6rem; margin-top: 0.3rem; }
+:where(html.st-base) .ed-lanes .hrow, :where(html.st-base) .ed-lanes .lane { display: grid; grid-template-columns: 6.5rem repeat(var(--n, 3), minmax(0, 1fr)); gap: 0; }  /* --n: 줄의 단계 수(Lanes.vue) */
+:where(html.st-base) .ed-lanes .hrow span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); padding: 0 1.4rem; }
+:where(html.st-base) .ed-lanes .tag { background: var(--blue); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 0.9rem; }
+:where(html.st-base) .ed-lanes .tag b { font-size: 1.9rem; font-weight: 200; color: var(--gold); line-height: 1; }
+:where(html.st-base) .ed-lanes .tag small { font-size: 0.7rem; opacity: 0.85; margin-top: 0.3rem; }
+:where(html.st-base) .ed-lanes .step { position: relative; background: var(--paper); padding: 0.75rem 1.2rem 0.8rem 1.6rem; border-top: 3px solid var(--blue-soft); }
+:where(html.st-base) .ed-lanes .step + .step::before {
+  content: ""; position: absolute; left: -0.1rem; top: 50%; width: 0.9rem; height: 0.9rem; margin-top: -0.45rem;
+  border-top: 3px solid var(--blue-3); border-right: 3px solid var(--blue-3); transform: rotate(45deg);
+}
+:where(html.st-base) .ed-lanes .step.last { border-top-color: var(--gold); background: var(--blue-soft); }
+:where(html.st-base) .ed-lanes .kicker { display: block; font-size: 0.7rem; font-weight: 800; color: var(--blue-2); margin-bottom: 0.25rem; }
+:where(html.st-base) .ed-lanes .step p { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--text); }
+:where(html.st-base) .ed-lanes .step.last p { color: var(--heading); font-weight: 700; }
+
+/* 변수 카드판 */
+:where(html.st-base) .ed-vargrid { display: grid; grid-template-columns: 15rem 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+:where(html.st-base) .ed-vargrid .role { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; margin-bottom: 0.5rem; }
+:where(html.st-base) .ed-vargrid .target { background: var(--blue); color: #fff; padding: 1rem 1.1rem; }
+:where(html.st-base) .ed-vargrid .target .role { color: var(--gold); }
+:where(html.st-base) .ed-vargrid .target b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+:where(html.st-base) .ed-vargrid .target p { font-size: 0.8rem; line-height: 1.5; opacity: 0.88; margin: 0.6rem 0 0; }
+:where(html.st-base) .ed-vargrid .items .role { color: var(--muted); }
+:where(html.st-base) .ed-vargrid .cards { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0.45rem; }
+:where(html.st-base) .ed-vargrid .card { background: var(--paper); padding: 0.6rem 0.9rem 0.65rem; border-left: 3px solid var(--blue-3); }
+:where(html.st-base) .ed-vargrid .card .top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+:where(html.st-base) .ed-vargrid .card b { color: var(--heading); font-size: 0.92rem; }
+:where(html.st-base) .ed-vargrid .card p { margin: 0.3rem 0 0; font-size: 0.76rem; line-height: 1.45; color: var(--text); }
+:where(html.st-base) .ed-vargrid .badges { display: inline-flex; gap: 0.25rem; margin-top: 0.4rem; flex-shrink: 0; }
+:where(html.st-base) .ed-vargrid .card .badges { margin-top: 0; }
+:where(html.st-base) .ed-vargrid .badges i { font-style: normal; font-size: 0.64rem; font-weight: 800; padding: 0.08rem 0.4rem; border: 1px solid currentColor; opacity: 0.8; }
+:where(html.st-base) .ed-vargrid .card .badges i { color: var(--blue-2); }
+:where(html.st-base) .ed-vargrid .badges i.new { background: var(--gold); border-color: var(--gold); color: #fff !important; opacity: 1; }
+
+/* 가설 카드 격자 */
+:where(html.st-base) .ed-hypogrid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.3rem; }
+:where(html.st-base) .ed-hypogrid .card { background: var(--paper); border-top: 4px solid var(--blue); padding: 0.75rem 1rem 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+:where(html.st-base) .ed-hypogrid .head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.1rem; }
+:where(html.st-base) .ed-hypogrid .head .no { font-size: 1.4rem; font-weight: 200; color: var(--gold); line-height: 1; }
+:where(html.st-base) .ed-hypogrid .head b { font-size: 1rem; color: var(--heading); }
+:where(html.st-base) .ed-hypogrid .head small { margin-left: auto; font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+:where(html.st-base) .ed-hypogrid .hy { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.5rem; font-size: 0.8rem; line-height: 1.45; }
+:where(html.st-base) .ed-hypogrid .hy i { font-style: normal; font-weight: 800; font-size: 0.72rem; text-align: center; padding: 0.1rem 0; align-self: start; }
+:where(html.st-base) .ed-hypogrid .hy0 { color: var(--muted); }
+:where(html.st-base) .ed-hypogrid .hy0 i { border: 1px solid var(--silver); color: var(--muted); }
+:where(html.st-base) .ed-hypogrid .hy1 { color: var(--text); }
+:where(html.st-base) .ed-hypogrid .hy1 i { background: var(--blue-2); color: #fff; }
+:where(html.st-base) .ed-hypogrid em { font-style: normal; font-size: 0.74rem; font-weight: 700; color: var(--gold); }
+
+/* 점검 목록 */
+:where(html.st-base) .ed-check { display: grid; margin-top: 0.3rem; border-top: 2px solid var(--blue); }
+:where(html.st-base) .ed-check .row { display: grid; grid-template-columns: 9.5rem 10rem 1fr; gap: 1.2rem; align-items: center; padding: 0.75rem 0.4rem; border-bottom: 1px solid var(--line); }
+:where(html.st-base) .ed-check .val { border-left: 4px solid var(--gold); padding-left: 0.8rem; display: flex; align-items: baseline; gap: 0.35rem; }
+:where(html.st-base) .ed-check .val b { font-size: 2.1rem; font-weight: 200; color: var(--heading); line-height: 1; letter-spacing: -0.02em; }
+:where(html.st-base) .ed-check .val span { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+:where(html.st-base) .ed-check .lab { font-weight: 800; color: var(--heading); font-size: 0.95rem; }
+:where(html.st-base) .ed-check p { margin: 0; font-size: 0.82rem; line-height: 1.5; color: var(--text); }
+
+/* 해석 범위 판 */
+:where(html.st-base) .ed-cancannot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+:where(html.st-base) .ed-cancannot .col { background: var(--paper); padding: 0.9rem 1.2rem 1rem; border-top: 4px solid var(--blue-2); }
+:where(html.st-base) .ed-cancannot .cannot { border-top-color: var(--danger); }
+:where(html.st-base) .ed-cancannot h4 { margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 800; color: var(--heading); display: flex; gap: 0.5rem; align-items: center; }
+:where(html.st-base) .ed-cancannot h4 span { color: var(--blue-2); font-size: 1rem; }
+:where(html.st-base) .ed-cancannot .cannot h4 span { color: var(--danger); }
+:where(html.st-base) .ed-cancannot .col p { margin: 0; font-size: 0.95rem; line-height: 1.55; font-weight: 700; color: var(--text); }
+:where(html.st-base) .ed-cancannot .notes { grid-column: 1 / -1; margin: 0; padding: 0.7rem 1.2rem 0.7rem 2.2rem; background: var(--blue-soft); font-size: 0.8rem; line-height: 1.55; color: var(--text); }
+:where(html.st-base) .ed-cancannot .notes li { margin: 0.15rem 0; }
+
+/* ---------- 인포그래픽: 진행 단계 막대 (StepTrack) ---------- */
+:where(html.st-base) .ed-steptrack { margin: 0.4rem 0 0; }
+:where(html.st-base) .ed-steptrack-title { font-weight: 800; color: var(--heading); font-size: 0.92rem; margin-bottom: 0.5rem; }
+:where(html.st-base) .ed-steptrack .track { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.35rem; }
+:where(html.st-base) .ed-steptrack .cell { display: flex; flex-direction: column; min-width: 0; }
+:where(html.st-base) .ed-steptrack .bar {
+  display: flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.9rem;
+  background: var(--surface); color: var(--muted); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.04em;
+}
+:where(html.st-base) .ed-steptrack .bar .no { font-weight: 200; font-size: 1.3rem; }
+:where(html.st-base) .ed-steptrack .done .bar { background: var(--blue-2); color: var(--on-blue); }
+:where(html.st-base) .ed-steptrack .now .bar { background: var(--blue); color: var(--on-blue); box-shadow: inset 0 -4px 0 var(--gold); }
+:where(html.st-base) .ed-steptrack .now .bar .no { color: var(--gold); }
+:where(html.st-base) .ed-steptrack .body { flex: 1; background: var(--paper); padding: 0.7rem 0.85rem 0.8rem; border-bottom: 2px solid var(--line); font-size: 0.78rem; line-height: 1.5; }
+:where(html.st-base) .ed-steptrack .now .body { background: var(--blue-soft); border-bottom-color: var(--gold); }
+:where(html.st-base) .ed-steptrack .todo .body { color: var(--muted); }
+:where(html.st-base) .ed-steptrack .name { display: block; color: var(--heading); font-size: 0.9rem; margin-bottom: 0.25rem; }
+:where(html.st-base) .ed-steptrack .verdict { display: inline-block; font-weight: 800; color: var(--blue-2); margin-right: 0.4rem; }
+:where(html.st-base) .ed-steptrack .date { color: var(--muted); font-size: 0.72rem; }
+:where(html.st-base) .ed-steptrack .body p, :where(html.st-base) .ed-steptrack .body ul { margin: 0.3rem 0 0; }
+:where(html.st-base) .ed-steptrack .body ul { padding-left: 1rem; }
+:where(html.st-base) .ed-steptrack-note { margin-top: 0.5rem; font-size: 0.74rem; color: var(--muted); }
+
+/* Donut: 도넛 비율 차트 */
+:where(html.st-base) .ed-donut { margin: 0; background: var(--paper); border-top: 4px solid var(--blue); padding: 0.9rem 1.1rem 0.8rem; }
+:where(html.st-base) .ed-donut .ttl { font-weight: 800; color: var(--heading); font-size: 0.95rem; margin-bottom: 0.5rem; }
+:where(html.st-base) .ed-donut .body { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; align-items: center; }
+:where(html.st-base) .ed-donut .dial { position: relative; width: 11rem; height: 11rem; }
+:where(html.st-base) .ed-donut svg { width: 100%; height: 100%; display: block; }
+:where(html.st-base) .ed-donut circle { fill: none; stroke-width: 26; }
+:where(html.st-base) .ed-donut .bg { stroke: var(--blue-soft); }
+:where(html.st-base) .ed-donut .c0 { --c: var(--blue); }
+:where(html.st-base) .ed-donut .c1 { --c: var(--gold); }
+:where(html.st-base) .ed-donut .c2 { --c: var(--blue-3); }
+:where(html.st-base) .ed-donut .c3 { --c: var(--silver); }
+:where(html.st-base) .ed-donut .seg { stroke: var(--c); }
+:where(html.st-base) .ed-donut .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+:where(html.st-base) .ed-donut .mid b { font-size: 1.7rem; font-weight: 800; color: var(--heading); line-height: 1.1; }
+:where(html.st-base) .ed-donut .mid span { font-size: 0.68rem; color: var(--muted); max-width: 6.5rem; }
+:where(html.st-base) .ed-donut .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+:where(html.st-base) .ed-donut .legend li { display: grid; grid-template-columns: 0.8rem 1fr auto; gap: 0.6rem; align-items: center; font-size: 0.84rem; margin: 0; padding: 0; }
+:where(html.st-base) .ed-donut .legend li::before { display: none; }
+:where(html.st-base) .ed-donut .legend i { width: 0.8rem; height: 0.8rem; background: var(--c); }
+:where(html.st-base) .ed-donut .legend b { color: var(--heading); font-variant-numeric: tabular-nums; }
+:where(html.st-base) .ed-donut .note { margin-top: 0.5rem; font-size: 0.7rem; color: var(--muted); }
+
+/* Waffle: 10 × 10 칸 비율 차트 */
+:where(html.st-base) .ed-waffle { margin: 0; background: var(--paper); border-top: 4px solid var(--blue); padding: 0.9rem 1.1rem 0.8rem; }
+:where(html.st-base) .ed-waffle .ttl { font-weight: 800; color: var(--heading); font-size: 0.95rem; margin-bottom: 0.6rem; }
+:where(html.st-base) .ed-waffle .row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.4rem; }
+:where(html.st-base) .ed-waffle .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: 100%; max-width: 11rem; }
+:where(html.st-base) .ed-waffle .grid span { aspect-ratio: 1; background: var(--blue-soft); }
+:where(html.st-base) .ed-waffle .c0 .grid span.on { background: var(--blue); }
+:where(html.st-base) .ed-waffle .c1 .grid span.on { background: var(--gold); }
+:where(html.st-base) .ed-waffle .cap { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.5rem; }
+:where(html.st-base) .ed-waffle .cap b { font-size: 1.5rem; font-weight: 800; color: var(--heading); }
+:where(html.st-base) .ed-waffle .cap span { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+:where(html.st-base) .ed-waffle p { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+:where(html.st-base) .ed-waffle .note { margin-top: 0.6rem; font-size: 0.7rem; color: var(--muted); }
+
+/* 등장 애니메이션: 차트와 숫자 칸이 쪽이 열릴 때 차례로 그려진다.
+   슬라이드 전환과 겹치면 보이지 않으므로 --ed-delay 만큼 늦게 시작하고, 칸마다 --k(순번)로 시간차를 둔다.
+   fill-mode 를 both 로 두어 시작 전에는 빈 상태, 끝난 뒤에는 최종 모양을 유지한다. 사이드바의 애니메이션 끄기(html.no-anim)와 동작 줄이기 설정을 따른다. */
+html.st-base { --ed-delay: 0.45s; }
+:where(html.st-base) .ed-bars-row .fill { transform-origin: left center; animation: ed-grow-x 0.7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--ed-delay) + var(--k, 0) * 70ms); }
+:where(html.st-base) .ed-bars-row .val { animation: ed-fade 0.3s ease both; animation-delay: calc(var(--ed-delay) + 0.5s + var(--k, 0) * 70ms); }
+:where(html.st-base) .ed-dumbbell .bar { transform-origin: left center; animation: ed-grow-x 0.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--ed-delay) + 0.25s + var(--k, 0) * 90ms); }
+:where(html.st-base) .ed-dumbbell .dot { animation: ed-pop 0.4s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(var(--ed-delay) + var(--k, 0) * 90ms); }
+:where(html.st-base) .ed-dumbbell .dot.b { animation-delay: calc(var(--ed-delay) + 0.6s + var(--k, 0) * 90ms); }
+:where(html.st-base) .ed-trend .path { stroke-dasharray: 1; animation: ed-draw 1.1s ease-in-out both; animation-delay: var(--ed-delay); }
+:where(html.st-base) .ed-trend circle, :where(html.st-base) .ed-trend .topval { animation: ed-fade 0.4s ease both; animation-delay: calc(var(--ed-delay) + 0.9s); }
+:where(html.st-base) .ed-donut .seg { animation: ed-donut 0.8s cubic-bezier(.3,.7,.3,1) both; animation-delay: calc(var(--ed-delay) + var(--k, 0) * 0.35s); }
+:where(html.st-base) .ed-donut .legend li, :where(html.st-base) .ed-donut .mid { animation: ed-rise 0.4s ease both; animation-delay: calc(var(--ed-delay) + 0.3s + var(--k, 0) * 0.35s); }
+:where(html.st-base) .ed-waffle .grid span.on { animation: ed-pop 0.3s ease both; animation-delay: calc(var(--ed-delay) + var(--n) * 9ms); }
+:where(html.st-base) .ed-stat, :where(html.st-base) .ed-steptrack .cell { animation: ed-rise 0.45s ease both; animation-delay: calc(var(--ed-delay) + var(--k, 0) * 90ms); }
+@keyframes ed-grow-x { from { transform: scaleX(0); } }
+@keyframes ed-fade { from { opacity: 0; } }
+@keyframes ed-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes ed-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ed-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ed-donut { from { stroke-dasharray: 0 999; } }
+html.no-anim :is(.ed-bars, .ed-dumbbell, .ed-trend, .ed-donut, .ed-waffle, .ed-stats, .ed-steptrack) * , html.no-anim .ed-stat { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :where(html.st-base) :is(.ed-bars, .ed-dumbbell, .ed-trend, .ed-donut, .ed-waffle, .ed-stats, .ed-steptrack) *, :where(html.st-base) .ed-stat { animation: none !important; }
+}

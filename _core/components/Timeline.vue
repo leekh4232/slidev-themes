@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 타임라인. 프롭에 따라 두 모양 중 하나를 그린다.
-//  - events 를 주면 날짜 축(스타일은 _core/styles/jussam.css 라 jussam 계열만): start/end 축 범위(YYYY-MM-DD, 월 눈금은 자동), events: { date: 'YYYY.MM.DD', name, org, desc(<br> 가능), hl(강조) }[]
+//  - events 를 주면 날짜 축(스타일은 _core/styles/talk.css): start/end 축 범위(YYYY-MM-DD, 월 눈금은 자동), events: { date: 'YYYY.MM.DD', name, org, desc(<br> 가능), hl(강조) }[]
 //  - 주지 않으면 Steps type="timeline" 의 짧은 이름: 슬롯에 <li> 를 나열한다. color: py | ai | ok, vertical: 세로, center: 점과 글을 칸 가운데에
 import Steps from './Steps.vue'
 const props = withDefaults(defineProps<{

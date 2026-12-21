@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 곱셈 도식: 슬롯의 카드 세 장 사이에 × 를 그린다 (_core/styles/jussam.css 의 .mul::before/::after).
+// 곱셈 도식: 슬롯의 카드 세 장 사이에 × 를 그린다 (_core/styles/talk.css 의 .mul::before/::after).
 </script>
 
 <template>
