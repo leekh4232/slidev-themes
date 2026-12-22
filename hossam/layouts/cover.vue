@@ -2,6 +2,7 @@
 // 표지. 가운데 정렬 표지 + 장식(색 번짐 · 점 무늬 · 원호). eyebrow 를 주지 않으면 덱 제목의 " · " 앞부분(과목명)을 머리말로 쓴다.
 // 덱 헤더의 author 는 부제 아래 작성자 줄(사람 아이콘과 함께). author 는 Slidev 헤드매터 예약 키라 prop 으로 오지 않으므로 title 처럼 첫 슬라이드 프런트매터에서 읽는다.
 // footer 는 아래 그라디언트 막대 옆 작은 글.
+// head: 큰 제목(글 하나 또는 단계별 배열) · series · part · label · badge: 상단 바. 뜻은 onair 와 같다
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useDeckOptions } from '../deck'
@@ -16,6 +17,7 @@ const eyebrowText = computed(() => props.eyebrow || lab.value)
 
 <template>
   <div class="slidev-layout cover">
+    <SeriesBar />
     <div class="cover-bg" aria-hidden="true">
       <span class="blob b1" /><span class="blob b2" /><span class="blob b3" />
       <span class="dots" />
@@ -23,7 +25,7 @@ const eyebrowText = computed(() => props.eyebrow || lab.value)
     </div>
     <div class="cover-eyebrow" :class="{ 'is-empty': !eyebrowText }"><span v-if="eyebrowText">{{ eyebrowText }}</span></div>
     <div class="cover-body">
-      <slot />
+      <StepHead /><slot />
       <div v-if="author" class="cover-author"><span class="avatar" aria-hidden="true" /><span>{{ author }}</span></div>
     </div>
     <div class="cover-foot"><span class="bar" /><span v-if="footer" class="txt">{{ footer }}</span></div>

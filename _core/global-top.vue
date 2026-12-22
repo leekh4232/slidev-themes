@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 공용 global-top: 테마의 global-top.vue 가 이 파일을 감싸 쓴다. 테마마다 다른 점은 프롭과 CSS 변수(--toc-*)로 받는다.
 //   deck: 테마의 useDeckOptions(테마 클래스를 <html> 에 붙인다) · pageNumber: 오른쪽 아래 쪽 번호 · tables: 표 첫 열 자동 줄바꿈 판정
-//   talkBar: 맨 아래 진행 막대(파트 그라디언트) · textIcons: 버튼에 이모지 대신 글자 · board: onair 보드 쪽(목차 제목 label/head, 보드 넘침 판정, has-toc)
+//   talkBar: 맨 아래 진행 막대(파트 그라디언트) · textIcons: 버튼에 이모지 대신 글자 · board: onair 보드 쪽(보드 넘침 판정, has-toc, 원고 보기의 프런트매터 글)
 //   CSS 변수: --toc-panel --toc-btn --toc-ink --toc-mute --toc-line --toc-accent --toc-warn --toc-current --toc-hover --toc-caret-hover --toc-resizer
 //             --toc-r(모서리) --toc-hint-bg --toc-hint-fg --toc-hint-r --toc-hint-btn-line --toc-danger. 정하지 않으면 hossam 값이다
 // 덱 헤더의 sidebar 가 켜져 있으면 발표 화면 왼쪽에 고정되는 목차 사이드바를 그린다.
@@ -39,10 +39,9 @@ const pageTotal = computed(() => $slidev.nav.total)
 function shortTitle(raw: string) {
   return raw.replace(/<[^>]+>/g, '').replace(/[`*]/g, '').replace(/^[^\p{L}\p{N}#]+/u, '').split(/\s+[—–-]\s+/)[0].trim()   // HTML 태그·마크다운 기호(` **) 제거
 }
-// # 제목이 없는 쪽(보드 쪽 · 영상 쪽)의 목차 제목: 쪽 프런트매터 label, 없으면 head 의 첫 글(board 일 때만)
+// # 제목이 없는 쪽(보드 쪽 · 영상 쪽)의 목차 제목: 쪽 프런트매터 label, 없으면 head 의 첫 글
 function slideTitle(s: any): string {
   const title = s.meta?.slide?.title ?? ''
-  if (!props.board) return title
   const fm = s.meta?.slide?.frontmatter ?? {}
   const head = Array.isArray(fm.head) ? fm.head[0] : fm.head
   return title || fm.label || head || ''

@@ -22,11 +22,21 @@
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
+| `styles/enter.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 끝 import. 등장 효과 `.in` · `.d1`~`.d5` |
 | `setup/unocss.ts` | hossam · lab · jussam · noel · mitten · editorial | `<테마>/setup/unocss.ts`(다시 내보내기) |
 | `setup/shiki.ts` | 위와 같음 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
 | `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 73종을 가짐 |
+| `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · noel · mitten | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
 | `layouts/cards.vue` · `infographic.vue` · `magazine.vue` · `default.vue` | cards · infographic · magazine: hossam · jussam · noel · mitten / cards · default: lab / default: hossam | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
 | `step.ts` · `accent.ts` · `camera.ts` · `look.ts` | 위 컴포넌트, onair 레이아웃, 모든 테마의 `setup/main.ts`(`themeSetup`) | 없음(`../_core/step`처럼 직접 import) |
+
+## 쪽 머리말
+
+- 모든 테마의 `cover` · `default`가 쪽 프런트매터 `series` · `part` · `label` · `badge`(상단 바, `SeriesBar`)와 `head`(단계별 제목, `StepHead`)를 읽음. `section`은 상단 바만 읽음
+- 하나도 적지 않으면 아무것도 그리지 않음. jussam 계열은 `part`가 파트 색이라 `part`만으로는 바를 그리지 않음
+- `head`의 크기 · 정렬은 테마의 `h1`을 따름. onair의 `default`만 `head`가 있으면 보드 쪽이 됨
+- 새 레이아웃에서는 `<SeriesBar />`를 `.slidev-layout`의 첫 자식으로 둠(`:has(> .oa-bar)`가 위 여백을 넓힘)
+- `head`는 목차 제목과 원고 보기에도 쓰임. `# 제목`이 없는 쪽의 목차 제목은 `label` → `head` 첫 글 순서
 
 ## 토큰
 
@@ -47,7 +57,7 @@
 | `tables` | 켬 | 표 첫 열이 길면 `table.first-long`을 붙임 |
 | `talk-bar` | 끔 | 맨 아래 2px 진행 막대(`--g1` · `--g2` 그라디언트, 바탕 `--track`) |
 | `text-icons` | 끔 | 버튼에 이모지 대신 글자 |
-| `board` | 끔 | onair 보드 쪽: 목차 제목을 `label` · `head`에서도 찾음, 보드 안 넘침 따로 잼, `html.has-toc`, 원고 보기에 쪽 프런트매터 글 |
+| `board` | 끔 | onair 보드 쪽: 보드 안 넘침 따로 잼, `html.has-toc`, 원고 보기에 쪽 프런트매터 `label` · `title` · `note` 글 |
 
 ## 사이드바 CSS 변수
 

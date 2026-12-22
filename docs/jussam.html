@@ -99,6 +99,20 @@ footer: 플랫폼팀 / 2026년 10월
 <figure><img src="img/jussam-sidebar.jpg" alt="펼친 사이드바. 위에 덱 제목, 목차, 아래에 쪽 번호와 애니메이션 · 테마 · 확대/축소 · 원고 버튼" loading="lazy"><figcaption>펼친 사이드바. 위에 덱 제목, 목차, 아래에 쪽 번호와 애니메이션 · 테마 · 확대/축소 · 원고 버튼</figcaption></figure>
 <h2 id="layouts">레이아웃</h2>
 <table><thead><tr><th>레이아웃</th><th>쓰임</th><th>프런트매터</th></tr></thead><tbody><tr><td><code>cover</code></td><td>표지·마무리·Q&A. 메시 그라디언트 배경, 위아래 머리말. 첫 표지(1쪽)에는 덱 헤더의 <code>author</code>가 제목 아래 붙는다</td><td><code>eyebrow</code>(위 작은 글, 생략하면 <code>title</code>의 <code> · </code> 앞부분), <code>footer</code>(아래 작은 글), <code>mesh</code>(<code>soft</code> 옅게 / <code>none</code> 없음), <code>source</code>(출처 각주)</td></tr><tr><td><code>section</code></td><td>파트 표지. 제목이 전체 그라디언트로 칠해진다</td><td><code>part</code>(1~4 → 머리말 "part 0N"과 그 파트 색), <code>eyebrow</code>(머리말 직접 지정). 둘 다 없으면 머리말은 덱 제목</td></tr><tr><td><code>default</code></td><td>본문. 적지 않으면 이것. 내용은 세로 가운데(한 쪽보다 길면 위에 붙고 아래로 넘친다)</td><td><code>eyebrow</code>(제목 위 머리말, 파트 색), <code>part</code>(1~4 시그니처 색), <code>source</code>(아래 출처 각주 "출처 · …")</td></tr><tr><td><code>cards</code></td><td>제목 아래 <code>&lt;div&gt;</code> 칸들이 둥근 카드 격자가 된다. 칸에 <code>py</code> · <code>ai</code> · <code>ok</code>를 주면 위에 2px 색 선</td><td><code>cols</code>(기본 3)</td></tr><tr><td><code>magazine</code></td><td>왼쪽 큰 제목 + 리드문 + 본문, 오른쪽 <code>::right::</code> 칸</td><td>-</td></tr><tr><td><code>infographic</code></td><td>제목은 위, 나머지는 점 무늬 위 가운데 무대</td><td>-</td></tr></tbody></table>
+<h3 id="l-head">상단 바와 단계별 제목</h3>
+<p>onair 테마와 같은 쪽 프런트매터를 쓴다. 상단 바는 <code>cover</code> · <code>default</code> · <code>section</code>에서, <code>head</code>는 <code>cover</code> · <code>default</code>에서 그린다. <code>series</code> · <code>label</code> · <code>badge</code>를 하나도 적지 않으면 바를 그리지 않는다.</p>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>series</code></td><td>바 왼쪽 초록 딱지. 시리즈 · 발표 이름</td><td><code>양말 실종 사건</code></td></tr><tr><td><code>part</code></td><td>파트 번호. 바에 <code>Part 01</code> 꼴로 보인다. 이 테마에서는 파트 색도 정하므로 <code>part</code>만 적으면 바를 그리지 않는다</td><td><code>2</code></td></tr><tr><td><code>label</code></td><td>바에 적는 쪽 제목</td><td><code>용의자 셋</code></td></tr><tr><td><code>badge</code></td><td>바 오른쪽 노란 딱지. 기준 · 출처 같은 한마디</td><td><code>가상 사례</code></td></tr><tr><td><code>head</code></td><td>큰 제목. 본문의 <code># 제목</code> 대신 쓴다. 글 하나 또는 단계별 배열이고, <code>**초록**</code> · <code>*빨강*</code>으로 강조한다. 배열이면 <code>clicks</code>에 단계 수를 적는다</td><td><code>['또 *한 짝*이 없다', '**집 안**에 있다']</code></td></tr></tbody></table>
+<p>요소에 <code>class="in"</code>을 주면 쪽이 열릴 때 아래에서 떠오르고, <code>d1</code> ~ <code>d5</code>를 함께 주면 나타나는 순서가 늦춰진다. onair의 진행자(<code>host</code>) · 로봇(<code>bot</code>) · 흰 보드(<code>board</code> · <code>camera</code>) 프런트매터는 이 테마에 없다.</p>
+<pre><code class="language-md">---
+series: 양말 실종 사건
+label: 용의자 셋
+badge: 가상 사례
+clicks: 1
+head: [&#x27;또 *한 짝*이 없다&#x27;, &#x27;**집 안**에 있다&#x27;]
+---
+
+&lt;Card class="in" title="침대 밑" /&gt;
+&lt;Card class="in d1" title="세탁기 문 틈" /&gt;</code></pre>
 <pre><code class="language-md">---
 layout: section
 part: 1

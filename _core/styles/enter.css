@@ -1,0 +1,14 @@
+/* 등장(모든 테마). .in 은 쪽이 열릴 때 아래에서 떠오르고, .d1 ~ .d5 는 그 순서를 늦춘다.
+   쪽 직계 요소 · Grid 칸에 걸린 테마의 기본 등장(특이도가 높음)보다 이기도록 !important 를 쓴다.
+   --rise-delay: 쪽 전환이 끝나기를 기다리는 시간. 전환이 없는 onair 는 정하지 않아 0 이다 */
+.slidev-layout .in { animation: oa-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rise-delay, 0s) backwards !important; }
+.slidev-layout .d1 { animation-delay: calc(var(--rise-delay, 0s) + 0.2s) !important; }
+.slidev-layout .d2 { animation-delay: calc(var(--rise-delay, 0s) + 0.45s) !important; }
+.slidev-layout .d3 { animation-delay: calc(var(--rise-delay, 0s) + 0.7s) !important; }
+.slidev-layout .d4 { animation-delay: calc(var(--rise-delay, 0s) + 0.95s) !important; }
+.slidev-layout .d5 { animation-delay: calc(var(--rise-delay, 0s) + 1.2s) !important; }
+@keyframes oa-up { from { opacity: 0; transform: translateY(14px); } }
+
+/* 움직임 끄기: 애니메이션 끔(html.no-anim) · 움직임 줄이기 설정 · 인쇄와 내보내기 */
+:is(html.no-anim, .print-slide-container) .slidev-layout .in { animation: none !important; }
+@media (prefers-reduced-motion: reduce), print { .slidev-layout .in { animation: none !important; } }

@@ -165,6 +165,8 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
   font-size: 1.05rem; font-weight: 500; color: var(--on-blue); max-width: 30rem;
 }
 :where(html.editorial) .slidev-layout.cover .cover-side { position: relative; overflow: hidden; background: var(--bg); }
+/* 상단 바(60px)가 있으면 색면을 바 바로 아래부터 채운다 */
+:where(html.editorial) .slidev-layout.cover:has(> .oa-bar) { padding-top: 60px; }
 /* 오른쪽 장식: 겹친 직각 사각형 격자 */
 :where(html.editorial) .slidev-layout.cover .cover-rings > span { position: absolute; border: 1px solid var(--blue); }
 :where(html.editorial) .slidev-layout.cover .cover-rings > span:nth-child(1) { left: 3rem; top: 5rem; width: 12rem; height: 12rem; background: var(--blue-soft); border: none; }

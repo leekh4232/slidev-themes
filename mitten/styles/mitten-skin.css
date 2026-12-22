@@ -140,7 +140,7 @@ html.mitten .slidev-layout :is(h1, h2, h3) strong {
   color: transparent; -webkit-text-fill-color: transparent;
 }
 /* 본문 쪽 제목 앞에 눈꽃 하나 */
-html.mitten .slidev-layout.default > :is(h1, h2, h3):first-child::before {
+html.mitten .slidev-layout.default > :is(h1, h2, h3):is(:first-child, .oa-bar + *)::before {
   content: '❄';
   display: inline-block;
   margin-right: 0.35em;

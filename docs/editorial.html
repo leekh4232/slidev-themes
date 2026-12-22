@@ -114,6 +114,20 @@ date: 2026.11.26
 <h2 id="layouts">레이아웃</h2>
 <p>슬라이드 프런트매터의 <code>layout</code>으로 고른다. 적지 않으면 <code>default</code>.</p>
 <table><thead><tr><th>layout</th><th>모양</th><th>프런트매터</th></tr></thead><tbody><tr><td><code>default</code></td><td>본문. 왼쪽 연세블루 띠, 위 머리줄, 아래 바닥선. 제목 아래에 문단 · 목록 · 표 · 컴포넌트가 위에서부터 흐른다</td><td>-</td></tr><tr><td><code>cover</code></td><td>표지. 왼쪽 62%는 연세블루 색면(금색 머리말 · 흰 제목 · 부제), 오른쪽은 겹친 직각 사각형 장식과 작성자 · 날짜</td><td><code>eyebrow</code> <code>date</code> (작성자는 덱 헤더의 <code>author</code>)</td></tr><tr><td><code>section</code></td><td>간지. 화면 전체가 연세블루 색면, 왼쪽에 아주 크고 가는 금색 번호, 오른쪽에 흰 제목과 부제</td><td><code>no</code></td></tr><tr><td><code>blocks</code></td><td>블록형. 제목과 리드문은 위에 두고, <code>###</code> 소제목마다 그 아래 내용을 한 칸으로 묶어 열에 채운다</td><td><code>cols</code>(기본 2)</td></tr></tbody></table>
+<h3 id="l-head">상단 바와 단계별 제목</h3>
+<p>onair 테마와 같은 쪽 프런트매터를 쓴다. 상단 바는 <code>cover</code> · <code>default</code> · <code>section</code>에서, <code>head</code>는 <code>cover</code> · <code>default</code>에서 그린다. <code>series</code> · <code>part</code> · <code>label</code> · <code>badge</code>를 하나도 적지 않으면 바를 그리지 않는다.</p>
+<table><thead><tr><th>프런트매터</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><code>series</code></td><td>바 왼쪽 초록 딱지. 시리즈 · 발표 이름</td><td><code>양말 실종 사건</code></td></tr><tr><td><code>part</code></td><td>파트 번호. <code>Part 01</code> 꼴로 보인다</td><td><code>2</code></td></tr><tr><td><code>label</code></td><td>바에 적는 쪽 제목</td><td><code>용의자 셋</code></td></tr><tr><td><code>badge</code></td><td>바 오른쪽 노란 딱지. 기준 · 출처 같은 한마디</td><td><code>가상 사례</code></td></tr><tr><td><code>head</code></td><td>큰 제목. 본문의 <code># 제목</code> 대신 쓴다. 글 하나 또는 단계별 배열이고, <code>**초록**</code> · <code>*빨강*</code>으로 강조한다. 배열이면 <code>clicks</code>에 단계 수를 적는다</td><td><code>['또 *한 짝*이 없다', '**집 안**에 있다']</code></td></tr></tbody></table>
+<p>요소에 <code>class="in"</code>을 주면 쪽이 열릴 때 아래에서 떠오르고, <code>d1</code> ~ <code>d5</code>를 함께 주면 나타나는 순서가 늦춰진다. onair의 진행자(<code>host</code>) · 로봇(<code>bot</code>) · 흰 보드(<code>board</code> · <code>camera</code>) 프런트매터는 이 테마에 없다.</p>
+<pre><code class="language-md">---
+series: 양말 실종 사건
+label: 용의자 셋
+badge: 가상 사례
+clicks: 1
+head: [&#x27;또 *한 짝*이 없다&#x27;, &#x27;**집 안**에 있다&#x27;]
+---
+
+&lt;Card class="in" title="침대 밑" /&gt;
+&lt;Card class="in d1" title="세탁기 문 틈" /&gt;</code></pre>
 <h3 id="l-cover">cover — 표지</h3>
 <p><code>#</code> 제목 하나와 부제 문단을 쓴다. 제목 아래에 직접 만든 상자(예: 읽기 전에)를 둘 수 있다. 색면 위이므로 글은 <code>text-white/85</code>, 바탕은 <code>bg-white/10</code>처럼 흰색 투명도로 쓴다.</p>
 <pre><code class="language-md">---

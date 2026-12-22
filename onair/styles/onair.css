@@ -335,10 +335,7 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 .onair th, .onair td { padding: 12px 16px; } .onair td { border-bottom: 1px solid var(--oa-line); color: var(--oa-sub); }
 .onair tr:last-child td { border-bottom: 0; }
 
-/* 등장. .in 은 쪽이 열릴 때, v-click 은 그 단계에 살짝 튀어 오른다 */
-.onair .in { animation: oa-up .55s cubic-bezier(.2, .8, .2, 1) both; }
-.onair .d1 { animation-delay: .2s; } .onair .d2 { animation-delay: .45s; } .onair .d3 { animation-delay: .7s; } .onair .d4 { animation-delay: .95s; } .onair .d5 { animation-delay: 1.2s; }
-@keyframes oa-up { from { opacity: 0; transform: translateY(14px); } }
+/* 등장. v-click 은 그 단계에 살짝 튀어 오른다(.in · .d1 ~ .d5 는 _core/styles/enter.css) */
 @keyframes oa-grow { from { transform: scaleX(0); } }
 .onair .slidev-vclick-target { transition: opacity .3s, transform .45s var(--oa-pop); }
 html.onair:not(.no-anim) .onair .slidev-vclick-hidden { transform: translateY(10px) scale(.92); }

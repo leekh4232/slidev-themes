@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // 간지(파트 표지). 머리말은 덱 제목, 제목 왼쪽에 그라디언트 세로 막대. 제목 뒤 문단은 부제가 된다.
+// series · part · label · badge: 상단 바(표지와 같음)
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useDeckOptions } from '../deck'
@@ -11,6 +12,7 @@ const meshPath = Array.from({ length: 27 }, (_, i) => `M${i * 48} 0V720`).join('
 
 <template>
   <div class="slidev-layout section">
+    <SeriesBar />
     <div class="deco" aria-hidden="true"><span class="mesh" /><svg class="mesh-print" viewBox="0 0 1280 720" preserveAspectRatio="none"><path :d="meshPath" /></svg><span class="glow g1" /><span class="glow g2" /></div>
     <div class="section-eyebrow" :class="{ 'is-empty': !deckTitle }"><span v-if="deckTitle">{{ deckTitle }}</span></div>
     <div class="section-body"><slot /></div>

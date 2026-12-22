@@ -1,5 +1,5 @@
 // 덱 원고(md 파일)를 슬라이드가 아닌 깃헙 스타일 일반 마크다운 페이지로 보여 준다. 덱 헤더 manuscript: false 면 쓰지 않는다.
-//  - board(onair): 쪽 프런트매터(label · head · title · note)의 글도 옮기고, 컴포넌트 머리말을 top · v · label · title · sub 에서 찾는다. 아니면 tag · title
+//  - 쪽 프런트매터 head 의 글은 제목으로 옮긴다. board(onair)면 label · title · note 의 글도 옮기고, 컴포넌트 머리말을 top · v · label · title · sub 에서 찾는다. 아니면 tag · title
 //  - Slidev 는 빌드 결과에서 슬라이드 원문을 비우므로, 덱 폴더의 md 원문을 ?raw 로 따로 묶는다(누를 때 받는 별도 조각이라 평소 로딩에는 영향 없음)
 //  - 테마는 패키지를 import 하지 않으므로 마크다운 렌더러(marked)와 깃헙 CSS 는 원고를 처음 열 때 CDN 에서 받는다 → 오프라인에서는 열리지 않는다
 //  - 원문을 그대로 그리면 <Tile title="…"> 같은 컴포넌트의 속성(제목 등)이 사라지므로, 먼저 일반 마크다운/HTML 로 바꾼다
@@ -30,7 +30,7 @@ const isYamlBlock = (lines: string[]) =>
   lines.some(l => l.trim()) && lines.every(l => !l.trim() || /^[A-Za-z_][\w-]*\s*:/.test(l) || /^\s+\S/.test(l) || /^\s*-\s/.test(l))
 
 // 보드 쪽 · 영상 쪽은 글이 프런트매터(label · head · title · note)에 있다 → 원고에 제목과 목록으로 옮겨 적는다. '[a, b]' 한 줄 배열과 '- a' 여러 줄 배열을 읽는다
-function frontmatterText(block: string[]): string[] {
+function frontmatterText(block: string[], board: boolean): string[] {
   const text = (key: string): string[] => {
     const i = block.findIndex(l => l.startsWith(key + ':'))
     if (i < 0) return []
@@ -44,6 +44,7 @@ function frontmatterText(block: string[]): string[] {
   }
   const label = text('label')[0], head = text('head'), low = [...text('title'), ...text('note')]
   const isDeck = block.some(l => l.startsWith('theme:'))   // 덱 헤더의 title 은 문서 제목
+  if (!board) return [...head.map((h, i) => `${i ? '-' : isDeck ? '#' : '##'} ${h.replace(/\\n/g, ' ')}`), '']
   return [
     isDeck ? `# ${low[0] ?? label ?? ''}` : label ? `## ${label}` : '', '',
     ...head.map(h => `- ${h.replace(/\\n/g, ' ')}`), '',
@@ -66,7 +67,7 @@ export function toPlainMarkdown(raw: string, board = false): string {
       const fm = j < lines.length && isYamlBlock(block)
       if (!first) out.push('', '<hr>', '')
       first = false
-      if (fm && board) out.push(...frontmatterText(block))
+      if (fm) out.push(...frontmatterText(block, board))
       i = fm ? j + 1 : i + 1
       continue
     }

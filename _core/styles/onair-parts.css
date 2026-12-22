@@ -12,13 +12,17 @@
 /* ── 상단 시리즈 바(SeriesBar) · 단계별 제목(StepHead) ── */
 :where(html.st-base) .slidev-layout:has(> .oa-bar) { position: relative; padding-top: 4.4rem; }
 .slidev-layout .oa-bar {
-  position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: 60px; padding: 0 26px 0 64px; box-sizing: border-box; margin: 0 !important;
+  position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: 60px; padding: 0 26px 0 64px; box-sizing: border-box; margin: 0 !important; animation: none !important;
   display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--oa-line); background: var(--oa-panel2); font-size: 16px; color: var(--oa-mute);
 }
 .oa-bar .oa-part { color: var(--oa-ink); font: 700 15px var(--oa-mono); }
 .oa-bar .oa-sp { flex: 1; }
-.slidev-layout h1.oa-head { margin: 0; font-size: 2.6rem !important; line-height: 1.2; letter-spacing: -0.035em; text-align: center; }
-.oa-head .g { color: var(--oa-grn); font-weight: 800; } .oa-head .r { color: var(--oa-red); font-weight: 800; }
+/* 제목 모양(크기 · 정렬 · 여백)은 테마의 h1 을 따른다. 단계가 바뀔 때의 크로스페이드와 겹치지 않게 테마의 표지 등장은 끈다 */
+.oa-head { animation: none !important; }
+.slidev-layout:not(.cover, .section) > .oa-head + p { opacity: 1; }
+/* text-fill-color: 표지 제목이 그라디언트 글자(투명)인 테마에서도 강조색이 보이게 */
+.oa-head :is(.g, .r) { font-weight: 800; -webkit-text-fill-color: currentColor; }
+.oa-head .g { color: var(--oa-grn); } .oa-head .r { color: var(--oa-red); }
 .oa-head-enter-active, .oa-head-leave-active { transition: opacity 0.28s, transform 0.28s var(--oa-ease); }
 .oa-head-enter-from { opacity: 0; transform: translateY(10px); } .oa-head-leave-to { opacity: 0; transform: translateY(-8px); }
 
@@ -26,7 +30,7 @@
 .slidev-layout.oa-video { position: relative; padding: 0; background: #000; }
 .oa-video .oa-full { position: absolute !important; inset: 0; border: 0 !important; }
 .oa-video > .oa-head-wrap { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 130px; padding-bottom: 20px; box-sizing: border-box; display: flex; justify-content: center; align-items: center; background: linear-gradient(180deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.62) 60%, transparent); }
-.oa-video > .oa-head-wrap h1.oa-head { color: #fff; }
+.oa-video > .oa-head-wrap h1.oa-head { margin: 0; font-size: 2.6rem !important; line-height: 1.2; letter-spacing: -0.035em; text-align: center; color: #fff; }
 .oa-video > .oa-bar ~ .oa-head-wrap, .oa-video:has(> .oa-bar) > .oa-head-wrap { top: 60px; }
 .oa-video .oa-over { position: absolute; inset: 0; z-index: 6; --z: 1; }
 
