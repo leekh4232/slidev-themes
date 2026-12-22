@@ -2,7 +2,7 @@
   "name": "slidev-theme-hossam",
   "version": "1.0.0",
   "private": true,
-  "description": "코딩 강의용 Slidev 테마(기본은 어두운 바탕, d 키로 밝게, 직각 상자). sidebar: true/false(왼쪽 목차 사이드바). 콜아웃·프롬프트·출력·타일·핵심 한 줄·칩·단계·격자 컴포넌트. 개념 설명용 큰 화면 컴포넌트: Punch(한 방 문장)·Strike(오해 바로잡기)·Versus(길이 비교)·Quote(큰 인용). 무대 쪽: stage 레이아웃(조명 바탕 · 격자 · 번호 딱지)과 Mascot 캐릭터(claude · codex · genai · user, 포즈 5가지) · Glyph · AgentLoop 그림. onair 테마의 영상 녹화용 컴포넌트와 video 레이아웃 사본.",
+  "description": "코딩 강의용 Slidev 테마(기본은 어두운 바탕, d 키로 밝게, 직각 상자). sidebar: true/false(왼쪽 목차 사이드바). 콜아웃·프롬프트·출력·타일·핵심 한 줄·칩·단계·격자 컴포넌트. 개념 설명용 큰 화면 컴포넌트: Punch(한 방 문장)·Strike(오해 바로잡기)·Versus(길이 비교)·Quote(큰 인용). 무대 쪽: stage 레이아웃(조명 바탕 · 격자 · 번호 딱지)과 Mascot 캐릭터(claude · codex · genai · user, 포즈 5가지) · Glyph · AgentLoop 그림. 모든 테마가 같은 컴포넌트와 레이아웃을 쓴다.",
   "keywords": [
     "slidev-theme",
     "slidev"

@@ -119,8 +119,6 @@ html.lecture .slidev-page {
 :where(html.lecture) .slidev-layout ul ul { list-style-type: "– "; }
 :where(html.lecture) .slidev-layout ul ul li::marker { color: var(--muted); }
 :where(html.lecture) .slidev-layout :is(ul, ol:not(.steps, .flow, .timeline)) > li + li { margin-top: 0.3rem; }
-/* 목록 머리말(.labels): 항목 맨 앞의 굵은 글을 강조색으로 칠하고 내용과 반 글자 띄운다 */
-:where(html.lecture) .labels li > strong:first-child { color: var(--yellow); margin-right: 0.5em; }
 
 /* 인용 */
 :where(html.lecture) .slidev-layout blockquote {
@@ -345,7 +343,7 @@ html.lecture .slidev-layout.dense .prompt-body .slidev-code :is(code, .line) { l
 }
 :where(html.lecture) .slidev-layout.cards > :is(h1, h2, h3) { margin-bottom: 0.2rem; }
 :where(html.lecture) .slidev-layout.cards > :is(p, ul, ol, blockquote, table) { margin: 0; }
-:where(html.lecture) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .problem, .fill-img, .kicker, .tile) {
+:where(html.lecture) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .problem, .fill-img, .kicker, .tile, .st-chrome) {
   --c: var(--py);
   min-width: 0;
   display: flex;
@@ -381,7 +379,7 @@ html.lecture .slidev-layout.dense .prompt-body .slidev-code :is(code, .line) { l
   background: var(--c);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
 }
-:where(html.lecture) .slidev-layout.cards.compact > div:not(.callout, .output, .prompt, .grid-box, .problem, .fill-img, .kicker, .tile) { padding: 0.75rem 1.1rem; }
+:where(html.lecture) .slidev-layout.cards.compact > div:not(.callout, .output, .prompt, .grid-box, .problem, .fill-img, .kicker, .tile, .st-chrome) { padding: 0.75rem 1.1rem; }
 :where(html.lecture) .slidev-layout.cards.compact > div h4 { margin-bottom: 0.35rem; }
 :where(html.lecture) .slidev-layout.cards > div p,
 :where(html.lecture) .slidev-layout.cards > div li { font-size: 0.93rem; line-height: 1.4; }
@@ -506,21 +504,7 @@ html.lecture .slidev-layout.dense .prompt-body .slidev-code :is(code, .line) { l
 }
 :where(html.lecture) .slidev-layout.section p { font-size: 1.15rem; color: var(--fg-2); margin: 0.2rem 0; max-width: 40rem; }
 
-/* ── 그림 채우기(.fill-img) ───────────────────────────── */
-/* 슬라이드 맨 아래 블록으로 두면 남은 세로 공간에 그림을 비율 그대로 최대한 크게 보여 준다 */
-:where(html.lecture) .slidev-layout:has(> .fill-img) { display: flex; flex-direction: column; }
-:where(html.lecture) .slidev-layout > .fill-img { flex: 1 1 0; position: relative; min-height: 200px; }
-:where(html.lecture) .fill-img > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  margin: 0;
-  object-fit: contain;
-  object-position: center top;
-  border-radius: var(--r);
-}
+:where(html.lecture) .fill-img > img { border-radius: var(--r); }   /* 그림 채우기의 배치는 _core/styles/pages.css */
 
 /* 핵심 한 줄(Core): 슬라이드의 마지막 블록이면 맨 아래에 붙는다 */
 :where(html.lecture) .slidev-layout:not(.cover):not(.section):not(.cards):has(> .core:last-child) { display: flex; flex-direction: column; }

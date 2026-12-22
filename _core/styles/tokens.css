@@ -40,6 +40,12 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --grid-gap: 24px;
   --cx-ink: #0b0f17;
+  /* 공용 레이아웃(pages.css): 웹진형 그림 칸 바탕 · 무대 조명과 격자 */
+  --mag-side: var(--surface);
+  --stage-top: var(--bg);
+  --stage-bottom: var(--surface-2);
+  --stage-glow: color-mix(in srgb, var(--py) 10%, transparent);
+  --stage-grid: var(--line);
   --py-inv: #5fc9f8;
   --ai-inv: #ff9c66;
   --ok-inv: #5fe3a1;

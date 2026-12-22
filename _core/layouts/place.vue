@@ -4,18 +4,24 @@
 //   image · caption: 오른쪽 사진과 그 아래 손글씨풍 설명
 //   facts: 승차권 칸 [{ k: 라벨, v: 큰 값, s: 작은 설명, tone: ok | warn | danger | py | ai }] (3~4칸)
 //   navi · addr · tel: 아래 한 줄(내비 검색어 · 주소 · 전화)
-import { useDeckOptions } from '../deck'
+// 상단 바 · 진행자 · 로봇 · head 는 모든 레이아웃이 같다(components/parts/PageChrome.vue · StepHead.vue 머리 주석)
+import { useThemeDeck } from '../look'
+import { usePage } from '../page'
+import PageChrome from '../components/parts/PageChrome.vue'
+import StepHead from '../components/StepHead.vue'
 defineProps<{
   no?: string | number; kind?: string; region?: string; late?: boolean | string
   image?: string; caption?: string
   facts?: { k: string; v: string; s?: string; tone?: string }[]
   navi?: string; addr?: string; tel?: string
 }>()
-useDeckOptions()
+useThemeDeck()
+const { cls } = usePage()
 </script>
 
 <template>
-  <div class="slidev-layout place">
+  <div class="slidev-layout place" :class="cls">
+    <PageChrome />
     <div class="pl-main">
       <div class="pl-top">
         <span v-if="no" class="pl-no">{{ String(no).padStart(2, '0') }}</span>
@@ -23,7 +29,7 @@ useDeckOptions()
         <span v-if="region" class="pl-tag soft">{{ region }}</span>
         <span v-if="late" class="pl-tag late">🌙 {{ late === true ? '늦은 오후에도 좋아요' : late }}</span>
       </div>
-      <div class="pl-head"><slot /></div>
+      <div class="pl-head"><StepHead /><slot /></div>
       <div v-if="facts?.length" class="pl-ticket" :style="{ '--n': facts.length }">
         <div v-for="f in facts" :key="f.k" class="pl-cell" :class="f.tone">
           <div class="k">{{ f.k }}</div>

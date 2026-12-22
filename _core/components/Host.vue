@@ -1,5 +1,5 @@
 <!-- 진행자 칸.
-  <Host talk name="진행자" />                         기본 그림(figure): person(기본) 동그란 틀 안의 사람 아이콘 · bunny 헤드폰 쓴 토끼(hossam 이 기본으로 쓰고, 입 · 눈 움직임 스타일은 _core/styles/onair-parts.css). talk: 살짝 들썩임
+  <Host talk name="진행자" />                         기본 그림(figure): person(기본) 동그란 틀 안의 사람 아이콘 · bunny 헤드폰 쓴 토끼(hossam 의 기본. setup/main.ts 의 skin.host. 입 · 눈 움직임 스타일은 _core/styles/onair-parts.css). talk: 살짝 들썩임
   <Host src="/host/me.png" name="진행자" />           내 캐릭터 그림(public/ 폴더 기준 경로. png · webp · gif, 바탕이 투명하면 좋음)
   <Host src="/host/talking.mp4" name="진행자" />      립싱크 영상(mp4 · webm). 쪽과 상관없이 소리 없이 반복 재생
   <Host camera name="진행자" />                       웹캠 실시간 영상을 동그란 틀에 보임(onair 덱에서는 머리말 hostCamera: true)
@@ -7,11 +7,14 @@
   camera: 이 쪽이 발표 화면에 나와 있을 때만 카메라(영상만)를 켜고, 나가면 끈다. 늘 거울처럼 뒤집어 보이고 mirror 와 상관없다.
     내보내기 · 인쇄 · 개요 · 발표자 창 · 권한 거부 · 장치 없음 · http 주소에서는 src 또는 기본 그림으로 보인다 -->
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { useNav, useSlideContext } from '@slidev/client'
 import { acquireCamera, releaseCamera } from '../camera'
+import { SKIN_KEY } from '../look'
 import Pill from './Pill.vue'
-const props = defineProps({ src: String, name: String, talk: Boolean, mirror: Boolean, bare: Boolean, camera: Boolean, figure: { type: String, default: 'person' } })
+const props = defineProps({ src: String, name: String, talk: Boolean, mirror: Boolean, bare: Boolean, camera: Boolean, figure: String })
+const skin = inject(SKIN_KEY, {})
+const art = computed(() => props.figure ?? skin.host ?? 'person')
 const isVideo = computed(() => /\.(mp4|webm|mov)(\?|#|$)/i.test(props.src ?? ''))
 const { currentPage, isPrintMode } = useNav()
 const { $page, $renderContext } = useSlideContext()
@@ -31,7 +34,7 @@ onBeforeUnmount(drop)
 <template>
   <div class="oa-host" :class="{ talk, mirror, bare }">
     <div class="host-art">
-      <div v-if="stream || (!src && figure !== 'bunny')" class="host-face">
+      <div v-if="stream || (!src && art !== 'bunny')" class="host-face">
         <video v-if="stream" class="cam" :srcObject="stream" autoplay muted playsinline />
         <svg v-else viewBox="0 0 200 200" role="img" :aria-label="name ?? '진행자'">
           <!-- 그라데이션 · clipPath 는 id 가 겹치고 숨은 쪽에서 안 그려질 수 있어 쓰지 않는다. 바탕과 동그란 틀은 .host-face 가 맡는다 -->

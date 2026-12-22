@@ -1,6 +1,4 @@
-/* 무대 쪽(layout: stage) · 무대 위 배치 클래스. 캐릭터(Mascot) · 그림(Glyph · AgentLoop)은 _core/styles/mascot.css.
-   영상 해설 화면처럼 넓은 여백 위에 그림 하나와 큰 글 한 줄만 둔다. 모서리는 모두 직각, 그림자 없음.
-   색은 밝은 화면 값(html.lecture)과 어두운 화면 값(html.lecture.dark)을 따로 둔다 */
+/* 무대 쪽(layout: stage)의 조명 · 격자 색. 배치와 무대 위 클래스(.st-*)는 _core/styles/pages.css. 밝은 화면 값과 어두운 화면 값을 따로 둔다 */
 
 html.lecture {
   --stage-top: #f7f8fa; --stage-bottom: #e3e7ed; --stage-glow: rgb(255 255 255 / 0.9); --stage-grid: rgb(10 20 40 / 0.07);
@@ -8,42 +6,3 @@ html.lecture {
 html.lecture.dark {
   --stage-top: #14203a; --stage-bottom: #070c16; --stage-glow: rgb(95 201 248 / 0.1); --stage-grid: rgb(255 255 255 / 0.06);
 }
-
-/* ── 무대 바탕: 세로 조명 + 가운데 빛 + 가장자리로 사라지는 40px 격자 ── */
-:where(html.lecture) .slidev-layout.stage {
-  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: 1.6rem;
-  padding: 4.2rem 4rem 3rem;
-  background: radial-gradient(ellipse 65% 55% at 50% 40%, var(--stage-glow), transparent 70%), linear-gradient(180deg, var(--stage-top), var(--stage-bottom));
-}
-.slidev-layout.stage::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(var(--stage-grid) 1px, transparent 1px), linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 45%, #000 30%, transparent 80%);
-}
-/* 왼쪽 위 작은 쪽 제목(☰ 버튼 오른쪽). 번호(num)는 앞에 딱지로: 밝은 화면은 검은 딱지, 어두운 화면은 흰 딱지 */
-.slidev-layout.stage .stage-title {
-  position: absolute; top: 22px; left: 64px; display: flex; align-items: center; gap: 0.6em;
-  font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--heading);
-}
-.slidev-layout.stage .stage-title b { padding: 0.15em 0.55em; font-weight: 900; background: var(--heading); color: var(--bg); }
-.slidev-layout.stage .stage-mascot { position: absolute; right: 48px; bottom: 28px; }
-
-/* ── 무대 위 배치 ── */
-/* 가운데 한 덩어리(캐릭터 + 큰 글) */
-.slidev-layout .st-hero { display: flex; align-items: center; justify-content: center; gap: 3rem; }
-.slidev-layout .st-title { font-size: 4.6rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.045em; color: var(--heading); }
-.slidev-layout .st-title b { color: var(--ai); }
-.slidev-layout .st-sub { margin-top: 0.6rem; font-size: 1.9rem; font-weight: 700; color: var(--muted); }
-
-/* 두 쪽 나눔(카드 없이 가운데 세로선 하나). 칸마다 .who(작은 머리줄) · .big(큰 글), .ag 칸은 큰 글을 강조색으로 */
-.slidev-layout .st-split { display: grid; grid-template-columns: 1fr 1fr; }
-.slidev-layout .st-split > div { display: flex; flex-direction: column; gap: 1rem; padding: 0 2.6rem; }
-.slidev-layout .st-split > div + div { border-left: 3px solid var(--line); }
-.slidev-layout .st-split .who { display: flex; align-items: center; gap: 0.8rem; font-size: 1.7rem; font-weight: 800; color: var(--muted); }
-.slidev-layout .st-split .big { font-size: 3.4rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; color: var(--heading); }
-.slidev-layout .st-split .ag .big { color: var(--ai); }
-
-/* 작은 칩(파일 · 도구 이름처럼 화면 속 UI 조각) */
-.slidev-layout .st-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.slidev-layout .st-chip { padding: 0.3em 0.75em; font-size: 1.45rem; font-weight: 700; color: var(--text); background: var(--card); border: 2px solid var(--line); }

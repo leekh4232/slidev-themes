@@ -5,6 +5,8 @@ author: 여행 준비팀
 layout: cover
 eyebrow: winter trip · 2026.12.29 – 12.31
 footer: 여행 준비팀 / 2026년 12월
+defaults:
+  bar: false   # part 를 색으로만 쓰는 덱이라 상단 바를 끈다
 ---
 
 <!--

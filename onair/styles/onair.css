@@ -15,6 +15,7 @@ html.onair {
   --oa-bg: #e4eaee; --oa-outer: #d6dee3; --oa-danger: #c8323f;
   --oa-page: radial-gradient(900px 520px at 85% -12%, #f3f8fb 0%, transparent 62%), radial-gradient(700px 400px at -10% 110%, #d5e9df 0%, transparent 60%), var(--oa-bg);
   --oa-shadow: 0 18px 44px -18px rgb(30 50 65 / .32);
+  --mag-t: 44px; --mag-b: 44px; --bar-pad: 92px;   /* 쪽 위아래 여백 · 상단 바가 있을 때 위 여백. 웹진형 오른쪽 칸이 가장자리까지 닿는 데 쓴다(pages.css) */
   /* 스킨 손잡이(_core/README.md 「토큰」) */
   --skin-radius: var(--oa-r2); --skin-radius-lg: var(--oa-r); --skin-shadow: var(--oa-shadow);
   --skin-accent-1: var(--oa-grn); --skin-accent-2: var(--oa-blu);
@@ -84,19 +85,11 @@ html.has-toc .oa-bar { padding-left: 58px; }   /* 접힌 ☰ 버튼 자리 */
 .oa-bar .oa-sp { flex: 1; }
 .oa-no { position: absolute; z-index: 20; right: 22px; bottom: 14px; font: 500 13px var(--oa-mono); color: var(--oa-mute); }
 
-/* 카드 쪽 · 표지: 본문 + 진행자 칸. 본문만 확대/축소(--zoom)를 받는다 */
-.oa-main { flex: 1; min-height: 0; display: flex; gap: 22px; }
+/* onair 가 직접 그리는 쪽(default · cover · section): 본문(.oa-body)만 확대/축소(--zoom)를 받는다. 진행자 · 로봇 · 보드의 자리는 _core/styles/pages.css */
+.oa-main { flex: 1; min-height: 0; display: flex; }
 .oa-body { --z: var(--zoom, 1); zoom: var(--z); flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.oa-main.host-left { flex-direction: row-reverse; }
-.oa-main > .oa-host, .oa-side { width: 300px; flex: none; }
-.oa-side { position: absolute !important; top: 92px; bottom: 44px; right: 44px; }
-.oa-side.left { right: auto; left: 44px; }
-.no-bar > .oa-side { top: 44px; }
-.has-bot .oa-main { padding-left: 160px; }
-.has-bot .oa-main.host-left { padding-left: 0; padding-right: 160px; }
 .onair:is(.cover, .section) .oa-main { align-items: center; }
 .onair:is(.cover, .section) .oa-body { justify-content: center; gap: 22px; }
-.onair.cover .oa-main > .oa-host { width: 440px; align-self: stretch; }
 .onair:is(.cover, .section) h1 { font-size: 72px; } .onair:is(.cover, .section) h2 { font-size: 54px; }
 .onair:is(.cover, .section) h1 + p, .onair.section h2 + p { font-size: 26px; color: var(--oa-sub); }
 .onair.cover.mid .oa-body { align-items: center; text-align: center; }
@@ -105,33 +98,18 @@ html.has-toc .oa-bar { padding-left: 58px; }   /* 접힌 ☰ 버튼 자리 */
 .onair.section .oa-sec-no { font: 800 96px/1 var(--oa-mono); color: var(--oa-grn); letter-spacing: -0.02em; }
 .onair.section .oa-sec-eyebrow { font: 700 22px/1.2 var(--oa-mono); color: var(--oa-sub); letter-spacing: 0.06em; text-transform: uppercase; }
 
+/* 공용 레이아웃(_core/layouts): 쪽 전체가 확대/축소를 받고, 제목은 본문 쪽에 맞는 크기로 */
+.slidev-layout.onair:not(:has(> .oa-main, > .oa-board, > .oa-full)) { --z: var(--zoom, 1); zoom: var(--z); }
+.slidev-layout.onair > h1 { font-size: 44px; }
+.slidev-layout.onair:is(.blocks, .infographic, .photos) { gap: 20px; }
+
 /* 단계별 제목 */
-.oa-head-wrap { position: absolute; z-index: 5; left: 0; right: 0; top: 34px; height: 64px; display: flex; justify-content: center; align-items: center; }
-.onair:not(.no-bar) > .oa-head-wrap { top: 66px; }
-.oa-head-wrap .oa-head { font-size: 40px; line-height: 1.2; letter-spacing: -.035em; text-align: center; zoom: min(var(--zoom, 1), 1.5); }
 .oa-head .g { color: var(--oa-grn); font-weight: 800; } .oa-head .r { color: var(--oa-red); font-weight: 800; }
 .oa-head-enter-active, .oa-head-leave-active { transition: opacity .28s, transform .28s var(--oa-ease); }
 .oa-head-enter-from { opacity: 0; transform: translateY(10px); } .oa-head-leave-to { opacity: 0; transform: translateY(-8px); }
 
-/* 흰 보드(1000×500). 자리와 배율은 layouts/default.vue 가 정한다 */
-.oa-board {
-  --z: 1; position: absolute; width: 1000px; height: 500px; transform-origin: 50% 0; border-radius: var(--oa-r); overflow: hidden;
-  background: var(--oa-panel); color: var(--oa-ink); box-shadow: var(--oa-shadow), 0 0 0 1px rgb(140 160 175 / .4);
-}
-html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / .06); }
-.oa-cam { position: relative; width: 100%; height: 100%; transition: transform .9s var(--oa-ease); }
-.oa-board h2 { font-size: 26px; }
-/* board: false — 흰 판 없이 바탕 위에. 색은 그 쪽의 테마를 따른다 */
-.oa-board.bare { background: none; box-shadow: none !important; overflow: visible; }
-.oa-board.bare .oa-cam { display: flex; flex-direction: column; gap: 18px; }
-
-/* 영상 쪽: 영상 · 어두운 띠 위에 그리므로 밝은 테마에서도 어두운 색 */
-.slidev-layout.onair.oa-video { background: #000; padding: 0; }
-.oa-full { position: absolute !important; inset: 0; border: 0 !important; border-radius: 0 !important; }
-.oa-video > .oa-head-wrap { top: 0 !important; height: 130px; padding-bottom: 20px; box-sizing: border-box; background: linear-gradient(180deg, rgb(0 0 0 / .85), rgb(0 0 0 / .62) 60%, transparent); }
+/* 영상 쪽은 밝은 테마에서도 어두운 색(위 어두운 색 토큰) */
 .oa-video .oa-head { text-shadow: 0 2px 10px rgb(0 0 0 / .6); }
-.oa-video:not(.no-bar) > .oa-head-wrap { top: 60px !important; }
-.oa-over { --z: 1; position: absolute; inset: 0; z-index: 6; }
 .oa-video .oa-no { text-shadow: 0 0 4px #000; }
 
 /* 딱지 */
@@ -150,7 +128,7 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 .oa-card .card-label { font: 600 13px var(--oa-mono); color: var(--oa-mute); text-transform: uppercase; letter-spacing: .07em; }
 .oa-card .card-title { font-size: 30px; font-weight: 800; line-height: 1.3; color: var(--c); letter-spacing: -.03em; }
 .oa-card .card-body { font-size: 21px; line-height: 1.6; color: var(--oa-sub); }
-.oa-card .card-body li { margin: 3px 0; } .oa-card .card-body li::marker { color: var(--c); }
+.oa-card .card-body li { margin-block: 3px; } .oa-card .card-body li::marker { color: var(--c); }
 .oa-card .card-body blockquote { margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--oa-amb); font-size: 25px; font-weight: 700; line-height: 1.5; }
 .oa-stat { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; }
 .oa-stat small { font: 600 13px var(--oa-mono); color: var(--oa-mute); letter-spacing: .03em; }
@@ -200,7 +178,6 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 
 /* 픽셀 로봇 */
 .oa-bot { position: absolute; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.oa-bot.oa-corner { left: 52px; bottom: 150px; } .oa-bot.oa-corner.right { left: auto; right: 52px; }
 .bot-art { position: relative; animation: bot-bob 2.4s ease-in-out infinite; }
 .bot-art svg { display: block; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .3)); }
 .bot-shadow { width: 78px; height: 10px; border-radius: 50%; background: rgb(0 0 0 / .28); filter: blur(2px); } html.dark .bot-shadow { background: rgb(0 0 0 / .45); }
@@ -278,7 +255,7 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 .win-head .sp, .chat-head .sp { flex: 1; }
 .win-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--oa-grn-fill); align-self: center; }
 .win-body { padding: 12px 18px 16px; font-size: 15px; line-height: 1.5; }
-.win-body li { margin: 3px 0; }
+.win-body li { margin-block: 3px; }
 
 /* 채팅 */
 .oa-chat { display: flex; height: 100%; color: var(--oa-ink); }
@@ -314,19 +291,12 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 .gantt-bar.soft { background: color-mix(in srgb, var(--oa-grn-fill) 28%, var(--oa-panel)); color: var(--oa-grn); } .gantt-bar.red { background: var(--oa-red-fill); } .gantt-bar:is(.grn, .red) { color: var(--oa-on-fill); } .gantt-bar.gray { background: var(--oa-gray-fill); color: var(--oa-on-gray); }
 .gantt-now { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--oa-amb-fill); left: calc(142px + (100% - 142px) * var(--now) / 100); transition: left .8s var(--oa-ease); }
 
-/* 배치 · 글자. :where 로 묶어 컴포넌트의 색(.gantt-bar.red 등)을 덮지 않는다 */
-:where(.onair) .row { display: flex; gap: 18px; } :where(.onair) .row > * { flex: 1; min-width: 0; }
-:where(.onair) .col { display: flex; flex-direction: column; gap: 18px; }
-:where(.onair) :is(.g2, .g3, .g4) { display: grid; gap: 18px; flex: 1; min-height: 0; }
-:where(.onair) .g2 { grid-template-columns: repeat(2, 1fr); } :where(.onair) .g3 { grid-template-columns: repeat(3, 1fr); } :where(.onair) .g4 { grid-template-columns: repeat(4, 1fr); }
-:where(.onair) .fill { flex: 1; min-height: 0; }
-:where(.onair) .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
-:where(.onair) .pad { padding: 26px 30px; }
-:where(.onair) .hl { color: var(--oa-on-fill); background: var(--oa-grn-fill); padding: 0 8px; border-radius: 5px; font-weight: 800; }
-:where(.onair) :is(.grn, .g) { color: var(--oa-grn); } :where(.onair) .amb { color: var(--oa-amb); } :where(.onair) .blu { color: var(--oa-blu); } :where(.onair) :is(.red, .r) { color: var(--oa-red); } :where(.onair) .mute { color: var(--oa-mute); }
-:where(.onair) .mono { font-family: var(--oa-mono); letter-spacing: 0; } :where(.onair) .sm { font-size: 17px; }
-:where(.onair) .big:not(.oa-stat) { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
-:where(.oa-board:not(.bare), .oa-win) .sm { font-size: 14px; color: var(--oa-sub); }
+/* 형광펜: 꽉 찬 바탕(다른 테마는 글자 아래 띠, pages.css) */
+:where(.onair) .hl { --hl-f: var(--oa-grn-fill); color: var(--oa-on-fill); background: var(--hl-f); padding: 0 8px; border-radius: 5px; font-weight: 800; }
+:where(.onair) .hl.ai { --hl-f: var(--oa-red-fill); } :where(.onair) .hl.ok { --hl-f: var(--oa-grn-fill); } :where(.onair) .hl:is(.yellow, .warn) { --hl-f: var(--oa-amb-fill); }
+:where(.onair) .hl.danger { --hl-f: var(--oa-danger); color: #fff; } :where(.onair) .hl.ink { --hl-f: var(--oa-ink); color: var(--oa-panel); }
+.onair .hl.slidev-vclick-target { transition: opacity .3s; }
+
 /* 표 · 목록 */
 .onair ul { margin: 0; padding-left: 1.1em; list-style: disc; } .onair ol { margin: 0; padding-left: 1.3em; list-style: decimal; }
 :where(.onair) li { margin: 6px 0; } :where(.onair) li::marker { color: var(--oa-grn); }
@@ -335,10 +305,7 @@ html.dark .oa-board { box-shadow: var(--oa-shadow), 0 0 0 1px rgb(255 255 255 / 
 .onair th, .onair td { padding: 12px 16px; } .onair td { border-bottom: 1px solid var(--oa-line); color: var(--oa-sub); }
 .onair tr:last-child td { border-bottom: 0; }
 
-/* 등장. v-click 은 그 단계에 살짝 튀어 오른다(.in · .d1 ~ .d5 는 _core/styles/enter.css) */
 @keyframes oa-grow { from { transform: scaleX(0); } }
-.onair .slidev-vclick-target { transition: opacity .3s, transform .45s var(--oa-pop); }
-html.onair:not(.no-anim) .onair .slidev-vclick-hidden { transform: translateY(10px) scale(.92); }
 
 /* 움직임 끄기: 애니메이션 끔(사이드바 버튼 · a 키가 html.no-anim 을 붙임) · 움직임 줄이기 설정 · 인쇄와 내보내기 */
 html.no-anim .onair .slidev-vclick-hidden { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }

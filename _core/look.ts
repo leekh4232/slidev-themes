@@ -10,10 +10,15 @@ export const useLook = () => inject(LOOK_KEY, '') as string
 export const useTint = () => useLook() === 'st-tint'
 // 테마의 setup/main.ts: export default themeSetup('<테마 클래스>', '<모양>', useDeckOptions). defineAppSetup(@slidev/types)은 쓰지 않는다(테마 폴더에서 못 찾음).
 // 모양과 테마의 덱 옵션 함수를 알리고, 앱이 뜰 때 <html> 에 테마 · 모양 클래스를 붙인다(첫 화면부터 테마 CSS 가 걸림).
+// skin: 레이아웃이 그리는 부품 중 테마마다 다른 것
+//   host: 진행자의 기본 그림(Host 의 figure) · runningHead: 위 머리줄(덱 제목)과 아래 바닥선을 그림 · pageNumber: 쪽 번호를 레이아웃이 그림(global-top 의 쪽 번호를 끈 테마)
+export type Skin = { host?: string; runningHead?: boolean; pageNumber?: boolean }
+export const SKIN_KEY = 'st-skin'
 const DECK_KEY = 'st-deck'
-export const themeSetup = (themeClass: string, look: string, deck: () => unknown) => ({ app }: { app: { provide: (key: string, value: unknown) => void } }) => {
+export const themeSetup = (themeClass: string, look: string, deck: () => unknown, skin: Skin = {}) => ({ app }: { app: { provide: (key: string, value: unknown) => void } }) => {
   app.provide(LOOK_KEY, look)
   app.provide(DECK_KEY, deck)
+  app.provide(SKIN_KEY, skin)
   if (typeof document !== 'undefined') document.documentElement.classList.add(themeClass, 'st-base', ...(look ? [look] : []))
 }
 

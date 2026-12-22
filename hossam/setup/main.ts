@@ -2,4 +2,4 @@
 import { themeSetup } from '../../_core/look'
 import { useDeckOptions } from '../deck'
 
-export default themeSetup('lecture', '', useDeckOptions)
+export default themeSetup('lecture', '', useDeckOptions, { host: 'bunny' })

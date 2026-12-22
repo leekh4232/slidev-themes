@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 공용 global-top: 테마의 global-top.vue 가 이 파일을 감싸 쓴다. 테마마다 다른 점은 프롭과 CSS 변수(--toc-*)로 받는다.
 //   deck: 테마의 useDeckOptions(테마 클래스를 <html> 에 붙인다) · pageNumber: 오른쪽 아래 쪽 번호 · tables: 표 첫 열 자동 줄바꿈 판정
-//   talkBar: 맨 아래 진행 막대(파트 그라디언트) · textIcons: 버튼에 이모지 대신 글자 · board: onair 보드 쪽(보드 넘침 판정, has-toc, 원고 보기의 프런트매터 글)
+//   talkBar: 맨 아래 진행 막대(파트 그라디언트) · textIcons: 버튼에 이모지 대신 글자 · board: onair 전용(접힌 ☰ 자리를 알리는 has-toc, 원고 보기의 프런트매터 글)
 //   CSS 변수: --toc-panel --toc-btn --toc-ink --toc-mute --toc-line --toc-accent --toc-warn --toc-current --toc-hover --toc-caret-hover --toc-resizer
 //             --toc-r(모서리) --toc-hint-bg --toc-hint-fg --toc-hint-r --toc-hint-btn-line --toc-danger. 정하지 않으면 hossam 값이다
 // 덱 헤더의 sidebar 가 켜져 있으면 발표 화면 왼쪽에 고정되는 목차 사이드바를 그린다.
@@ -159,7 +159,7 @@ function measureOverflow() {
     if (el.closest('[aria-hidden="true"]')) continue
     const r = el.getBoundingClientRect(); if (!r.width && !r.height) continue
     // 흰 보드 안: 카메라 확대 · 아직 안 나온 요소는 보드가 잘라 주므로 재지 않는다. 확대하지 않은 단계에서 흐름대로 놓인 요소가 보드 아래로 잘릴 때만 알린다
-    const board = props.board ? el.closest<HTMLElement>('.oa-board:not(.bare)') : null
+    const board = el.closest<HTMLElement>('.oa-board:not(.bare)')
     if (board && el !== board) {
       const cam = board.firstElementChild as HTMLElement
       if (el.parentElement === cam && cam.style.transform === 'scale(1)' && getComputedStyle(el).position !== 'absolute') {

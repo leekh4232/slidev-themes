@@ -5,6 +5,8 @@ author: 플랫폼팀
 layout: cover
 eyebrow: engineering review · 2026 Q3
 footer: 플랫폼팀 / 2026년 10월
+defaults:
+  bar: false   # part 를 색으로만 쓰는 덱이라 상단 바를 끈다
 ---
 
 <!--

@@ -6,6 +6,8 @@ layout: cover
 colorMode: light
 eyebrow: winter day trip · 2026
 footer: 동네 산책 모임 / 2026년 12월
+defaults:
+  bar: false   # part 를 색으로만 쓰는 덱이라 상단 바를 끈다
 ---
 
 <!--

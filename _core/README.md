@@ -22,20 +22,26 @@
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
+| `styles/pages.css` | 모든 테마 | `<테마>/styles/index.ts`에서 `enter.css` 바로 앞 import. 쪽 부품(진행자 · 로봇 · 보드) · 배치와 글자 클래스 · `v-click` 등장 · 공용 레이아웃의 배치. 테마 CSS보다 뒤라 같은 특이도면 이 파일이 이김 |
 | `styles/enter.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 끝 import. 등장 효과 `.in` · `.d1`~`.d5` |
-| `setup/unocss.ts` | hossam · lab · jussam · noel · mitten · editorial | `<테마>/setup/unocss.ts`(다시 내보내기) |
-| `setup/shiki.ts` | 위와 같음 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
+| `setup/unocss.ts` | 모든 테마 | `<테마>/setup/unocss.ts`(다시 내보내기) |
+| `setup/shiki.ts` | onair 밖의 모든 테마 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
 | `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 73종을 가짐 |
 | `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · noel · mitten | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
-| `layouts/cards.vue` · `infographic.vue` · `magazine.vue` · `default.vue` | cards · infographic · magazine: hossam · jussam · noel · mitten / cards · default: lab / default: hossam | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
+| `layouts/cards.vue` · `magazine.vue` · `infographic.vue` · `blocks.vue` · `stage.vue` · `place.vue` · `photos.vue` · `video.vue` | 모든 테마 | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
+| `layouts/default.vue` | hossam · lab · editorial | 위와 같음. onair는 자기 `default.vue`(`head`만 있어도 보드 쪽) |
+| `page.ts` · `components/parts/PageChrome.vue` · `parts/Board.vue` | 모든 레이아웃 | 없음(직접 import). 쪽 프런트매터 읽기 · 쪽 부품 묶음 · 보드 |
 | `step.ts` · `accent.ts` · `camera.ts` · `look.ts` | 위 컴포넌트, onair 레이아웃, 모든 테마의 `setup/main.ts`(`themeSetup`) | 없음(`../_core/step`처럼 직접 import) |
 
-## 쪽 머리말
+## 쪽 부품
 
-- 모든 테마의 `cover` · `default`가 쪽 프런트매터 `series` · `part` · `label` · `badge`(상단 바, `SeriesBar`)와 `head`(단계별 제목, `StepHead`)를 읽음. `section`은 상단 바만 읽음
-- 하나도 적지 않으면 아무것도 그리지 않음. jussam 계열은 `part`가 파트 색이라 `part`만으로는 바를 그리지 않음
-- `head`의 크기 · 정렬은 테마의 `h1`을 따름. onair의 `default`만 `head`가 있으면 보드 쪽이 됨
-- 새 레이아웃에서는 `<SeriesBar />`를 `.slidev-layout`의 첫 자식으로 둠(`:has(> .oa-bar)`가 위 여백을 넓힘)
+- 모든 테마의 모든 레이아웃이 같은 쪽 프런트매터를 읽음. 상단 바 `series` · `part` · `label` · `badge`, 단계별 제목 `head`, 진행자 `host` · `hostSrc` · `hostName` · `talk` · `hostCamera`, 로봇 `bot` · `mood` · `botTag`(`video`는 진행자 · 로봇 제외)
+- `default`는 `board` · `camera`를 적으면 보드 쪽(1000×500)이 됨. onair만 `head` 하나로도 보드 쪽이 됨
+- 상단 바는 네 키를 하나도 적지 않거나 `bar: false`면 그리지 않음. jussam 계열에서 `part`를 파트 색으로만 쓰는 덱은 `bar: false`를 적음
+- `head`의 크기 · 정렬은 테마의 `h1`을 따름. 보드 쪽과 영상 쪽은 40px 가운데
+- 새 레이아웃에서는 `<PageChrome />`를 `.slidev-layout`의 첫 자식, `<StepHead />`를 본문 맨 앞에 두고 바깥 상자에 `usePage()`의 `cls`를 붙임
+- 쪽 부품에는 `st-chrome` 클래스가 붙음. 레이아웃의 직계 자식을 고르는 CSS는 이 클래스를 빼고 고름(`:not(.st-chrome)`, 첫 요소는 `:is(:first-child, .st-chrome + *)`)
+- 테마마다 다른 부품은 `themeSetup`의 넷째 인자로 켬: `host`(진행자 기본 그림, hossam `bunny`) · `runningHead`(머리줄과 바닥선, editorial) · `pageNumber`(레이아웃이 그리는 쪽 번호, onair)
 - `head`는 목차 제목과 원고 보기에도 쓰임. `# 제목`이 없는 쪽의 목차 제목은 `label` → `head` 첫 글 순서
 
 ## 토큰
@@ -57,7 +63,7 @@
 | `tables` | 켬 | 표 첫 열이 길면 `table.first-long`을 붙임 |
 | `talk-bar` | 끔 | 맨 아래 2px 진행 막대(`--g1` · `--g2` 그라디언트, 바탕 `--track`) |
 | `text-icons` | 끔 | 버튼에 이모지 대신 글자 |
-| `board` | 끔 | onair 보드 쪽: 보드 안 넘침 따로 잼, `html.has-toc`, 원고 보기에 쪽 프런트매터 `label` · `title` · `note` 글 |
+| `board` | 끔 | onair 전용: `html.has-toc`, 원고 보기에 쪽 프런트매터 `label` · `title` · `note` 글 |
 
 ## 사이드바 CSS 변수
 
@@ -77,7 +83,7 @@
 ## 컴포넌트
 
 - Slidev는 테마 `components/` 폴더만 찾으므로, 테마마다 `<이름>.ts`에 `export { default } from '../../_core/components/<이름>.vue'` 한 줄을 둠
-- 테마가 기본값만 바꿔 쓸 때는 감싸는 `.vue`를 둠. 예: `hossam/components/Host.vue`가 `figure="bunny"`(토끼)를 줌
+- 테마마다 기본값이 다르면 `themeSetup`의 넷째 인자(「쪽 부품」)로 넘김
 - 컴포넌트 안에서 다른 컴포넌트를 쓸 때는 `./Pill.vue`처럼 직접 import함. 이름만 적으면 그 테마에서 같은 이름의 다른 컴포넌트가 잡힘
 
 ### 이름 하나, 모양 여럿

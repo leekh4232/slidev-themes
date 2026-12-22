@@ -140,7 +140,7 @@ html.mitten .slidev-layout :is(h1, h2, h3) strong {
   color: transparent; -webkit-text-fill-color: transparent;
 }
 /* 본문 쪽 제목 앞에 눈꽃 하나 */
-html.mitten .slidev-layout.default > :is(h1, h2, h3):is(:first-child, .oa-bar + *)::before {
+html.mitten .slidev-layout.default > :is(h1, h2, h3):is(:first-child, .st-chrome + *)::before {
   content: '❄';
   display: inline-block;
   margin-right: 0.35em;
@@ -234,112 +234,21 @@ html.mitten .slidev-layout .timeline li::before { border-radius: 50%; background
 html.mitten .slidev-layout .timeline li.now::before { background: var(--c); }
 html.mitten .slidev-layout .timeline li > b:first-child { font-family: var(--round); font-weight: 400; }
 
-/* ── 장소 개요(layout: place): 엽서 + 승차권 ─────────────────────────────── */
-html.mitten .slidev-layout.place {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 2.2rem;
-  align-items: center;
-  padding: 2.6rem 3.2rem 3.4rem 3.6rem;
-}
-html.mitten .slidev-layout.place .pl-main { min-width: 0; }
-html.mitten .slidev-layout.place .pl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
-html.mitten .slidev-layout.place .pl-no {
-  display: grid; place-items: center;
-  width: 3.3rem; height: 3.3rem; margin-right: 0.3rem;
-  font-family: var(--round); font-size: 1.55rem; line-height: 1; color: #fff;
-  background: linear-gradient(135deg, var(--g1), var(--g2));
-  border-radius: 50%;
-  box-shadow: 0 4px 0 rgba(52, 92, 150, 0.18), inset 0 0 0 3px rgba(255, 255, 255, 0.55);
-  transform: rotate(-6deg);
-}
-html.mitten .slidev-layout.place .pl-tag {
-  padding: 0.22rem 0.8rem;
-  font-family: var(--round); font-size: 0.8rem; line-height: 1.4; color: #fff;
-  background: var(--py); border-radius: 999px;
-}
-html.mitten .slidev-layout.place .pl-tag.soft { color: var(--heading); background: var(--surface-2); }
-html.mitten .slidev-layout.place .pl-tag.late { color: #3b2a00; background: #ffd66b; box-shadow: 0 2px 0 rgba(160, 110, 0, 0.3); }
-html.mitten .slidev-layout.place .pl-head :is(h1, h2) {
-  margin: 0 0 0.5rem; font-size: 2.9rem !important; line-height: 1.15; letter-spacing: -0.01em;
-}
-html.mitten .slidev-layout.place .pl-head p { margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--fg-2); }
-/* 승차권: 칸 사이 점선, 양옆 반달 홈 */
-html.mitten .slidev-layout.place .pl-ticket {
-  position: relative;
-  display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-  margin: 1.5rem 0 1.1rem;
-  background: var(--card-bg);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 rgba(52, 92, 150, 0.14), inset 0 0 0 2px rgba(52, 92, 150, 0.12);
-}
-html.mitten .slidev-layout.place .pl-ticket::before,
-html.mitten .slidev-layout.place .pl-ticket::after {
-  content: ''; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
-  background: var(--bg); border-radius: 50%;
-  box-shadow: inset 0 0 0 2px rgba(52, 92, 150, 0.12);
-}
-html.mitten .slidev-layout.place .pl-ticket::before { left: -11px; }
-html.mitten .slidev-layout.place .pl-ticket::after { right: -11px; }
-html.mitten .slidev-layout.place .pl-cell { --tc: var(--heading); min-width: 0; padding: 0.95rem 0.7rem 1rem 0.95rem; }
-html.mitten .slidev-layout.place .pl-cell + .pl-cell { border-left: 2px dashed var(--line-2); }
-html.mitten .slidev-layout.place .pl-cell.ok { --tc: var(--ok); }
-html.mitten .slidev-layout.place .pl-cell.warn { --tc: var(--warn); }
-html.mitten .slidev-layout.place .pl-cell.danger { --tc: var(--danger); }
-html.mitten .slidev-layout.place .pl-cell.py { --tc: var(--py); }
-html.mitten .slidev-layout.place .pl-cell.ai { --tc: var(--ai); }
-html.mitten .slidev-layout.place .pl-cell .k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; color: var(--fg-3); }
-html.mitten .slidev-layout.place .pl-cell .v { margin-top: 0.2rem; font-family: var(--round); font-size: 1.14rem; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; color: var(--tc); }
-html.mitten .slidev-layout.place .pl-cell .s { margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.45; color: var(--fg-2); }
-html.mitten .slidev-layout.place .pl-foot { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.78rem; color: var(--fg-2); }
-html.mitten .slidev-layout.place .pl-foot b {
-  margin-right: 0.4em; padding: 0.05em 0.5em; font-size: 0.68rem; color: var(--heading);
-  background: var(--surface-2); border-radius: 999px;
-}
-/* 사진: 테이프로 붙인 기울어진 인화지 */
-html.mitten .slidev-layout.place .pl-photo {
-  position: relative; margin: 0; padding: 14px 14px 12px;
-  background: #fff; border-radius: 6px;
-  box-shadow: 0 10px 26px rgba(40, 70, 120, 0.22), 0 2px 0 rgba(52, 92, 150, 0.12);
-  transform: rotate(2.6deg);
-}
-html.mitten .slidev-layout.place .pl-photo img { display: block; width: 100%; height: 400px; object-fit: cover; border-radius: 3px; }
-html.mitten .slidev-layout.place .pl-photo figcaption {
-  padding-top: 0.55rem; font-family: var(--round); font-size: 0.74rem; line-height: 1.4; text-align: center; color: #3a4a66;
-}
-html.mitten .slidev-layout.place .pl-photo .tape {
-  position: absolute; left: 50%; top: -15px; width: 120px; height: 30px; margin-left: -60px;
+/* ── 장소 개요(place) · 사진 모음(photos)의 꾸밈: 둥근 글꼴 · 도톰한 그림자 · 줄무늬 테이프. 배치는 _core/styles/pages.css ── */
+html.mitten .slidev-layout :is(.pl-no, .pl-tag, .pl-cell .v, .pl-photo figcaption, .ph-wall figcaption) { font-family: var(--round); font-weight: 400; }
+html.mitten .slidev-layout .pl-no { color: #fff; border-radius: 50%; box-shadow: 0 4px 0 rgba(52, 92, 150, 0.18), inset 0 0 0 3px rgba(255, 255, 255, 0.55); }
+html.mitten .slidev-layout :is(.pl-tag, .pl-foot b, .ph-wall figcaption) { border-radius: 999px; }
+html.mitten .slidev-layout .pl-tag:not(.soft, .late) { color: #fff; }
+html.mitten .slidev-layout .pl-tag.late { box-shadow: 0 2px 0 rgba(160, 110, 0, 0.3); }
+html.mitten .slidev-layout .pl-ticket { border: 0; border-radius: 20px; box-shadow: 0 5px 0 rgba(52, 92, 150, 0.14), inset 0 0 0 2px rgba(52, 92, 150, 0.12); }
+html.mitten .slidev-layout .pl-ticket::before, html.mitten .slidev-layout .pl-ticket::after { border: 0; box-shadow: inset 0 0 0 2px rgba(52, 92, 150, 0.12); }
+html.mitten .slidev-layout .pl-photo { background: #fff; border: 0; border-radius: 6px; box-shadow: 0 10px 26px rgba(40, 70, 120, 0.22), 0 2px 0 rgba(52, 92, 150, 0.12); }
+html.mitten .slidev-layout .pl-photo img { border-radius: 3px; }
+html.mitten .slidev-layout :is(.pl-photo, .ph-wall) figcaption { color: #3a4a66; }   /* 딱지는 늘 흰 바탕이라 글자색을 테마와 상관없이 어둡게 */
+html.mitten .slidev-layout .pl-photo .tape {
   background: repeating-linear-gradient(90deg, rgba(245, 138, 166, 0.85) 0 10px, rgba(255, 255, 255, 0.85) 10px 16px);
-  border-radius: 2px; transform: rotate(-4deg);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
-
-/* ── 미리보기 사진(layout: photos): 벽에 붙인 사진 ───────────────────────── */
-html.mitten .slidev-layout.photos { display: flex; flex-direction: column; padding-bottom: 3.2rem; }
-html.mitten .slidev-layout.photos > :is(h1, h2, h3) { margin-bottom: 1rem; }
-html.mitten .slidev-layout.photos .ph-wall {
-  flex: 1 1 0; min-height: 0;
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
-}
-html.mitten .slidev-layout.photos .ph-wall.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-html.mitten .slidev-layout.photos .ph-wall.n5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-html.mitten .slidev-layout.photos .ph-wall.n5 > :first-child { grid-column: span 2; grid-row: span 2; }
-html.mitten .slidev-layout.photos .ph-wall.n3 { grid-template-rows: minmax(0, 1fr); }
-html.mitten .slidev-layout.photos .ph-wall figure {
-  position: relative; margin: 0; min-height: 0; padding: 7px;
-  background: #fff; border-radius: 8px;
-  box-shadow: 0 6px 16px rgba(40, 70, 120, 0.18), 0 2px 0 rgba(52, 92, 150, 0.1);
-}
-html.mitten .slidev-layout.photos .ph-wall figure.t0 { transform: rotate(-0.9deg); }
-html.mitten .slidev-layout.photos .ph-wall figure.t1 { transform: rotate(0.7deg); }
-html.mitten .slidev-layout.photos .ph-wall figure.t2 { transform: rotate(-0.4deg); }
-html.mitten .slidev-layout.photos .ph-wall figure.t3 { transform: rotate(1deg); }
-html.mitten .slidev-layout.photos .ph-wall img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 4px; box-shadow: none; }
-html.mitten .slidev-layout.photos .ph-wall figcaption {
-  position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px);
-  padding: 0.18rem 0.7rem;
-  font-family: var(--round); font-size: 0.72rem; line-height: 1.45; color: #3a4a66; /* 딱지는 늘 흰 바탕이라 글자색을 테마와 상관없이 어둡게 */
-  background: rgba(255, 255, 255, 0.93); border-radius: 999px;
-  box-shadow: 0 2px 0 rgba(52, 92, 150, 0.16);
-}
+html.mitten .slidev-layout .ph-wall figure { background: #fff; border: 0; border-radius: 8px; box-shadow: 0 6px 16px rgba(40, 70, 120, 0.18), 0 2px 0 rgba(52, 92, 150, 0.1); }
+html.mitten .slidev-layout .ph-wall img { border-radius: 4px; }
+html.mitten .slidev-layout .ph-wall figcaption { background: rgba(255, 255, 255, 0.93); box-shadow: 0 2px 0 rgba(52, 92, 150, 0.16); }

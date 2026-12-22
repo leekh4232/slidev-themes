@@ -2,4 +2,4 @@
 import { themeSetup } from '../../_core/look'
 import { useDeckOptions } from '../deck'
 
-export default themeSetup('onair', 'st-round', useDeckOptions)
+export default themeSetup('onair', 'st-round', useDeckOptions, { pageNumber: true })

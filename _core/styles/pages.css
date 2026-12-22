@@ -1,0 +1,462 @@
+/* 모든 테마가 함께 쓰는 쪽 모양: 쪽 부품(진행자 · 로봇 · 보드) · 배치와 글자 클래스 · 클릭 등장 · 공용 레이아웃(cards · magazine · infographic · blocks · stage · photos · place).
+   색 · 모서리 · 그림자는 토큰(tokens.css)만 쓰고, 테마마다 다른 꾸밈은 그 테마 css 가 덧붙인다. 테마 CSS 뒤에 불러온다(_core/README.md 「파일」) */
+
+/* ── 쪽 부품(PageChrome · Board). 테마의 직계 자식 규칙(블록 간격 · 떠오르기)이 자리와 배율을 흩뜨리지 않게 끈다 ── */
+.slidev-layout > :is(.st-chrome, .oa-head-wrap, .oa-board, .oa-full, .oa-over) { margin: 0 !important; animation: none !important; }
+.slidev-layout:has(> :is(.st-chrome, .oa-board)) { position: relative; }
+
+/* 진행자(host) · 로봇(bot). 본문은 그 자리만큼 비켜난다 */
+.slidev-layout { --cast-w: 300px; }
+.slidev-layout.cover { --cast-w: 440px; }
+.slidev-layout > .oa-side { position: absolute; z-index: 8; top: 44px; bottom: 44px; right: 44px; width: var(--cast-w); }
+.slidev-layout > .oa-side.left { right: auto; left: 44px; }
+.slidev-layout:has(> .oa-bar) > .oa-side { top: 92px; }
+.slidev-layout > .oa-corner { position: absolute; z-index: 8; left: 52px; bottom: 150px; }
+.slidev-layout > .oa-corner.right { left: auto; right: 52px; }
+html.st-base .slidev-layout:has(> .oa-side:not(.left)) { padding-right: calc(var(--cast-w) + 66px); }
+html.st-base .slidev-layout:has(> .oa-side.left) { padding-left: calc(var(--cast-w) + 66px); }
+html.st-base .slidev-layout:has(> .oa-corner:not(.right)) { padding-left: 204px; }
+html.st-base .slidev-layout:has(> .oa-corner.right) { padding-right: 204px; }
+
+/* 보드 쪽: 위 단계별 제목 + 1000×500 보드. 자리와 배율은 components/parts/Board.vue 가 정하므로 쪽 자체는 확대하지 않는다 */
+.slidev-layout.on-board { zoom: 1; }
+.oa-head-wrap { position: absolute; z-index: 5; left: 0; right: 0; top: 34px; height: 64px; display: flex; justify-content: center; align-items: center; }
+.slidev-layout.on-board:has(> .oa-bar) > .oa-head-wrap { top: 66px; }
+.slidev-layout .oa-head-wrap .oa-head { margin: 0; font-size: 40px !important; line-height: 1.2; letter-spacing: -0.035em; text-align: center; color: var(--oa-ink); zoom: min(var(--zoom, 1), 1.5); }
+.oa-board {
+  --z: 1; position: absolute; width: 1000px; height: 500px; transform-origin: 50% 0; border-radius: var(--oa-r); overflow: hidden;
+  background: var(--oa-panel); color: var(--oa-ink); box-shadow: var(--oa-shadow); outline: 1px solid rgb(140 160 175 / 0.4);
+}
+html.dark .oa-board { outline-color: rgb(255 255 255 / 0.06); }
+.oa-cam { position: relative; width: 100%; height: 100%; transition: transform 0.9s var(--oa-ease); }
+.slidev-layout .oa-board h2 { margin: 0; padding: 0; border: 0; font-size: 26px !important; }
+/* board: false — 판 없이 바탕 위에 */
+.oa-board.bare { background: none; box-shadow: none; outline: 0; overflow: visible; }
+.oa-board.bare .oa-cam { display: flex; flex-direction: column; gap: 18px; }
+/* 영상 쪽(video): 영상 위라서 밝은 테마에서도 어두운 색. !important 는 테마의 바탕 그림 · 쪽 여백보다 이기려는 것 */
+.slidev-layout.oa-video { position: relative; padding: 0 !important; background: #000 !important; }
+.slidev-layout > .oa-full { position: absolute !important; inset: 0; border: 0 !important; border-radius: 0 !important; }
+.slidev-layout.oa-video > .oa-head-wrap { top: 0; height: 130px; padding-bottom: 20px; box-sizing: border-box; background: linear-gradient(180deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.62) 60%, transparent); }
+.slidev-layout.oa-video:has(> .oa-bar) > .oa-head-wrap { top: 60px; }
+.slidev-layout.oa-video > .oa-head-wrap .oa-head { color: #fff; }
+.oa-over { --z: 1; position: absolute; inset: 0; z-index: 6; }
+
+/* ── 배치 · 글자 클래스. 컴포넌트 안에서 같은 이름을 쓰는 요소는 뺀다 ── */
+.row:where(.slidev-layout *):where(:not(.ed-check *, .ed-dumbbell *, .ed-waffle *)) { display: flex; gap: 18px; }
+.row:where(.slidev-layout *):where(:not(.ed-check *, .ed-dumbbell *, .ed-waffle *)) > * { flex: 1; min-width: 0; }
+.col:where(.slidev-layout *):where(:not(.ed-cancannot *)) { display: flex; flex-direction: column; gap: 18px; }
+:is(.g2, .g3, .g4):where(.slidev-layout *):where(:not(.glow)) { display: grid; gap: 18px; flex: 1; min-height: 0; }
+.g2:where(.slidev-layout *) { grid-template-columns: repeat(2, 1fr); } .g3:where(.slidev-layout *) { grid-template-columns: repeat(3, 1fr); } .g4:where(.slidev-layout *) { grid-template-columns: repeat(4, 1fr); }
+.fill:where(.slidev-layout *):where(:not(.punch, .tile, .chip, .ed-bars-row *)) { flex: 1; min-height: 0; }
+.center:where(.slidev-layout *):where(:not(ol)) { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.pad:where(.slidev-layout *) { padding: 26px 30px; }
+/* 쪽에 바로 놓은 격자 · .fill 이 남은 높이를 채우게 한다 */
+.slidev-layout.default:has(> :is(.fill, .g2, .g3, .g4)) { display: flex; flex-direction: column; }
+:is(.grn, .g):where(.slidev-layout *):where(:not([class*="oa-"])) { color: var(--oa-grn); }
+.amb:where(.slidev-layout *):where(:not([class*="oa-"])) { color: var(--oa-amb); }
+.blu:where(.slidev-layout *):where(:not([class*="oa-"])) { color: var(--oa-blu); }
+:is(.red, .r):where(.slidev-layout *):where(:not([class*="oa-"])) { color: var(--oa-red); }
+.mute:where(.slidev-layout *) { color: var(--oa-mute); }
+.mono:where(.slidev-layout *) { font-family: var(--oa-mono); letter-spacing: 0; }
+.slidev-layout .sm:where(:not(.bars *, .stat-big *)) { font-size: 17px; }
+:is(.oa-board:not(.bare), .oa-win) .sm:where(:not(.bars *, .stat-big *)) { font-size: 14px; color: var(--oa-sub); }
+.slidev-layout .big:where(:not(.oa-stat, .grid-box, .kicker, .st-split *, svg *)) { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+/* 테마가 정하지 않은 글자 클래스의 기본값(특이도 0 이라 테마 값이 이긴다) */
+:where(.slidev-layout .kicker:not(.acc)) { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; color: var(--py); }
+:where(.slidev-layout .kicker:not(.acc).ai) { color: var(--ai); } :where(.slidev-layout .kicker:not(.acc).lab) { color: var(--ok); }
+:where(.slidev-layout .muted) { color: var(--muted); }
+:where(.slidev-layout .small) { font-size: 0.88em; }
+:where(.slidev-layout) .labels li > strong:first-child { color: var(--yellow); margin-right: 0.5em; }
+
+/* ── 클릭 등장(v-click): 그 단계에 살짝 튀어 오른다. 형광펜 · 빈칸은 자기 효과를 쓴다 ── */
+.slidev-layout .slidev-vclick-target:where(:not(.hl, .blank, svg *)) { transition: opacity 0.3s, transform 0.45s var(--oa-pop); }
+html.st-base:not(.no-anim) .slidev-layout .slidev-vclick-hidden:where(:not(.hl, .blank, svg *)) { transform: translateY(10px) scale(0.92); }
+:is(html.no-anim, .print-slide-container) .slidev-layout :is(.slidev-vclick-target, .oa-cam) { transition: none !important; }
+@media (prefers-reduced-motion: reduce), print { .slidev-layout :is(.slidev-vclick-target, .oa-cam) { transition: none !important; } }
+
+/* ── 형광펜 · 빈칸 ── */
+/* 형광펜(.hl, onair 는 꽉 찬 바탕 · lab 은 자기 띠 두께를 자기 css 에서 정한다): 글자 아래쪽 절반에 옅은 색 띠. 색은 .py(기본) .ai .ok .yellow .warn .danger, .ink 는 띠 대신 굵은 밑줄.
+   v-click 을 주면 숨김 대신 띠가 왼쪽에서 오른쪽으로 칠해진다 */
+:where(html:not(.st-round, .st-tint)) .hl {
+  --hl-c: var(--py);
+  --hl-h: 46%;
+  padding: 0 2px;
+  background: linear-gradient(color-mix(in srgb, var(--hl-c) 30%, transparent), color-mix(in srgb, var(--hl-c) 30%, transparent)) no-repeat 0 88% / 100% var(--hl-h);
+}
+:where(html:not(.st-round, .st-tint)) .hl.ai { --hl-c: var(--ai); }
+:where(html:not(.st-round, .st-tint)) .hl.ok { --hl-c: var(--ok); }
+:where(html:not(.st-round, .st-tint)) .hl.yellow { --hl-c: var(--yellow); }
+:where(html:not(.st-round, .st-tint)) .hl.warn { --hl-c: var(--warn); }
+:where(html:not(.st-round, .st-tint)) .hl.danger { --hl-c: var(--danger); }
+:where(html:not(.st-round)) .hl.ink {
+  --hl-h: 3px;
+  font-weight: 700;
+  padding-bottom: 1px;
+  background: linear-gradient(var(--heading), var(--heading)) no-repeat 0 100% / 100% var(--hl-h);
+}
+/* 애니메이션 끔(html.no-anim)이면 클릭 단계가 전부 보여야 하므로 숨김 모양을 적용하지 않는다 */
+:where(html:not(.st-round, .st-tint)) .hl.slidev-vclick-target { transition: background-size 0.45s var(--ease); }
+:where(html:not(.no-anim, .st-round, .st-tint)) .hl.slidev-vclick-hidden { opacity: 1 !important; background-size: 0% var(--hl-h); }
+/* 빈칸(.blank): 밑줄 친 답. v-click 을 주면 답이 나오기 전까지 data-ph 의 자리표시(○○)가 회색으로 보인다.
+   <span class="blank" data-ph="○○" v-click>제조</span> */
+:where(html.st-base) .blank {
+  --blank-c: var(--py);
+  display: inline-block;
+  position: relative;
+  min-width: 2.5em;
+  padding: 0 0.3em;
+  text-align: center;
+  border-bottom: 3px solid var(--blank-c);
+  color: var(--blank-c);
+  font-weight: 700;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+:where(html.st-base) .blank.ai { --blank-c: var(--ai); }
+:where(html.st-base) .blank.ok { --blank-c: var(--ok); }
+:where(html.st-base) .blank.danger { --blank-c: var(--danger); }
+:where(html.st-base:not(.no-anim)) .blank.slidev-vclick-hidden {
+  opacity: 1 !important;
+  color: transparent;
+  border-bottom-color: var(--line-2);
+}
+:where(html.st-base:not(.no-anim)) .blank.slidev-vclick-hidden::after {
+  content: attr(data-ph);
+  position: absolute;
+  left: 0; right: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ── 그림 채우기(.fill-img) ─────────────────────────────────
+   슬라이드 맨 아래 블록으로 두면 남은 세로 공간에 그림을 비율 그대로 최대한 크게 보여 준다(스크롤 없음).
+   여러 장은 .fill-in 안에 <figure> 로 나란히 두고, 그림은 .pic 으로 감싼다. */
+:where(html.st-base) .slidev-layout:has(> .fill-img) {
+  display: flex;
+  flex-direction: column;
+}
+:where(html.st-base) .slidev-layout > .fill-img {
+  flex: 1 1 0;
+  position: relative;
+  min-height: 200px;
+}
+:where(html.st-base) .fill-img > .fill-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 24px;
+}
+:where(html.st-base) .fill-in > * {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+:where(html.st-base) .fill-in .pic {
+  flex: 1 1 0;
+  position: relative;
+  min-height: 0;
+}
+:where(html.st-base) .fill-img > img, :where(html.st-base) .fill-in .pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center top;
+}
+:where(html.st-base) .fill-in .pic > img {
+  object-position: left top;
+}
+
+/* ── 만화 격자(.comic) ─────────────────────────────────────
+   .comic 안에 .panel(그림 한 장)을 차례로 두면 정사각 칸 3열 격자가 되고, 칸마다 왼쪽 위에 컷 번호(1, 2, 3 …)가 붙는다. */
+:where(html.st-base) .comic { display: grid; grid-template-columns: repeat(3, 12.4rem); justify-content: center; gap: 0.5rem; counter-reset: cut; }
+:where(html.st-base) .comic > .panel { position: relative; counter-increment: cut; }
+:where(html.st-base) .comic > .panel img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0; background: #fff; border: 2px solid var(--line-2); }
+:where(html.st-base) .comic > .panel::before { content: counter(cut); position: absolute; left: 0; top: 0; z-index: 1; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: #06101f; background: var(--ai); }
+
+/* ── 카드형(cards). jussam 계열(그림자 카드)과 lab(옅은 색 면)은 자기 css 를 쓴다 ───────────────────────────────────────
+   제목 아래의 <div> 칸들이 카드 격자가 된다. 열 수는 프런트매터 cols(기본 3, cards.vue 가 --cards-cols 로 넘긴다).
+   <div> 가 아닌 요소(불릿 · 문단 · 인용 · 표)와 컴포넌트(Callout · Output · Prompt · Grid · Stat) · 라벨(.kicker)은 전체 폭 한 줄로 놓인다 → 도입 문장이나 마무리 콜아웃을 카드 위아래에 둘 수 있다.
+   칸만 있는 슬라이드는 카드 행들이 남는 높이를 나눠 가져 슬라이드를 채우고, 전체 폭 요소가 섞이면 내용 높이대로 위에서부터 쌓는다(그 요소까지 늘어나지 않게).
+   칸 안 내용은 왼쪽 위부터. 칸은 직각 카드(1px 선 · 4px 윗선, 기본 파랑)이고 py | ai | ok 를 주면 윗선 색. Tile 컴포넌트를 두면 그 타일이 칸이 된다(카드 꾸밈은 붙지 않는다). */
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cards-cols, 3), minmax(0, 1fr));
+  grid-template-rows: max-content;
+  gap: var(--grid-gap);
+}
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards:has(> :not(h1, h2, h3, div)),
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards:has(> .callout, > .output, > .prompt, > .grid-box, > .stat, > .fill-img, > .kicker) {
+  align-content: start;
+}
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > :not(div),
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > :is(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker) {
+  grid-column: 1 / -1;
+}
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > :is(h1, h2, h3) { margin-bottom: 0.2rem; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > :is(p, ul, ol, blockquote, table) { margin: 0; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 칸이 내용보다 커도 내용은 왼쪽 위부터 */
+  padding: 1.2rem 1.4rem;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--py);
+  border-radius: var(--oa-r);
+}
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div.py { border-top: 4px solid var(--py); }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div.ai { border-top: 4px solid var(--ai); }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div.ok { border-top: 4px solid var(--ok); }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div > :first-child { margin-top: 0; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div > :last-child { margin-bottom: 0; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div h4 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem !important;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--heading);
+}
+/* 둥근 모양(onair): 윗선이 모서리를 따라 휘도록 안쪽 그림자로 */
+:where(html.st-round) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) { --c: var(--py); border-top: 1px solid var(--line); box-shadow: inset 0 4px 0 var(--c); }
+:where(html.st-round) .slidev-layout.cards > div.ai { --c: var(--ai); }
+:where(html.st-round) .slidev-layout.cards > div.ok { --c: var(--ok); }
+/* class: compact — 카드 안쪽 여백(1.2rem 1.4rem → 0.7rem 1.2rem)과 카드 제목 아래 간격을 줄여 한 화면에 더 담는다 */
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards.compact > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) { padding: 0.7rem 1.2rem; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards.compact > div h4 { margin-bottom: 0.3rem; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div p,
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div li { font-size: 0.95rem; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div li { line-height: 1.3; }
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div ul,
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div ol { margin: 0; padding-left: 0; }
+/* 칸 안 목록의 들여쓰기: 목록 패딩 없이 항목 여백만 글머리 폭(1em)으로 → 글머리는 카드 글의 왼쪽 끝에 맞고 글자는 바로 옆에서 시작 */
+:where(html:not(.st-jussam, .st-tint)) .slidev-layout.cards > div li { margin-left: 1em; padding-left: 0; }
+
+/* ── 웹진형(magazine) ─────────────────────────────────────
+   왼쪽(7)은 큰 제목 + 리드문(제목 다음 문단, 아래에 짧은 그라디언트 선) + 본문, 오른쪽(4)은 ::right:: 슬롯이 가장자리까지 닿는 칸.
+   두 칸 모두 세로 가운데. ::right:: 가 없으면(.no-side) 한 단. 칸 안 요소는 .stagger 로 차례로 떠오른다.
+   오른쪽 칸의 첫 요소가 그림이면 옅은 바탕(--mag-side) 띠가 되어 그림이 여백 없이 칸을 세로로 가득 채우고(object-fit: cover), 그 아래 문단은 설명 띠가 된다.
+   그림이 아니면(카드 · 콜아웃 · 타임라인) 바탕색 없이 본문과 같은 바탕에 놓인다. */
+:where(html.st-base) .slidev-layout.magazine {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  padding-right: 0;
+}
+:where(html.st-base) .slidev-layout.magazine.no-side {
+  grid-template-columns: minmax(0, 1fr);
+  padding-right: 2.6rem;
+}
+:where(html.st-base) .slidev-layout.magazine .mag-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-right: 2.6rem;
+}
+:where(html.st-base) .slidev-layout.magazine .mag-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin: calc(-1 * var(--mag-t, 2.2rem)) 0 calc(-1 * var(--mag-b, 2.2rem)); /* 레이아웃의 위아래 여백(--mag-t · --mag-b)을 넘어 가장자리까지 */
+  padding: 2.2rem 2.4rem;
+}
+/* 상단 바(60px)가 있으면 바 아래부터 채운다 */
+:where(html.st-base) .slidev-layout.magazine:has(> .oa-bar) .mag-side { margin-top: calc(60px - var(--bar-pad, 4.4rem)); }
+/* 오른쪽 칸을 그림으로 채우기: 첫 요소가 <img> 면 칸이 옅은 색 띠가 되고, 여백 없이 그림이 남은 높이를 모두 차지한다. 뒤따르는 문단(설명)은 아래 띠 */
+:where(html.st-base) .slidev-layout.magazine .mag-side:has(> img:first-child) {
+  padding: 0;
+  justify-content: flex-start;
+  background: var(--mag-side);
+  border-left: 1px solid var(--line);
+}
+:where(html.st-base) .slidev-layout.magazine .mag-side > img:first-child {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+}
+:where(html.st-base) .slidev-layout.magazine .mag-side:has(> img:first-child) > :not(img) {
+  margin: 0;
+  padding: 0.7rem 1.4rem;
+}
+:where(html.st-base) .slidev-layout.magazine .mag-main > :not(h1, h2, h3),
+:where(html.st-base) .slidev-layout.magazine .mag-side > * { margin-bottom: var(--block-gap, 1.1rem); }
+:where(html.st-base) .slidev-layout.magazine .mag-main > :last-child,
+:where(html.st-base) .slidev-layout.magazine .mag-side > :last-child { margin-bottom: 0; }
+:where(html.st-base) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) {
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: 0;
+  font-size: 2.5rem !important;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+:where(html.st-base) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p {
+  margin: 0 0 1.4rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+:where(html.st-base) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: var(--mag-line, 4px);
+  margin-top: 1.1rem;
+  background: linear-gradient(90deg, var(--g1), var(--mag-g2, var(--g2)));
+}
+
+/* ── 인포그래픽(infographic) ───────────────────────────────
+   제목은 위, 나머지는 연한 점 무늬 위에 가운데 정렬된 무대(세로 가운데는 default 와 같은 방식). Flow · Stat · Grid · 카드를 올려 놓는다. */
+:where(html.st-base) .slidev-layout.infographic {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+:where(html.st-base) .slidev-layout.infographic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--line-2) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 58%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 58%, #000 10%, transparent 75%);
+  opacity: 0.8;
+}
+:where(html.st-base) .slidev-layout.infographic > :is(h1, h2, h3):is(:first-child, .st-chrome + *) + *,
+:where(html.st-base) .slidev-layout.infographic > :is(:first-child, .st-chrome + *):not(h1, h2, h3, .st-chrome) {
+  margin-top: auto;
+}
+:where(html.st-base) .slidev-layout.infographic::after {
+  content: '';
+  margin-top: auto;
+}
+:where(html.st-base) .slidev-layout.infographic > :not(h1, h2, h3) { text-align: center; }
+:where(html.st-base) .slidev-layout.infographic:has(> .core:last-child)::after { margin-top: 0; }
+:where(html.st-base) .slidev-layout.infographic > .core { text-align: left; }
+
+/* ── 블록형(blocks): ### 칸마다 칸 · 위 굵은 선 · 강조색 가는 큰 번호, 열 단위로 위에서 아래로 채운다 ── */
+:where(html.st-base) .slidev-layout.blocks .blocks-grid { column-count: var(--blocks-cols, 2); column-gap: 1.6rem; margin-top: 0.3rem; counter-reset: block; }
+:where(html.st-base) .slidev-layout.blocks .block {
+  break-inside: avoid; display: flow-root; position: relative; min-width: 0; background: var(--paper);
+  border-top: 4px solid var(--blue); border-radius: var(--oa-r2); padding: 0.8rem 1rem 0.9rem 4rem; margin-bottom: 1.1rem; counter-increment: block;
+}
+:where(html.st-base) .slidev-layout.blocks .block::before {
+  content: counter(block, decimal-leading-zero); position: absolute; left: 1rem; top: 0.6rem;
+  font-size: 2.1rem; line-height: 1; font-weight: 200; letter-spacing: -0.04em; color: var(--gold);
+}
+:where(html.st-base) .slidev-layout.blocks .block > h3 { margin-top: 0; }
+:where(html.st-base) .slidev-layout.blocks .block > :last-child { margin-bottom: 0; }
+
+/* ── 무대(stage) · 무대 위 배치 클래스(.st-*). 캐릭터(Mascot) · 그림(Glyph · AgentLoop)은 mascot.css.
+   영상 해설 화면처럼 넓은 여백 위에 그림 하나와 큰 글 한 줄만 둔다. 조명 · 격자 색은 --stage-*(tokens.css) ── */
+/* ── 무대 바탕: 세로 조명 + 가운데 빛 + 가장자리로 사라지는 40px 격자 ── */
+:where(html.st-base) .slidev-layout.stage {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: 1.6rem;
+  padding: 4.2rem 4rem 3rem;
+  background: radial-gradient(ellipse 65% 55% at 50% 40%, var(--stage-glow), transparent 70%), linear-gradient(180deg, var(--stage-top), var(--stage-bottom));
+}
+.slidev-layout.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--stage-grid) 1px, transparent 1px), linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+/* 왼쪽 위 작은 쪽 제목(☰ 버튼 오른쪽). 번호(num)는 앞에 딱지로: 밝은 화면은 검은 딱지, 어두운 화면은 흰 딱지 */
+.slidev-layout.stage .stage-title {
+  position: absolute; top: 22px; left: 64px; display: flex; align-items: center; gap: 0.6em;
+  font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--heading);
+}
+.slidev-layout.stage .stage-title b { padding: 0.15em 0.55em; font-weight: 900; background: var(--heading); color: var(--bg); }
+.slidev-layout.stage .stage-mascot { position: absolute; right: 48px; bottom: 28px; }
+
+/* ── 무대 위 배치 ── */
+/* 가운데 한 덩어리(캐릭터 + 큰 글) */
+.slidev-layout .st-hero { display: flex; align-items: center; justify-content: center; gap: 3rem; }
+.slidev-layout .st-title { font-size: 4.6rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.045em; color: var(--heading); }
+.slidev-layout .st-title b { color: var(--ai); }
+.slidev-layout .st-sub { margin-top: 0.6rem; font-size: 1.9rem; font-weight: 700; color: var(--muted); }
+
+/* 두 쪽 나눔(카드 없이 가운데 세로선 하나). 칸마다 .who(작은 머리줄) · .big(큰 글), .ag 칸은 큰 글을 강조색으로 */
+.slidev-layout .st-split { display: grid; grid-template-columns: 1fr 1fr; }
+.slidev-layout .st-split > div { display: flex; flex-direction: column; gap: 1rem; padding: 0 2.6rem; }
+.slidev-layout .st-split > div + div { border-left: 3px solid var(--line); }
+.slidev-layout .st-split .who { display: flex; align-items: center; gap: 0.8rem; font-size: 1.7rem; font-weight: 800; color: var(--muted); }
+.slidev-layout .st-split .big { font-size: 3.4rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; color: var(--heading); }
+.slidev-layout .st-split .ag .big { color: var(--ai); }
+
+/* 작은 칩(파일 · 도구 이름처럼 화면 속 UI 조각) */
+.slidev-layout .st-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.slidev-layout .st-chip { padding: 0.3em 0.75em; font-size: 1.45rem; font-weight: 700; color: var(--text); background: var(--card); border: 2px solid var(--line); }
+/* 상단 바(60px) 아래로 */
+.slidev-layout.stage:has(> .oa-bar) { padding-top: 6.4rem; }
+.slidev-layout.stage:has(> .oa-bar) .stage-title { top: 80px; }
+.slidev-layout.stage > .oa-head { margin: 0; text-align: center; }
+
+/* ── 장소 개요(place): 왼쪽 소개와 승차권 모양 정보 띠, 오른쪽 기울어진 사진 한 장 ── */
+.slidev-layout.place { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 2.2rem; align-items: center; padding: 2.6rem 3.2rem 3.4rem 3.6rem; }
+.slidev-layout.place:not(:has(> .pl-photo)) { grid-template-columns: minmax(0, 1fr); }
+.slidev-layout.place:has(> .oa-bar) { padding-top: 5rem; }
+.slidev-layout .pl-main { min-width: 0; }
+.slidev-layout .pl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.slidev-layout .pl-no {
+  display: grid; place-items: center; width: 3.3rem; height: 3.3rem; margin-right: 0.3rem; font-size: 1.55rem; font-weight: 800; line-height: 1;
+  color: var(--cx-ink); background: linear-gradient(135deg, var(--g1), var(--g2)); border-radius: var(--oa-r2); transform: rotate(-6deg);
+}
+.slidev-layout .pl-tag { padding: 0.22rem 0.8rem; font-size: 0.8rem; font-weight: 700; line-height: 1.4; color: var(--cx-ink); background: var(--py); border-radius: var(--oa-r2); }
+.slidev-layout .pl-tag.soft { color: var(--heading); background: var(--surface-2); }
+.slidev-layout .pl-tag.late { color: #3b2a00; background: #ffd66b; }
+.slidev-layout .pl-head :is(h1, h2) { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 2.9rem !important; line-height: 1.15; letter-spacing: -0.01em; }
+.slidev-layout .pl-head p { margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--fg-2); }
+/* 승차권: 칸 사이 점선, 양옆 반달 홈 */
+.slidev-layout .pl-ticket { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin: 1.5rem 0 1.1rem; background: var(--card-bg); border: 1px solid var(--line-2); border-radius: var(--oa-r); }
+.slidev-layout .pl-ticket::before, .slidev-layout .pl-ticket::after { content: ''; position: absolute; top: 50%; box-sizing: border-box; width: 22px; height: 22px; margin-top: -11px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 50%; }
+.slidev-layout .pl-ticket::before { left: -11px; }
+.slidev-layout .pl-ticket::after { right: -11px; }
+.slidev-layout .pl-cell { --tc: var(--heading); min-width: 0; padding: 0.95rem 0.7rem 1rem 0.95rem; }
+.slidev-layout .pl-cell + .pl-cell { border-left: 2px dashed var(--line-2); }
+.slidev-layout .pl-cell.ok { --tc: var(--ok); }
+.slidev-layout .pl-cell.warn { --tc: var(--warn); }
+.slidev-layout .pl-cell.danger { --tc: var(--danger); }
+.slidev-layout .pl-cell.py { --tc: var(--py); }
+.slidev-layout .pl-cell.ai { --tc: var(--ai); }
+.slidev-layout .pl-cell .k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; color: var(--fg-3); }
+.slidev-layout .pl-cell .v { margin-top: 0.2rem; font-size: 1.14rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; color: var(--tc); }
+.slidev-layout .pl-cell .s { margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.45; color: var(--fg-2); }
+.slidev-layout .pl-foot { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.78rem; color: var(--fg-2); }
+.slidev-layout .pl-foot b { margin-right: 0.4em; padding: 0.05em 0.5em; font-size: 0.68rem; color: var(--heading); background: var(--surface-2); }
+/* 사진: 테이프로 붙인 기울어진 인화지 */
+.slidev-layout .pl-photo { position: relative; margin: 0; padding: 14px 14px 12px; background: var(--card-bg); border: 1px solid var(--line-2); border-radius: var(--oa-r2); transform: rotate(2.6deg); }
+.slidev-layout .pl-photo img { display: block; width: 100%; height: 400px; object-fit: cover; }
+.slidev-layout .pl-photo figcaption { padding-top: 0.55rem; font-size: 0.74rem; line-height: 1.4; text-align: center; color: var(--fg-2); }
+.slidev-layout .pl-photo .tape { position: absolute; left: 50%; top: -15px; width: 120px; height: 30px; margin-left: -60px; background: color-mix(in srgb, var(--py) 45%, transparent); transform: rotate(-4deg); }
+
+/* ── 사진 모음(photos): 벽에 붙인 사진 ── */
+.slidev-layout.photos { display: flex; flex-direction: column; padding-bottom: 3.2rem; }
+.slidev-layout.photos > :is(h1, h2, h3) { margin-bottom: 1rem; }
+.slidev-layout .ph-wall { flex: 1 1 0; min-height: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.slidev-layout .ph-wall.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slidev-layout .ph-wall.n5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.slidev-layout .ph-wall.n5 > :first-child { grid-column: span 2; grid-row: span 2; }
+.slidev-layout .ph-wall.n3 { grid-template-rows: minmax(0, 1fr); }
+.slidev-layout .ph-wall figure { position: relative; margin: 0; min-height: 0; padding: 7px; background: var(--card-bg); border: 1px solid var(--line-2); border-radius: var(--oa-r2); }
+.slidev-layout .ph-wall figure.t0 { transform: rotate(-0.9deg); }
+.slidev-layout .ph-wall figure.t1 { transform: rotate(0.7deg); }
+.slidev-layout .ph-wall figure.t2 { transform: rotate(-0.4deg); }
+.slidev-layout .ph-wall figure.t3 { transform: rotate(1deg); }
+.slidev-layout .ph-wall img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; box-shadow: none; }
+.slidev-layout .ph-wall figcaption { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 0.18rem 0.7rem; font-size: 0.72rem; line-height: 1.45; color: var(--text); background: var(--card-bg); }

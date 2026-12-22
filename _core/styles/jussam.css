@@ -209,6 +209,7 @@ html.st-jussam .slidev-page {
    표지·간지는 자체 배치, 카드형(cards)은 격자 gap 이 간격이므로 제외한다. */
 html.st-jussam {
   --block-gap: 1.1rem;
+  --mag-line: 2px;   /* 웹진형 리드문 아래 선(pages.css) */
 }
 /* 블록 간격 줄이기: 슬라이드(프런트매터 class: tight) · Grid 칸 · 카드 등 어느 요소에 주어도 그 안쪽의 블록 간격이 바뀐다(변수가 상속된다).
    tight 는 촘촘하게(0.35rem), flush 는 0. 카드형(cards)의 카드 사이는 격자 gap 이라 영향이 없다. 개별 요소의 여백은 Slidev 내장 UnoCSS 유틸리티(mb-0 · mt-2 · p-0 …)로 준다. */
@@ -234,9 +235,6 @@ html.st-jussam {
 :where(html.st-jussam) .slidev-layout ul:not([class]) ul:not([class]) > li::before { width: 3px; height: 3px; border-radius: 50%; top: 0.75em; }
 :where(html.st-jussam) .slidev-layout ol:not([class]) > li { color: var(--fg-2); line-height: 1.6; font-size: 0.9rem; }
 :where(html.st-jussam) .slidev-layout li::marker { font-family: var(--mono); font-size: 0.65rem; color: var(--g2); }
-/* 목록 머리말(.labels): 항목 맨 앞의 굵은 글(**언제** · **핵심 문장** …)을 노랑으로 칠하고 내용과 반 글자 띄운다.
-   슬라이드(프런트매터 class: labels) · 카드 · Grid 칸 등 감싸는 요소에 준다. */
-:where(html.st-jussam) .labels li > strong:first-child { color: var(--yellow); margin-right: 0.5em; }
 /* 목록 항목 사이 여백 0.3rem. 번호 목록 컴포넌트(Steps · Flow · Timeline)는 자체 간격을 쓰므로 제외한다 */
 :where(html.st-jussam) .slidev-layout :is(ul, ol:not(.steps, .flow, .timeline)) > li + li { margin-top: 0.3rem; }
 :where(html.st-jussam) .slidev-layout :is(.cards > div, .card) :is(ul, ol) > li + li { margin-top: 0.3rem; }
@@ -593,7 +591,7 @@ html.no-anim .slidev-layout:is(.cover, .section) *, html.no-anim .slidev-layout:
 }
 :where(html.st-jussam) .slidev-layout.cards > :is(h1, h2, h3) { margin-bottom: 0.2rem; }
 :where(html.st-jussam) .slidev-layout.cards > :is(p, ul, ol, blockquote, table) { margin: 0; }
-:where(html.st-jussam) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) {
+:where(html.st-jussam) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -615,7 +613,7 @@ html.no-anim .slidev-layout:is(.cover, .section) *, html.no-anim .slidev-layout:
   color: var(--heading);
 }
 /* class: compact — 카드 안쪽 여백(1.2rem 1.4rem → 0.7rem 1.2rem)과 카드 제목 아래 간격을 줄여 한 화면에 더 담는다 */
-:where(html.st-jussam) .slidev-layout.cards.compact > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) { padding: 0.7rem 1.2rem; }
+:where(html.st-jussam) .slidev-layout.cards.compact > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) { padding: 0.7rem 1.2rem; }
 :where(html.st-jussam) .slidev-layout.cards.compact > div h4 { margin-bottom: 0.3rem; }
 :where(html.st-jussam) .slidev-layout.cards > div p,
 :where(html.st-jussam) .slidev-layout.cards > div li { font-size: 0.95rem; }
@@ -628,112 +626,6 @@ html.no-anim .slidev-layout:is(.cover, .section) *, html.no-anim .slidev-layout:
 :where(html.st-jussam) .slidev-layout .card:where(:not(:has(> .d))) li { margin-left: 1em; padding-left: 0; }
 :where(html.st-jussam) .slidev-layout .card:where(:not(:has(> .d))) :is(ul, ol) { padding-left: 0; }
 
-/* ── 웹진형(magazine) ─────────────────────────────────────
-   왼쪽(7)은 큰 제목 + 리드문(제목 다음 문단, 아래에 짧은 그라디언트 선) + 본문, 오른쪽(4)은 ::right:: 슬롯이 가장자리까지 닿는 칸.
-   두 칸 모두 세로 가운데. ::right:: 가 없으면(.no-side) 한 단. 칸 안 요소는 .stagger 로 차례로 떠오른다.
-   오른쪽 칸의 첫 요소가 그림이면 옅은 바탕(--mag-side) 띠가 되어 그림이 여백 없이 칸을 세로로 가득 채우고(object-fit: cover), 그 아래 문단은 설명 띠가 된다.
-   그림이 아니면(카드 · 콜아웃 · 타임라인) 바탕색 없이 본문과 같은 바탕에 놓인다. */
-:where(html.st-jussam) .slidev-layout.magazine {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  padding-right: 0;
-}
-:where(html.st-jussam) .slidev-layout.magazine.no-side {
-  grid-template-columns: minmax(0, 1fr);
-  padding-right: 2.6rem;
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding-right: 2.6rem;
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  margin: -2.2rem 0; /* 레이아웃의 위아래 여백을 넘어 가장자리까지 */
-  padding: 2.2rem 2.4rem;
-}
-/* 오른쪽 칸을 그림으로 채우기: 첫 요소가 <img> 면 칸이 옅은 파란 띠가 되고, 여백 없이 그림이 남은 높이를 모두 차지한다. 뒤따르는 문단(설명)은 아래 띠 */
-:where(html.st-jussam) .slidev-layout.magazine .mag-side:has(> img:first-child) {
-  padding: 0;
-  justify-content: flex-start;
-  background: var(--mag-side);
-  border-left: 1px solid var(--line);
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-side > img:first-child {
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  object-fit: cover;
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-side:has(> img:first-child) > :not(img) {
-  margin: 0;
-  padding: 0.7rem 1.4rem;
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-main > :not(h1, h2, h3),
-:where(html.st-jussam) .slidev-layout.magazine .mag-side > * { margin-bottom: var(--block-gap); }
-:where(html.st-jussam) .slidev-layout.magazine .mag-main > :last-child,
-:where(html.st-jussam) .slidev-layout.magazine .mag-side > :last-child { margin-bottom: 0; }
-:where(html.st-jussam) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) {
-  margin: 0 0 0.8rem;
-  padding: 0;
-  border: 0;
-  font-size: 2.5rem !important;
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--heading);
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p {
-  margin: 0 0 1.4rem;
-  font-size: 1.3rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-:where(html.st-jussam) .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p::after {
-  content: '';
-  display: block;
-  width: 3.5rem;
-  height: 2px;
-  margin-top: 1.1rem;
-  background: linear-gradient(90deg, var(--g1), var(--g2));
-}
-
-/* ── 인포그래픽(infographic) ───────────────────────────────
-   제목은 위, 나머지는 연한 점 무늬 위에 가운데 정렬된 무대(세로 가운데는 default 와 같은 방식). Flow · Stat · Grid · 카드를 올려 놓는다. */
-:where(html.st-jussam) .slidev-layout.infographic {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-}
-:where(html.st-jussam) .slidev-layout.infographic::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(var(--line-2) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 58%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 65% 60% at 50% 58%, #000 10%, transparent 75%);
-  opacity: 0.8;
-}
-:where(html.st-jussam) .slidev-layout.infographic > :is(h1, h2, h3):first-child + *,
-:where(html.st-jussam) .slidev-layout.infographic > :first-child:not(h1, h2, h3) {
-  margin-top: auto;
-}
-:where(html.st-jussam) .slidev-layout.infographic::after {
-  content: '';
-  margin-top: auto;
-}
-:where(html.st-jussam) .slidev-layout.infographic > :not(h1, h2, h3) { text-align: center; }
 
 /* 표지 제목은 background-clip:text 그라디언트 글자인데, 일부 Chromium 은 PDF·PNG(slidev export) 렌더에서 글자 모양으로 잘리지 않고 요소 상자에 통째로 칠해(검은 박스) 글자를 가린다.
    export 는 /export 라우트를 화면 미디어로 찍어 @media print 가 먹지 않으므로(사이드바도 isExport 로 숨긴다), export 전용 래퍼 .print-slide-container 로 스코프해 그라디언트를 끄고 단색 글자로 되돌린다. 라이브 화면·HTML 빌드(.print-slide-container 없음)는 그대로 그라디언트. */
@@ -856,58 +748,7 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
   line-height: 1.3;
 }
 
-/* ── 그림 채우기(.fill-img) ─────────────────────────────────
-   슬라이드 맨 아래 블록으로 두면 남은 세로 공간에 그림을 비율 그대로 최대한 크게 보여 준다(스크롤 없음).
-   여러 장은 .fill-in 안에 <figure> 로 나란히 두고, 그림은 .pic 으로 감싼다. */
-:where(html.st-jussam) .slidev-layout:has(> .fill-img) {
-  display: flex;
-  flex-direction: column;
-}
-:where(html.st-jussam) .slidev-layout > .fill-img {
-  flex: 1 1 0;
-  position: relative;
-  min-height: 200px;
-}
-:where(html.st-jussam) .fill-img > .fill-in {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  gap: 24px;
-}
-:where(html.st-jussam) .fill-in > * {
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-:where(html.st-jussam) .fill-in .pic {
-  flex: 1 1 0;
-  position: relative;
-  min-height: 0;
-}
-:where(html.st-jussam) .fill-img > img, :where(html.st-jussam) .fill-in .pic > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  margin: 0;
-  object-fit: contain;
-  object-position: center top;
-}
-:where(html.st-jussam) .fill-in .pic > img {
-  object-position: left top;
-}
-
-/* ── 만화 격자(.comic) ─────────────────────────────────────
-   .comic 안에 .panel(그림 한 장)을 차례로 두면 정사각 칸 3열 격자가 되고, 칸마다 왼쪽 위에 컷 번호(1, 2, 3 …)가 붙는다. */
-:where(html.st-jussam) .comic { display: grid; grid-template-columns: repeat(3, 12.4rem); justify-content: center; gap: 0.5rem; counter-reset: cut; }
-:where(html.st-jussam) .comic > .panel { position: relative; counter-increment: cut; }
-:where(html.st-jussam) .comic > .panel img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0; background: #fff; border: 2px solid var(--line-2); }
-:where(html.st-jussam) .comic > .panel::before { content: counter(cut); position: absolute; left: 0; top: 0; z-index: 1; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: #06101f; background: var(--ai); }
-
-/* ── 인용 · 핵심 한 줄 · 형광펜 · 빈칸 ──────────────────────
+/* ── 인용 · 핵심 한 줄 ──────────────────────
    인용(> 문단)은 왼쪽에 파트 색 세로선을 둔 카드 바탕 상자 */
 :where(html.st-jussam) .slidev-layout blockquote {
   margin: 0.6rem 0;
@@ -921,7 +762,7 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
   line-height: 1.6;
 }
 :where(html.st-jussam) .slidev-layout blockquote p { margin: 0; font-size: 0.9rem; }
-/* 핵심 한 줄(Core): 슬라이드의 마지막 블록이면 남은 높이를 건너뛰어 맨 아래에 붙는다(레이아웃을 세로 flex 로 바꾼다). 인포그래픽은 무대를 가운데 두는 ::after 여백을 끈다 */
+/* 핵심 한 줄(Core): 슬라이드의 마지막 블록이면 남은 높이를 건너뛰어 맨 아래에 붙는다(레이아웃을 세로 flex 로 바꾼다). */
 :where(html.st-jussam) .slidev-layout:not(.cover):not(.section):not(.cards):has(> .core:last-child) {
   display: flex;
   flex-direction: column;
@@ -929,59 +770,6 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
 :where(html.st-jussam) .slidev-layout:not(.cover):not(.section):not(.cards) > .core:last-child {
   margin-top: auto;
   margin-bottom: 0;
-}
-:where(html.st-jussam) .slidev-layout.infographic:has(> .core:last-child)::after { margin-top: 0; }
-:where(html.st-jussam) .slidev-layout.infographic > .core { text-align: left; }
-/* 형광펜(.hl): 글자 아래쪽 절반에 옅은 색 띠. 색은 .py(기본) .ai .ok .yellow .warn .danger, .ink 는 띠 대신 굵은 밑줄.
-   v-click 을 주면 숨김 대신 띠가 왼쪽에서 오른쪽으로 칠해진다 */
-:where(html.st-jussam) .hl {
-  --hl-c: var(--py);
-  --hl-h: 46%;
-  padding: 0 2px;
-  background: linear-gradient(color-mix(in srgb, var(--hl-c) 30%, transparent), color-mix(in srgb, var(--hl-c) 30%, transparent)) no-repeat 0 88% / 100% var(--hl-h);
-}
-:where(html.st-jussam) .hl.ai { --hl-c: var(--ai); }
-:where(html.st-jussam) .hl.ok { --hl-c: var(--ok); }
-:where(html.st-jussam) .hl.yellow { --hl-c: var(--yellow); }
-:where(html.st-jussam) .hl.warn { --hl-c: var(--warn); }
-:where(html.st-jussam) .hl.danger { --hl-c: var(--danger); }
-:where(html.st-jussam) .hl.ink {
-  --hl-h: 3px;
-  font-weight: 700;
-  padding-bottom: 1px;
-  background: linear-gradient(var(--heading), var(--heading)) no-repeat 0 100% / 100% var(--hl-h);
-}
-/* 애니메이션 끔(html.no-anim)이면 클릭 단계가 전부 보여야 하므로 숨김 모양을 적용하지 않는다 */
-:where(html.st-jussam) .hl.slidev-vclick-target { transition: background-size 0.45s var(--ease); }
-:where(html.st-jussam:not(.no-anim)) .hl.slidev-vclick-hidden { opacity: 1 !important; background-size: 0% var(--hl-h); }
-/* 빈칸(.blank): 밑줄 친 답. v-click 을 주면 답이 나오기 전까지 data-ph 의 자리표시(○○)가 회색으로 보인다.
-   <span class="blank" data-ph="○○" v-click>제조</span> */
-:where(html.st-jussam) .blank {
-  --blank-c: var(--py);
-  display: inline-block;
-  position: relative;
-  min-width: 2.5em;
-  padding: 0 0.3em;
-  text-align: center;
-  border-bottom: 3px solid var(--blank-c);
-  color: var(--blank-c);
-  font-weight: 700;
-  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-:where(html.st-jussam) .blank.ai { --blank-c: var(--ai); }
-:where(html.st-jussam) .blank.ok { --blank-c: var(--ok); }
-:where(html.st-jussam) .blank.danger { --blank-c: var(--danger); }
-:where(html.st-jussam:not(.no-anim)) .blank.slidev-vclick-hidden {
-  opacity: 1 !important;
-  color: transparent;
-  border-bottom-color: var(--line-2);
-}
-:where(html.st-jussam:not(.no-anim)) .blank.slidev-vclick-hidden::after {
-  content: attr(data-ph);
-  position: absolute;
-  left: 0; right: 0;
-  color: var(--muted);
-  font-weight: 400;
 }
 
 /* ── 글자 클래스 ── talk 컴포넌트 규칙과 컴포넌트가 쓰는 글자 클래스(.title-sub · .lead · .body-s · .note · .grad · .gp · .u)는 talk.css(모든 테마가 불러옴).
@@ -1001,7 +789,7 @@ html.no-anim .slidev-page, html.no-anim [class*="-enter-active"], html.no-anim [
 
 /* ── 기본 컴포넌트(Callout · Prompt · Output · Tile · Stat · Core · YoutubeCard)도 jussam 계열에서는 둥근 상자 ── */
 :where(html.st-jussam) .slidev-layout :is(.callout, .tile, .stat, .yt-thumb) { border-radius: var(--radius); }
-:where(html.st-jussam) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) { border-radius: var(--radius); }
+:where(html.st-jussam) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) { border-radius: var(--radius); }
 
 /* ── 인쇄·PDF 내보내기: 그라디언트 글자는 단색으로 (일부 Chromium 이 글자 대신 상자를 칠한다) ── */
 :where(html.st-jussam) .print-slide-container :is(.grad, .gp, .slidev-layout.section h1, .slidev-layout :is(h1, h2, h3) strong) {

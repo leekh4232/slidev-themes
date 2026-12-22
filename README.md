@@ -24,9 +24,9 @@
 | `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://slidev-themes.hossam.kr/editorial.html) |
 | `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://slidev-themes.hossam.kr/onair.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 레이아웃 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
-| `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 장소(place) · 사진(photos) 레이아웃 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
+| `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 엽서 모양 장소 · 사진 쪽 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
 
-각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 73종을 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 컴포넌트든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://slidev-themes.hossam.kr/components.html)를 엽니다.
+각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 73종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://slidev-themes.hossam.kr/components.html)를 엽니다.
 
 `hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://slidev-themes.hossam.kr/hossam.html)에 있습니다.
 
@@ -68,7 +68,7 @@ onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossa
 
 ![onair 흐름도](docs/img/onair-flow-4.jpg)
 
-`noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos) 레이아웃이 더 있습니다. 두 테마 모두 jussam과 같은 레이아웃과 컴포넌트를 써서 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
+`noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos)을 엽서처럼 꾸밉니다. 두 테마 모두 jussam과 같은 레이아웃과 컴포넌트를 써서 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
 
 ![noel 표지](docs/img/noel-cover.jpg)
 ![mitten 장소 소개](docs/img/mitten-place.jpg)
@@ -111,14 +111,14 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 73종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cards · infographic · magazine · default) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
-hossam/     강의 테마. layouts/(cover · section · default · cards · magazine · infographic · stage · video) · components/(Host, 나머지는 _core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css) · deck.ts · global-top.vue · package.json
-lab/        실습 테마. layouts/(cover · section · default · cards) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
-jussam/     발표 테마. layouts/(cover · section · default · cards · magazine · infographic) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
-editorial/  보고서 발표 테마. layouts/(cover · section · default · blocks) · components/(_core 다시 내보내기) · styles/
-onair/      영상 녹화용 테마. layouts/(cover · section · default · video) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 73종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
+hossam/     강의 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css 무대 색) · deck.ts · global-top.vue · package.json
+lab/        실습 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
+jussam/     발표 테마. layouts/(_core 다시 내보내기) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
+editorial/  보고서 발표 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/
+onair/      영상 녹화용 테마. layouts/(cover · section · default, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
-mitten/     겨울 테마(jussam 바탕). layouts/ 에 place · photos 추가
+mitten/     겨울 테마(jussam 계열). styles/(shared.css · mitten-skin.css)
 docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 컴포넌트 갤러리(components.html) · 화면(img/) · 예제 덱(examples/)
 tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(docs/components.html)와 그 그림을 만든다
 ```

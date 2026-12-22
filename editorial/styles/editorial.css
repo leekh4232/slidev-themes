@@ -55,6 +55,7 @@ html.editorial.dark {
   --slidev-theme-primary: #8fb0e6;
 }
 
+html.editorial { --mag-t: 3.3rem; --mag-b: 2.8rem; }   /* 쪽 위아래 여백. 웹진형 오른쪽 칸이 가장자리까지 닿는 데 쓴다(pages.css) */
 html.editorial { word-break: keep-all; overflow-wrap: anywhere; }
 html.editorial, :where(html.editorial) body, :where(html.editorial) #app { background: var(--bg) !important; }
 
@@ -75,7 +76,7 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
   position: relative;
 }
 /* 왼쪽 끝 연세블루 띠 + 금색 짧은 마디 */
-:where(html.editorial) .slidev-layout:is(.default, .blocks)::before {
+:where(html.editorial) .slidev-layout:is(.default, .blocks, .cards, .magazine, .photos)::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.45rem;
   background: linear-gradient(var(--gold), var(--gold)) 0 3.1rem / 100% 2.4rem no-repeat, var(--blue);
 }
@@ -87,6 +88,8 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
   display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; overflow: hidden;
 }
 :where(html.editorial) .running-head::before { content: ""; flex: none; width: 1.4rem; height: 2px; background: var(--gold); }
+/* 표지 · 간지 · 영상 · 무대는 색면이 쪽 전체라 두지 않는다 */
+:where(html.editorial) .slidev-layout:is(.cover, .section, .oa-video, .stage) > :is(.running-head, .foot-rule) { display: none; }
 :where(html.editorial) .foot-rule { position: absolute; left: 4.2rem; right: 3.6rem; bottom: 1.6rem; border-top: 1px solid var(--line); }
 
 :where(html.editorial) .slidev-layout :is(h1, h2, h3, h4) { color: var(--heading); letter-spacing: -0.025em; }
@@ -130,19 +133,6 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
 :where(html.editorial) .slidev-layout tbody td:first-child { color: var(--blue-2); font-weight: 800; white-space: nowrap; }
 :where(html.editorial) .slidev-layout tbody tr:last-child td { border-bottom: 2px solid var(--blue); }
 
-/* ---------- 블록형: ### 칸마다 흰 칸 · 위 연세블루 굵은 선 · 금색 가는 큰 번호, 열 단위로 위에서 아래로 채운다 ---------- */
-:where(html.editorial) .slidev-layout.blocks .blocks-grid { column-count: var(--blocks-cols, 2); column-gap: 1.6rem; margin-top: 0.3rem; counter-reset: block; }
-:where(html.editorial) .slidev-layout.blocks .block {
-  break-inside: avoid; display: flow-root; position: relative; min-width: 0; background: var(--paper);
-  border-top: 4px solid var(--blue); padding: 0.8rem 1rem 0.9rem 4rem; margin-bottom: 1.1rem; counter-increment: block;
-}
-:where(html.editorial) .slidev-layout.blocks .block::before {
-  content: counter(block, decimal-leading-zero); position: absolute; left: 1rem; top: 0.6rem;
-  font-size: 2.1rem; line-height: 1; font-weight: 200; letter-spacing: -0.04em; color: var(--gold);
-}
-:where(html.editorial) .slidev-layout.blocks .block > h3 { margin-top: 0; }
-:where(html.editorial) .slidev-layout.blocks .block > :last-child { margin-bottom: 0; }
-
 /* 두 칸 나란히(마크다운에서 <div class="ed-row"> 로 감싼다) */
 :where(html.editorial) .ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 :where(html.editorial) .ed-caption { margin-top: 0.9rem; padding-left: 0.9rem; border-left: 3px solid var(--gold); font-weight: 700; color: var(--heading); }
@@ -167,6 +157,13 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
 :where(html.editorial) .slidev-layout.cover .cover-side { position: relative; overflow: hidden; background: var(--bg); }
 /* 상단 바(60px)가 있으면 색면을 바 바로 아래부터 채운다 */
 :where(html.editorial) .slidev-layout.cover:has(> .oa-bar) { padding-top: 60px; }
+/* 진행자 · 로봇(pages.css)은 색면 옆 칸에 둔다. host: left 면 두 칸의 좌우를 바꾸고, 로봇이 색면 위에 서면 제목이 비켜난다 */
+html.editorial .slidev-layout.cover:has(> :is(.oa-side, .oa-corner)) { padding-left: 0 !important; padding-right: 0 !important; }
+:where(html.editorial) .slidev-layout.cover:has(> .oa-side.left) { grid-template-columns: 38% 62%; }
+:where(html.editorial) .slidev-layout.cover:has(> .oa-side.left) .cover-side { order: -1; }
+:where(html.editorial) .slidev-layout.cover:has(> .oa-corner:not(.right)) .cover-panel { padding-left: 204px; }
+:where(html.editorial) .slidev-layout.cover:has(> .oa-corner.right) .cover-panel { padding-right: 204px; }
+html.editorial .slidev-layout.cover:has(.cover-meta > *) > .oa-side { bottom: 120px; }
 /* 오른쪽 장식: 겹친 직각 사각형 격자 */
 :where(html.editorial) .slidev-layout.cover .cover-rings > span { position: absolute; border: 1px solid var(--blue); }
 :where(html.editorial) .slidev-layout.cover .cover-rings > span:nth-child(1) { left: 3rem; top: 5rem; width: 12rem; height: 12rem; background: var(--blue-soft); border: none; }
@@ -183,6 +180,7 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
 :where(html.editorial) .slidev-layout.section { display: flex; align-items: center; gap: 2.6rem; padding: 0 5rem; background: var(--blue); color: #fff; }
 :where(html.editorial) .slidev-layout.section .section-no { font-size: 7rem; line-height: 1; font-weight: 200; letter-spacing: -0.05em; color: var(--gold); }
 :where(html.editorial) .slidev-layout.section :is(h1, h2) { color: #fff; font-size: 2.6rem; font-weight: 800; margin: 0; }
+:where(html.editorial) .slidev-layout.section .cover-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; margin-bottom: 0.9rem; color: var(--gold); }
 :where(html.editorial) .slidev-layout.section .section-body p { color: rgba(255, 255, 255, 0.75); margin-top: 0.7rem; }
 
 /* 애니메이션 끔(사이드바 버튼 · a 키) */
