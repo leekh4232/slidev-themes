@@ -235,8 +235,8 @@ cols: 3
 ]" :cols="2" /&gt;</code></pre>
 <figure><img src="img/editorial-vargrid.jpg" alt="VarGrid" loading="lazy"><figcaption>VarGrid</figcaption></figure>
 <h3 id="c-hypo">Hypo — 가설 비교표</h3>
-<p>가설마다 한 줄로, 왼쪽 연세블루 이름 칸(금색 번호 · 이름 · <code>tag</code>), 가운데 "차이가 없다" 칸(흰 바탕 · 회색 글), 오른쪽 "차이가 있다" 칸(옅은 파랑 바탕)을 놓는다. <code>note</code>는 오른쪽 칸 아래 금색 한 줄. 가설이 4개 이하일 때 알맞다.</p>
-<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>{ label, tag, h0, h1, note }</code> 배열</td><td>필수</td></tr><tr><td><code>h0Label</code> · <code>h1Label</code></td><td>두 열의 머리말</td><td><code>차이가 없다</code> · <code>차이가 있다</code></td></tr></tbody></table>
+<p>가설마다 한 줄로, 왼쪽 연세블루 이름 칸(금색 번호 · 이름 · <code>tag</code>), 가운데 "차이 없음" 칸(흰 바탕 · 회색 글), 오른쪽 "차이 있음" 칸(옅은 파랑 바탕)을 놓는다. <code>note</code>는 오른쪽 칸 아래 금색 한 줄. 가설이 4개 이하일 때 알맞다.</p>
+<table><thead><tr><th>프롭</th><th>뜻</th><th>기본</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>{ label, tag, h0, h1, note }</code> 배열</td><td>필수</td></tr><tr><td><code>h0Label</code> · <code>h1Label</code></td><td>두 열의 머리말</td><td><code>차이 없음</code> · <code>차이 있음</code></td></tr></tbody></table>
 <pre><code class="language-md">&lt;Hypo :items="[
   {label:'월평균 기온', tag:'Q1', h0:'다른 조건이 같으면, 기온이 높은 달이라도 대여 건수는 같다.', h1:'다른 조건이 같아도, 기온에 따라 대여 건수가 다르다.'},
   {label:'생활인구', tag:'Q2', h0:'…', h1:'…', note:'팀이 판단을 미룬 Q2를 숫자로 가립니다.'}

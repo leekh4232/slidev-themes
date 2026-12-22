@@ -23,11 +23,11 @@ const tint = useTint()
 // 묶음(preset): 아이콘 · 머리말 · 색 이름 · 바탕. bg 가 없으면 색을 옅게 깐다.
 const PRESETS: Record<string, { icon: string; title: string; color: string; bg?: string }> = {
   eli5:   { icon: '💡', title: '풀이',          color: 'yellow' },
-  real:   { icon: '🧭', title: '현업에서는',     color: 'py' },
-  tip:    { icon: '✅', title: '막히면',         color: 'ok' },
+  real:   { icon: '🧭', title: '현업 사례',      color: 'py' },
+  tip:    { icon: '✅', title: '막힐 때의 해결법', color: 'ok' },
   warn:   { icon: '⚠️', title: '주의',           color: 'warn',   bg: 'var(--surface)' },
   danger: { icon: '⛔', title: 'AI에게 주면 안 되는 것', color: 'danger' },
-  ai:     { icon: '🤖', title: 'AI와 함께',      color: 'ai' },
+  ai:     { icon: '🤖', title: 'AI 활용',        color: 'ai' },
   prompt: { icon: '📋', title: '프롬프트 실습',  color: 'ai' },
   output: { icon: '',   title: '출력',           color: 'ok',     bg: '#0f1830' },
   plain:  { icon: '',   title: '',               color: 'py',     bg: 'var(--card)' },
