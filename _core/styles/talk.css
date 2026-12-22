@@ -114,7 +114,7 @@
 :where(html.st-jussam, .bars, .meter, .stat-big) .axis-t { font-family: var(--mono); font-size: 11px; color: var(--fg-4); font-variant-numeric: tabular-nums; }
 :where(html.st-jussam, .bars) .legend { display: flex; gap: 22px; align-items: center; }
 :where(html.st-jussam, .bars) .legend .li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
-:where(html.st-jussam, .bars) .dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--k); flex: none; }
+:where(html.st-jussam, .bars) .dot:where(:not(.oa-chip)) { width: 9px; height: 9px; border-radius: 9999px; background: var(--k); flex: none; }
 :where(html.st-jussam, .slope, .tlx) .svg-axis text { font-family: var(--mono); font-size: 11px; fill: var(--fg-4); }
 :where(html.st-jussam, .slope) .svg-val { font-family: var(--mono); font-size: 15px; font-weight: 600; }
 :where(html.st-jussam, .slope) .svg-val.big { font-size: 18px; }
