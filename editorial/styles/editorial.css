@@ -56,6 +56,7 @@ html.editorial.dark {
 }
 
 html.editorial { --mag-t: 3.3rem; --mag-b: 2.8rem; }   /* 쪽 위아래 여백. 웹진형 오른쪽 칸이 가장자리까지 닿는 데 쓴다(pages.css) */
+html.editorial:not(.dark) { --pl-ink: var(--on-blue); }   /* 장소 쪽의 번호 · 딱지: 밝은 테마는 바탕이 진한 파랑이라 흰 글자(pages.css) */
 html.editorial { word-break: keep-all; overflow-wrap: anywhere; }
 html.editorial, :where(html.editorial) body, :where(html.editorial) #app { background: var(--bg) !important; }
 
@@ -175,6 +176,9 @@ html.editorial .slidev-layout.cover:has(.cover-meta > *) > .oa-side { bottom: 12
   font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em;
 }
 :where(html.editorial) .slidev-layout.cover .cover-author { color: var(--heading); font-weight: 800; }
+
+/* 파랑 바탕 제목의 굵은 글(제목색과 바탕이 같은 파랑이라 금색으로) */
+:where(html.editorial) .slidev-layout:is(.cover, .section) h1 strong { color: var(--gold); }
 
 /* ---------- 간지 ---------- */
 :where(html.editorial) .slidev-layout.section { display: flex; align-items: center; gap: 2.6rem; padding: 0 5rem; background: var(--blue); color: #fff; }

@@ -8,6 +8,7 @@ html.lecture {
   word-break: keep-all;
   overflow-wrap: anywhere;
   --block-gap: 1rem;
+  --mag-t: 2.3rem;   /* 쪽 위 여백. 웹진형 오른쪽 칸이 가장자리까지 닿는 데 쓴다(pages.css) */
   --rise-delay: 0.45s;
   --slidev-code-font-size: 1.02rem;
   --slidev-code-line-height: 1.6;

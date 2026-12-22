@@ -210,6 +210,7 @@ html.st-jussam .slidev-page {
 html.st-jussam {
   --block-gap: 1.1rem;
   --mag-line: 2px;   /* 웹진형 리드문 아래 선(pages.css) */
+  --mag-t: 2.8rem; --mag-b: 3.8rem;   /* 쪽 위아래 여백. 웹진형 오른쪽 칸이 가장자리까지 닿는 데 쓴다(pages.css) */
 }
 /* 블록 간격 줄이기: 슬라이드(프런트매터 class: tight) · Grid 칸 · 카드 등 어느 요소에 주어도 그 안쪽의 블록 간격이 바뀐다(변수가 상속된다).
    tight 는 촘촘하게(0.35rem), flush 는 0. 카드형(cards)의 카드 사이는 격자 gap 이라 영향이 없다. 개별 요소의 여백은 Slidev 내장 UnoCSS 유틸리티(mb-0 · mt-2 · p-0 …)로 준다. */

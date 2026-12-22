@@ -62,7 +62,7 @@ html.dark .oa-board { outline-color: rgb(255 255 255 / 0.06); }
 :is(.oa-board:not(.bare), .oa-win) .sm:where(:not(.bars *, .stat-big *)) { font-size: 14px; color: var(--oa-sub); }
 .slidev-layout .big:where(:not(.oa-stat, .grid-box, .kicker, .st-split *, svg *)) { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
 /* 테마가 정하지 않은 글자 클래스의 기본값(특이도 0 이라 테마 값이 이긴다) */
-:where(.slidev-layout .kicker:not(.acc)) { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; color: var(--py); }
+:where(.slidev-layout .kicker:not(.acc, .ed-flow *, .ed-steptrack *)) { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; color: var(--py); }
 :where(.slidev-layout .kicker:not(.acc).ai) { color: var(--ai); } :where(.slidev-layout .kicker:not(.acc).lab) { color: var(--ok); }
 :where(.slidev-layout .muted) { color: var(--muted); }
 :where(.slidev-layout .small) { font-size: 0.88em; }
@@ -264,11 +264,11 @@ html.st-base:not(.no-anim) .slidev-layout .slidev-vclick-hidden:where(:not(.hl, 
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  margin: calc(-1 * var(--mag-t, 2.2rem)) 0 calc(-1 * var(--mag-b, 2.2rem)); /* 레이아웃의 위아래 여백(--mag-t · --mag-b)을 넘어 가장자리까지 */
+  margin: calc(-1 * var(--mag-t, 2.2rem)) 0 calc(-1 * var(--mag-b, 2.2rem)) !important; /* 레이아웃의 위아래 여백(--mag-t · --mag-b)을 넘어 가장자리까지. !important 는 테마의 블록 간격보다 이기려는 것 */
   padding: 2.2rem 2.4rem;
 }
 /* 상단 바(60px)가 있으면 바 아래부터 채운다 */
-:where(html.st-base) .slidev-layout.magazine:has(> .oa-bar) .mag-side { margin-top: calc(60px - var(--bar-pad, 4.4rem)); }
+:where(html.st-base) .slidev-layout.magazine:has(> .oa-bar) .mag-side { margin-top: calc(60px - var(--bar-pad, 4.4rem)) !important; }
 /* 오른쪽 칸을 그림으로 채우기: 첫 요소가 <img> 면 칸이 옅은 색 띠가 되고, 여백 없이 그림이 남은 높이를 모두 차지한다. 뒤따르는 문단(설명)은 아래 띠 */
 :where(html.st-base) .slidev-layout.magazine .mag-side:has(> img:first-child) {
   padding: 0;
@@ -415,9 +415,9 @@ html.st-base:not(.no-anim) .slidev-layout .slidev-vclick-hidden:where(:not(.hl, 
 .slidev-layout .pl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
 .slidev-layout .pl-no {
   display: grid; place-items: center; width: 3.3rem; height: 3.3rem; margin-right: 0.3rem; font-size: 1.55rem; font-weight: 800; line-height: 1;
-  color: var(--cx-ink); background: linear-gradient(135deg, var(--g1), var(--g2)); border-radius: var(--oa-r2); transform: rotate(-6deg);
+  color: var(--pl-ink, var(--cx-ink)); background: linear-gradient(135deg, var(--g1), var(--g2)); border-radius: var(--oa-r2); transform: rotate(-6deg);
 }
-.slidev-layout .pl-tag { padding: 0.22rem 0.8rem; font-size: 0.8rem; font-weight: 700; line-height: 1.4; color: var(--cx-ink); background: var(--py); border-radius: var(--oa-r2); }
+.slidev-layout .pl-tag { padding: 0.22rem 0.8rem; font-size: 0.8rem; font-weight: 700; line-height: 1.4; color: var(--pl-ink, var(--cx-ink)); background: var(--py); border-radius: var(--oa-r2); }
 .slidev-layout .pl-tag.soft { color: var(--heading); background: var(--surface-2); }
 .slidev-layout .pl-tag.late { color: #3b2a00; background: #ffd66b; }
 .slidev-layout .pl-head :is(h1, h2) { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 2.9rem !important; line-height: 1.15; letter-spacing: -0.01em; }
