@@ -1,0 +1,280 @@
+/* cupertino 테마의 겉모습: 큰 무대 발표. 순검정(밝게는 흰) 바탕 · 가운데 정렬 표지와 간지 · 아주 큰 굵은 제목 · 테두리와 그림자 없는 둥근 카드.
+   jussam 계열 공용 CSS(_core/styles) 뒤에 불러온다. 색은 shared.css 의 토큰만 쓴다.
+   - 문단 · 목록 · 제목처럼 컴포넌트 안에도 걸리는 규칙은 :where(html.cupertino) 로 감싸 특이도를 올리지 않는다(컴포넌트가 정한 크기가 이기게)
+   - 컴포넌트를 고치는 규칙은 html.cupertino 로 시작해 뒤에 오는 공용 CSS 를 이긴다 */
+
+/* ── 글 ── 뒷자리에서도 읽히게 본문을 26px 로 둔다 */
+:where(html.cupertino) .slidev-layout { padding: 3rem 4rem 3.6rem; line-height: 1.45; }
+html.cupertino { --mag-t: 3rem; --mag-b: 3.6rem; --block-gap: 1.2rem; }
+:where(html.cupertino) .slidev-layout h1,
+:where(html.cupertino) .slidev-layout > h2 {
+  font-size: 2.8rem !important; font-weight: 700; line-height: 1.14; letter-spacing: -0.035em;
+  margin: 0 0 1.8rem; text-wrap: balance;
+}
+:where(html.cupertino) .slidev-layout h2 { font-size: 1.7rem !important; font-weight: 700; }
+:where(html.cupertino) .slidev-layout h3 { font-size: 1.35rem !important; font-weight: 700; }
+:where(html.cupertino) .slidev-layout > h3 { font-size: 2rem !important; }
+:where(html.cupertino) .slidev-layout p { font-size: 1.3rem; line-height: 1.5; }
+:where(html.cupertino) .slidev-layout h1 + p { opacity: 1; }   /* Slidev 기본값은 반투명이라 검정 바탕에서 읽히지 않는다 */
+:where(html.cupertino) .slidev-layout > :is(h1, h2) + p { margin-top: -1rem; font-size: 1.5rem; color: var(--muted); }
+:where(html.cupertino) .slidev-layout :is(ul, ol):not([class]) > li { font-size: 1.3rem; line-height: 1.5; }
+:where(html.cupertino) .slidev-layout :is(ul, ol):not([class]) > li + li { margin-top: 0.6rem; }
+:where(html.cupertino) .slidev-layout li::marker { font-family: var(--sans); font-size: 1em; color: var(--muted); }
+:where(html.cupertino) .slidev-layout a { color: var(--py); border-bottom: 0; }
+:where(html.cupertino) .slidev-layout a:hover { text-decoration: underline; }
+:where(html.cupertino) .slidev-layout :not(pre) > code { background: var(--surface-2); box-shadow: none; border-radius: 8px; }
+:where(html.cupertino) .slidev-layout blockquote { padding: 0; background: none; border: 0; border-radius: 0; font-size: 2rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.025em; color: var(--heading); }
+:where(html.cupertino) .slidev-layout blockquote p { font-size: inherit; line-height: inherit; color: inherit; }
+:where(html.cupertino) .slidev-layout table { font-size: 1.15rem; }
+:where(html.cupertino) .slidev-layout th { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); border-top: 0; }
+:where(html.cupertino) .slidev-layout :is(td, th) { padding: 0.75em 0.6em; }
+:where(html.cupertino) .slidev-layout :is(pre.shiki, .slidev-code):where(:not(.prompt *, .output *)) { border-radius: 22px; padding: 26px 24px !important; }
+html.cupertino .slidev-layout .eyebrow { font-family: var(--sans); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--muted); }
+html.cupertino .slidev-layout .eyebrow.acc { color: var(--py); margin-bottom: 0.6rem; }
+html.cupertino .slidev-layout .eyebrow.foot { font-size: 0.95rem; font-weight: 500; }
+html.cupertino .slidev-layout .src { left: 4rem; right: 4rem; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0; }
+html.cupertino .slidev-layout .kicker:not(.acc) { font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+/* 파트 번호는 색을 바꾸지 않는다(강조색 하나) */
+html.cupertino :is(.part-1, .part-2, .part-3, .part-4) { --g1: var(--py); --g2: var(--py); }
+
+/* ── 그라디언트 글자: 표지의 **굵게** · 간지 제목 · 큰 숫자에만 ──
+   내보내기(.print-slide-container)에서는 일부 Chromium 이 글자 대신 상자를 칠하므로 단색으로 둔다 */
+html.cupertino :is(
+  .slidev-layout.cover :is(h1, h2, h3) strong, .slidev-layout.section h1,
+  .hero-n .grad, .stat-big .n.gp, .punch.xl:not(.fill) .punch-main,
+  .oa-stat.big:not(.grn, .amb, .blu, .red, .gray) b,
+  .slidev-layout.cards > div:not(.py, .ai, .ok) .big
+) {
+  padding-bottom: 0.06em;
+  background-image: var(--cu-grad);
+  -webkit-background-clip: text; background-clip: text;
+  color: var(--heading); -webkit-text-fill-color: var(--cu-fill);
+}
+/* 줄 폭이 아니라 글자 폭에 맞춰야 그라디언트가 끝 색까지 보인다 */
+html.cupertino :is(.slidev-layout.section h1, .stat-big .n, .slidev-layout.cards > div .big) { width: fit-content; }
+html.cupertino .slidev-layout.section h1 { align-self: center; }
+html.cupertino .print-slide-container { --cu-grad: none; --cu-fill: currentColor; }
+
+/* ── 표지 · 간지: 가운데 정렬. 머리말은 제목 바로 위, 바닥에서 올라오는 옅은 무대 빛 하나 ── */
+:where(html.cupertino) .slidev-layout:is(.cover, .section) { text-align: center; padding: 3.2rem 4rem 2.8rem; }
+:where(html.cupertino) .slidev-layout:is(.cover, .section) > .eyebrow + .spacer { order: -1; }   /* 위 여백을 머리말 앞으로 보낸다 */
+html.cupertino .slidev-layout:is(.cover, .section) > .eyebrow:not(.foot) { font-size: 1.5rem; margin-bottom: 1.1rem; }
+:where(html.cupertino) .slidev-layout.cover h1 { font-size: 5rem !important; font-weight: 700; line-height: 1.1 !important; letter-spacing: -0.045em; }
+:where(html.cupertino) .slidev-layout.section h1 { font-size: 4.6rem !important; font-weight: 700; line-height: 1.12 !important; letter-spacing: -0.045em; }
+:where(html.cupertino) .slidev-layout.cover h2 { font-size: 3.2rem !important; }
+:where(html.cupertino) .slidev-layout.cover h3 { font-size: 1.8rem !important; }
+:where(html.cupertino) .slidev-layout.cover :is(h1, h2) + p,
+:where(html.cupertino) .slidev-layout.section h1 + p { font-size: 1.7rem; line-height: 1.45; margin-top: 1.4rem !important; text-wrap: balance; }
+html.cupertino .slidev-layout .mesh { inset: 0; height: auto; opacity: 1; background: radial-gradient(60% 46% at 50% 112%, var(--cu-light), transparent 72%); }
+html.cupertino .slidev-layout .mesh.is-soft { opacity: 0.5; }
+html.cupertino .slidev-layout .mesh::after { content: none; }
+html.cupertino .slidev-layout.cover .sub { align-self: center; padding: 0; background: none; box-shadow: none; font-family: var(--sans); font-size: 1.2rem; letter-spacing: 0; }
+html.cupertino .slidev-layout.cover .sub::before { content: none; }
+html.cupertino .slidev-layout.cover .cover-author { justify-content: center; font-size: 1.2rem; }
+html.cupertino .slidev-layout.cover .cover-author .avatar { display: none; }
+
+/* ── 큰 문장 한 줄(본문 쪽 프런트매터 class: message): 제목과 보조 문장만 가운데에 크게 ── */
+html.cupertino .slidev-layout.message { text-align: center; }
+html.cupertino .slidev-layout.message > :is(h1, h2) { font-size: 4.4rem !important; line-height: 1.16; letter-spacing: -0.045em; margin-bottom: 1.4rem; }
+html.cupertino .slidev-layout.message > :is(h1, h2) + p { margin-top: 0; font-size: 1.8rem; text-wrap: balance; }
+
+/* ── 카드형과 벤토(layout: cards, class: bento) ──
+   칸에 wide(두 칸 폭) · tall(두 칸 높이)을 주어 크기가 다른 카드를 빈틈없이 붙인다. py · ai · ok 는 윗선 대신 제목과 숫자의 색 */
+html.cupertino .slidev-layout.cards > div:not(.st-chrome)::before { content: none; }
+html.cupertino .slidev-layout.cards > div:not(.st-chrome) { justify-content: flex-end; }   /* 글은 카드 아래쪽에 */
+:where(html.cupertino) .slidev-layout.cards > div:not(.callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile, .st-chrome) { padding: 1.5rem 1.7rem; }
+:where(html.cupertino) .slidev-layout.cards > div h4 { font-size: 1.5rem !important; font-weight: 700; letter-spacing: -0.03em; }
+:where(html.cupertino) .slidev-layout.cards > div :is(p, li) { font-size: 1.15rem; line-height: 1.45; }
+:where(html.cupertino) .slidev-layout.cards > div:is(.py, .ai, .ok) :is(h4, .big) { color: var(--c); }
+html.cupertino .slidev-layout.cards > div .big { font-size: 3.8rem; font-weight: 700; line-height: 1.1; }
+html.cupertino .slidev-layout.bento { grid-auto-flow: dense; grid-auto-rows: minmax(min-content, 1fr); }
+html.cupertino .slidev-layout.bento > .wide { grid-column: span 2; }
+html.cupertino .slidev-layout.bento > .tall { grid-row: span 2; }
+html.cupertino .slidev-layout.bento > div > img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; border-radius: 0; margin-bottom: 1rem; }
+
+/* ── 그 밖의 레이아웃: 선 · 무늬 · 번호를 걷어 낸다 ── */
+html.cupertino .slidev-layout.magazine .mag-main > :is(h1, h2, h3) { font-size: 3.4rem !important; font-weight: 700; line-height: 1.16; letter-spacing: -0.04em; }
+html.cupertino .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p { font-size: 1.6rem; }
+html.cupertino .slidev-layout.magazine .mag-main > :is(h1, h2, h3) + p::after { content: none; }
+html.cupertino .slidev-layout.magazine .mag-side:has(> img:first-child) { border-left: 0; }
+html.cupertino .slidev-layout.magazine .mag-side > img:first-child { border-radius: 0; }
+html.cupertino .slidev-layout.infographic::before { content: none; }
+html.cupertino .slidev-layout.infographic > :is(h1, h2, h3) { text-align: center; }
+html.cupertino .slidev-layout.blocks .block { padding: 1.3rem 1.5rem; border-top: 0; border-radius: var(--radius); }
+html.cupertino .slidev-layout.blocks .block::before { content: none; }
+html.cupertino .slidev-layout.stage { background: radial-gradient(60% 50% at 50% 110%, var(--cu-light), transparent 72%), var(--bg); }
+html.cupertino .slidev-layout.stage::before { content: none; }
+html.cupertino .slidev-layout.stage .stage-title { color: var(--muted); font-weight: 600; }
+html.cupertino .slidev-layout.stage .stage-title b { padding: 0; font-weight: 600; background: none; color: var(--py); }
+html.cupertino .slidev-layout :is(.st-title, .st-split .big) { font-weight: 700; }
+html.cupertino .slidev-layout :is(.st-title b, .st-split .ag .big) { color: var(--py); }
+html.cupertino .slidev-layout .st-split > div + div { border-left-width: 1px; }
+html.cupertino .slidev-layout .st-chip { border: 0; border-radius: 999px; }
+html.cupertino .slidev-layout :is(.pl-no, .pl-photo, .ph-wall figure) { transform: none; }
+html.cupertino .slidev-layout :is(.pl-photo, .ph-wall figure) { padding: 0; border: 0; background: none; }
+html.cupertino .slidev-layout .pl-photo .tape { display: none; }
+html.cupertino .slidev-layout :is(.pl-photo, .ph-wall) img { border-radius: var(--radius); }
+html.cupertino .slidev-layout :is(.pl-tag, .pl-foot b, .ph-wall figcaption) { border-radius: 999px; }
+html.cupertino .slidev-layout .pl-ticket { border: 0; }
+html.cupertino .slidev-layout .pl-ticket::before, html.cupertino .slidev-layout .pl-ticket::after { content: none; }
+html.cupertino .slidev-layout .pl-cell + .pl-cell { border-left: 1px solid var(--line); }
+html.cupertino .slidev-layout .pl-cell .k { font-size: 0.8rem; }
+html.cupertino .slidev-layout :is(.pl-cell .s, .pl-foot, .pl-foot b, .ph-wall figcaption, .pl-photo figcaption) { font-size: 0.85rem; }
+html.cupertino .slidev-layout .oa-bar { background: none; border-bottom: 0; }
+html.cupertino .slidev-layout .oa-bar .oa-part { font-family: var(--sans); }
+
+/* ── 큰 숫자: Hero · Stat · Metric. 고정폭 글꼴 대신 본문 글꼴 ── */
+html.cupertino .slidev-layout .hero { justify-content: center; text-align: left; }
+html.cupertino .slidev-layout .hero-n { font-size: 200px; font-weight: 700; line-height: 1; }
+html.cupertino .slidev-layout .hero-u { font-size: 72px; }
+html.cupertino .slidev-layout .hero .body-s { font-size: 22px; }
+html.cupertino .slidev-layout .hero-right h2 { font-size: 2.2rem !important; line-height: 1.25; }
+html.cupertino .slidev-layout .hero-right h2 + p { font-size: 1.3rem; }
+html.cupertino .slidev-layout .stat-big .n { font-size: 92px; font-weight: 700; }
+html.cupertino .slidev-layout .stat-big .n.sm { font-size: 60px; }
+html.cupertino .slidev-layout .stat-big .l { font-size: 24px; }
+html.cupertino .slidev-layout .stat-big .s { font-size: 19px; }
+html.cupertino .slidev-layout .stat { border: 0; }
+html.cupertino .slidev-layout .stat::before { content: none; }
+html.cupertino .slidev-layout .stat-value { font-weight: 700; }
+html.cupertino .slidev-layout :is(.oa-card, .oa-stat):not(.glow) { border: 0; }
+html.cupertino .slidev-layout :is(.oa-card, .oa-stat).glow { border-width: 2px; }
+html.cupertino .slidev-layout .oa-stat { --c: var(--heading); }
+html.cupertino .slidev-layout .oa-stat:is(.grn, .blu) { --c: var(--py); }
+html.cupertino .slidev-layout .oa-stat.amb { --c: var(--oa-amb); }
+html.cupertino .slidev-layout .oa-stat.red { --c: var(--oa-red); }
+html.cupertino .slidev-layout .oa-stat b { font-size: 72px; font-weight: 700; }
+html.cupertino .slidev-layout .oa-stat small { font-size: 20px; }
+html.cupertino .slidev-layout .oa-stat em { font-size: 20px; }
+html.cupertino .slidev-layout .oa-stat.big { background: none; gap: 14px; }
+html.cupertino .slidev-layout .oa-stat.big b { font-size: 240px; line-height: 1.05; letter-spacing: -0.055em; }
+html.cupertino .slidev-layout .oa-stat.big :is(small, em) { font-size: 32px; font-weight: 600; }
+html.cupertino .slidev-layout :is(
+  .n, .hero-n, .stat-value, .no, .cap, .meter-value, .hbar-val, .sm-val, .fv, .axis-t, .date, .org, .k, .formula, .svg-axis text, .svg-val,
+  .oa-card .card-num, .oa-card .card-label, .oa-stat small, .oa-chip, .oa-bars .f, .oa-bars .v, .era-tick
+) { font-family: var(--sans); letter-spacing: -0.02em; text-transform: none; font-variant-numeric: tabular-nums; }
+html.cupertino .slidev-layout :is(.hero-n, .stat-big .n) { letter-spacing: -0.05em; }
+
+/* ── 카드 · 타일 · 전후 비교 ── */
+html.cupertino .slidev-layout .card.acc::before { content: none; }
+html.cupertino .slidev-layout .card:has(> .d) { padding: 30px; border-radius: var(--radius); }
+html.cupertino .slidev-layout .card .k { font-size: 18px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+html.cupertino .slidev-layout .card.acc .k { color: var(--py); }
+html.cupertino .slidev-layout .card .t { font-size: 28px; font-weight: 700; }
+html.cupertino .slidev-layout .card .d { font-size: 21px; line-height: 1.5; }
+html.cupertino .slidev-layout .card .d li { font-size: inherit; }
+html.cupertino .slidev-layout .card.dim { box-shadow: none; }
+html.cupertino .slidev-layout .card.dim .d { color: var(--fg-3); }
+html.cupertino .slidev-layout .tile { border: 0; border-radius: var(--radius); padding: 1.3rem 1.5rem; }
+html.cupertino .slidev-layout .tile-tag { font-size: 0.95rem; }
+html.cupertino .slidev-layout .tile-title { font-size: 1.4rem; font-weight: 700; }
+html.cupertino .slidev-layout .tile-value { font-size: 2.6rem; font-weight: 700; }
+html.cupertino .slidev-layout :is(.tile-body, .tile-body p, .tile-body li) { font-size: 1.05rem; }
+html.cupertino .slidev-layout .ba { gap: 76px; align-items: stretch; }
+html.cupertino .slidev-layout .ba::after { font-family: var(--sans); font-size: 36px; }
+html.cupertino .slidev-layout .ba .side { padding: 40px 42px; box-shadow: none; }
+html.cupertino .slidev-layout .ba .to::before { content: none; }
+html.cupertino .slidev-layout .ba .k { font-size: 22px; font-weight: 600; color: var(--muted); }
+html.cupertino .slidev-layout .ba .to .k { color: var(--py); }
+html.cupertino .slidev-layout .ba .v { font-size: 46px; font-weight: 700; line-height: 1.2; }
+html.cupertino .slidev-layout .ba :is(.d, .d li) { font-size: 23px; line-height: 1.5; }
+html.cupertino .slidev-layout .ba .from .d { color: var(--fg-3); }
+
+/* ── 목록 · 맺음말 ── */
+html.cupertino .slidev-layout :is(.agenda, .numlist) .item:first-child { border-top: 0; }
+html.cupertino .slidev-layout .agenda .tt { font-size: 32px; font-weight: 700; width: 420px; }
+html.cupertino .slidev-layout .agenda .dd { font-size: 22px; }
+html.cupertino .slidev-layout .agenda .item .no { font-size: 20px; width: 44px; }
+html.cupertino .slidev-layout .numlist .tt { font-size: 28px; font-weight: 600; }
+html.cupertino .slidev-layout .numlist .dd { font-size: 21px; }
+html.cupertino .slidev-layout .numlist .item .no { font-size: 18px; width: 38px; }
+html.cupertino .slidev-layout .kicker.acc { padding-left: 0; }
+html.cupertino .slidev-layout .kicker.acc::before { content: none; }
+html.cupertino .slidev-layout .title-sub { font-size: 30px; }
+html.cupertino .slidev-layout .note { font-size: 17px; }
+html.cupertino .slidev-layout .core { padding: 0; border-left: 0; font-size: 1.7rem; letter-spacing: -0.03em; }
+html.cupertino .slidev-layout .steps:not(.pastel) > li::before { background: none; color: var(--c); font-size: 1.5rem; font-weight: 700; place-items: center start; }
+html.cupertino .slidev-layout .steps > li { font-size: 1.25rem; }
+html.cupertino .slidev-layout .flow > li { border: 0; border-radius: var(--radius); font-size: 1.1rem; }
+html.cupertino .slidev-layout .flow > li > b { font-size: 1.35rem; font-weight: 700; }
+html.cupertino .slidev-layout .flow:not(.pastel) > li::before { background: none; color: var(--c); font-size: 1.2rem; }
+html.cupertino .slidev-layout .timeline > li { font-size: 1.1rem; }
+html.cupertino .slidev-layout .timeline > li::before { border-radius: 50%; }
+html.cupertino .slidev-layout .timeline > li > b:first-child { font-size: 1.25rem; font-weight: 700; }
+
+/* ── 상자: 왼쪽 색 막대와 테두리 없이 옅은 면으로 ── */
+html.cupertino .slidev-layout .callout { border: 0; border-radius: 22px; padding: 1.1rem 1.4rem; }
+html.cupertino .slidev-layout .callout.output { padding-top: 2.2rem; }
+html.cupertino .slidev-layout .output-label { left: 1.4rem; top: 0.7rem; padding: 0; background: none; letter-spacing: 0; }
+html.cupertino .slidev-layout .callout-head { font-weight: 700; letter-spacing: -0.01em; }
+html.cupertino .slidev-layout .callout:not(.small) :is(.callout-body, .callout-body p, .callout-body li) { font-size: 1.15rem; }
+html.cupertino .slidev-layout .callout-n { background: none; color: var(--c); }
+html.cupertino .slidev-layout :is(.callout-tag, .copy, .chip, .oa-chip) { border-radius: 999px; }
+html.cupertino .slidev-layout .oa-chip { border-color: transparent; font-size: 15px; }
+html.cupertino .slidev-layout .chip { border-color: transparent; }
+html.cupertino .slidev-layout .chip:is(.outline, .dashed) { border-width: 1px; border-color: var(--c); }
+html.cupertino .slidev-layout :is(.problem, .oa-host, .oa-clip, .oa-chat, .oa-gantt, .oa-bars, .yt-thumb) { border: 0; }
+html.cupertino .slidev-layout .oa-chat .msg { border-radius: 20px; }
+
+/* ── 큰 글 컴포넌트(Punch · Strike · Versus · Quote · DoDont · Pick): 굵기를 낮추고 막대 · 띠를 걷는다 ── */
+html.cupertino .slidev-layout .cx-lead { font-size: 1.7rem; font-weight: 600; }
+html.cupertino .slidev-layout .cx :is(b, strong) { font-weight: inherit; }
+html.cupertino .slidev-layout :is(.cx-big, .strike-wrong, .versus-label, .versus-bar, .versus-text, .bigquote-text, .dodont-text, .pick-item, .pick-note) { font-weight: 700; }
+html.cupertino .slidev-layout .cx-big { font-size: 5rem; }
+html.cupertino .slidev-layout .cx-big p { color: inherit; }
+html.cupertino .slidev-layout .punch.xl .punch-main { font-size: 13rem; letter-spacing: -0.055em; }
+html.cupertino .slidev-layout .cx mark { border-radius: 0.14em; }
+html.cupertino .slidev-layout .bigquote { padding-left: 0; border-left: 0; align-items: center; text-align: center; }
+html.cupertino .slidev-layout .bigquote-from { order: 1; padding: 0; background: none; color: var(--muted); font-size: 1.4rem; font-weight: 600; }
+html.cupertino .slidev-layout .bigquote-text { font-size: 3.6rem; }
+html.cupertino .slidev-layout .dodont-col { border-top: 0; background: var(--card); }
+html.cupertino .slidev-layout .dodont-mark { font-size: 3.6rem; font-weight: 700; }
+html.cupertino .slidev-layout .pick-item { border: 0; background: var(--card); }
+
+/* ── 차트: 선을 걷고 글자를 키운다 ── */
+html.cupertino .slidev-layout .hbar-key { font-size: 22px; width: 210px; }
+html.cupertino .slidev-layout .hbar-track { height: 36px; border-left: 0; }
+html.cupertino .slidev-layout .hbar-fill { height: 36px; border-radius: 10px; }
+html.cupertino .slidev-layout .hbar-val { line-height: 36px; font-size: 24px; }
+html.cupertino .slidev-layout .meter-head .meter-label { font-size: 24px; }
+html.cupertino .slidev-layout .meter-head .meter-value { font-size: 34px; }
+html.cupertino .slidev-layout .meter-track { box-shadow: none; }
+html.cupertino .slidev-layout .meter-foot { font-size: 18px; }
+html.cupertino .slidev-layout :is(.sm-panel, .sm-y) .sm-head { font-size: 22px; }
+html.cupertino .slidev-layout .sm-val { font-size: 20px; }
+html.cupertino .slidev-layout .sm-foot { font-size: 18px; }
+html.cupertino .slidev-layout .axis-t { font-size: 15px; }
+html.cupertino .slidev-layout .legend .li { font-size: 18px; }
+html.cupertino .slidev-layout :is(.chart-title, .gauge .cap-s) { font-size: 18px; }
+html.cupertino .slidev-layout .svg-axis text { font-size: 14px; }
+html.cupertino .slidev-layout .svg-val { font-size: 20px; }
+html.cupertino .slidev-layout .fn-row { height: 62px; border-radius: 18px; box-shadow: none; }
+html.cupertino .slidev-layout .fn-row :is(.fl, .fv) { font-size: 22px; }
+html.cupertino .slidev-layout :is(.fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term, .flow-tag) { color: var(--cx-ink); }
+html.cupertino .slidev-layout .brx-src { font-size: 22px; box-shadow: none; }
+html.cupertino .slidev-layout .formula { font-size: 21px; border-radius: 22px; box-shadow: none; }
+html.cupertino .slidev-layout .formula .z { font-size: 28px; }
+html.cupertino .slidev-layout .formula-note { font-size: 19px; }
+html.cupertino .slidev-layout .tlx-cards { height: 185px; }
+html.cupertino .slidev-layout .tlx-card :is(.date, .org) { font-size: 15px; }
+html.cupertino .slidev-layout .tlx-card .name { font-size: 26px; font-weight: 700; }
+html.cupertino .slidev-layout .tlx-card .desc { font-size: 18px; line-height: 1.5; }
+html.cupertino .slidev-layout .fig-cap { font-size: 18px; }
+
+/* 인포그래픽(ed-*): 보고서 크기의 글자를 통째로 키우고, 굵은 윗선 · 왼쪽 선 대신 둥근 면으로 */
+html.cupertino .slidev-layout :is(.ed-bars, .ed-flow, .ed-hypo, .ed-stats, .ed-review, .ed-trend, .ed-dumbbell, .ed-lanes, .ed-vargrid, .ed-hypogrid, .ed-check, .ed-cancannot, .ed-steptrack, .ed-donut, .ed-waffle) { zoom: 1.15; }
+html.cupertino .slidev-layout :is(
+  .ed-bars, .ed-stat, .ed-donut, .ed-waffle, .ed-dumbbell, .ed-trend .chart, .ed-trend .fact, .ed-review section, .ed-review .foot,
+  .ed-vargrid .target, .ed-vargrid .card, .ed-hypogrid .card, .ed-hypo-row > div, .ed-cancannot .col, .ed-cancannot .notes
+) { border: 0; border-radius: 20px; }
+html.cupertino .slidev-layout .ed-review { gap: 0.6rem; }
+html.cupertino .slidev-layout .ed-review .foot { color: var(--cx-ink); }
+html.cupertino .slidev-layout .ed-check { border-top: 0; }
+html.cupertino .slidev-layout .ed-check .val { border-left: 0; padding-left: 0; }
+html.cupertino .slidev-layout :is(.ed-stat .num, .ed-check .val b, .ed-trend .fact b) { font-weight: 700; }
+/* 파란 면 위의 보조색은 옅은 파랑(주황은 파랑 위에서 읽히지 않는다) */
+html.cupertino .slidev-layout :is(.ed-stat:first-child, .ed-hypo-row .name, .ed-lanes .tag, .ed-vargrid .target, .ed-trend .fact, .ed-review .limit, .ed-steptrack .now .bar) { --gold: #cfe5ff; }
+
+/* ── 등장: 튀어 오르지 않고 조금만 떠오른다 ── */
+html.cupertino.st-base:not(.no-anim) .slidev-layout .slidev-vclick-hidden:where(:not(.hl, .blank, svg *)) { transform: translateY(8px); }

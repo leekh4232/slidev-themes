@@ -2,7 +2,7 @@
 
 사용법(저장소 루트에서):
   python3 tools/gallery.py decks              # docs/examples/gallery-<테마>.md 를 만든다(컴포넌트 하나에 한 쪽)
-  for t in hossam onair jussam noel mitten lab editorial; do
+  for t in hossam onair jussam cupertino noel mitten lab editorial; do
     npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/gallery-$t.md --out /tmp/gallery/$t
   done
   python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 docs/img/gallery/<테마>-<이름>.jpg (640×360)
@@ -24,7 +24,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 # 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
-THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
+THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
 EXAMPLE = {'hossam': 'lecture'}                          # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
 # 예제 덱에 간지 쪽이 없는 테마의 간지 사용 예
 SECTION = {'onair': '''---

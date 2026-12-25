@@ -16,9 +16,9 @@
 | `deck.ts` | 위와 같음 | `<테마>/deck.ts`(`useDeckBase()` + 테마 옵션) |
 | `manuscript.ts` | 위와 같음 | 없음(`global-top.vue`가 부름) |
 | `styles/tokens.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 앞 import. 테마가 정하지 않은 토큰의 기본값(아래 「토큰」) |
-| `styles/layouts.css` | hossam · jussam · noel · mitten · editorial | `<테마>/styles/index.ts`의 import |
-| `styles/jussam.css` | jussam · noel · mitten | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
-| `styles/jussam-extra.css` | jussam · mitten | `styles/talk.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · vivid 모양) |
+| `styles/layouts.css` | hossam · jussam · cupertino · noel · mitten · editorial | `<테마>/styles/index.ts`의 import |
+| `styles/jussam.css` | jussam · cupertino · noel · mitten | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
+| `styles/jussam-extra.css` | jussam · cupertino · mitten | `styles/talk.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · vivid 모양) |
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
@@ -27,7 +27,7 @@
 | `setup/unocss.ts` | 모든 테마 | `<테마>/setup/unocss.ts`(다시 내보내기) |
 | `setup/shiki.ts` | onair 밖의 모든 테마 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
 | `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 73종을 가짐 |
-| `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · noel · mitten | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
+| `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · cupertino · noel · mitten | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
 | `layouts/cards.vue` · `magazine.vue` · `infographic.vue` · `blocks.vue` · `stage.vue` · `place.vue` · `photos.vue` · `video.vue` | 모든 테마 | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
 | `layouts/default.vue` | hossam · lab · editorial | 위와 같음. onair는 자기 `default.vue`(`head`만 있어도 보드 쪽) |
 | `page.ts` · `components/parts/PageChrome.vue` · `parts/Board.vue` | 모든 레이아웃 | 없음(직접 import). 쪽 프런트매터 읽기 · 쪽 부품 묶음 · 보드 |
@@ -78,7 +78,7 @@
 
 - `useDeckBase()`: `sidebar` · `exportDark` · `colorMode` · `fontScale` · `manuscript`와 덱 헤더 전체(`fm`)를 돌려줌
 - `<html>`의 테마 클래스 · `st-base` · 모양 클래스는 테마의 `setup/main.ts`가 `themeSetup('<클래스>', '<모양>', useDeckOptions)`로 앱이 뜰 때 붙임. `styles/layouts.css`가 `html.st-base` 아래에 걸림
-- 모양 클래스: onair `st-round`, jussam · noel · mitten `st-jussam`(`styles/jussam.css`도 이 클래스 아래에 걸림), lab `st-tint`
+- 모양 클래스: onair `st-round`, jussam · cupertino · noel · mitten `st-jussam`(`styles/jussam.css`도 이 클래스 아래에 걸림), lab `st-tint`
 
 ## 컴포넌트
 
@@ -99,7 +99,7 @@
 | `Stat` | `value` · `n` · `unit` · `label` · `fill` → `parts/StatBase` / `v` · `top` · `sub` → `Metric` | onair는 `Metric`, 그 밖은 `StatBase` |
 | `Chip` | `kind`=soft · outline · dashed · fill, `color` → `parts/ChipBase` / `kind`=grn · amb · blu · red · gray, `dot` → `Pill` | onair는 `Pill`, 그 밖은 `ChipBase` |
 
-- 프롭만으로 못 가를 때 쓰는 테마 모양은 테마의 `setup/main.ts`가 `app.provide(LOOK_KEY, …)`로 줌(lab `st-tint`, jussam · noel · mitten `st-jussam`, onair `st-round`)
+- 프롭만으로 못 가를 때 쓰는 테마 모양은 테마의 `setup/main.ts`가 `app.provide(LOOK_KEY, …)`로 줌(lab `st-tint`, jussam · cupertino · noel · mitten `st-jussam`, onair `st-round`)
 - 예전 이름 `OnairChip` · `OnairFlow` · `OnairStat`(hossam)은 `Pill` · `NodeFlow` · `Metric`을 바로 가리킴
 - `Timeline`(Steps 별칭, `events`를 주면 날짜 축)도 같은 방식으로 한 컴포넌트 안에서 두 모양을 그림
 

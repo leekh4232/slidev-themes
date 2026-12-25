@@ -3,6 +3,7 @@
 [![Slidev theme](https://img.shields.io/badge/Slidev-theme-2b90b6)](https://sli.dev)
 ![theme hossam](https://img.shields.io/badge/theme-hossam-ff3d9a)
 ![theme jussam](https://img.shields.io/badge/theme-jussam-007cf0)
+![theme cupertino](https://img.shields.io/badge/theme-cupertino-0066cc)
 ![theme lab](https://img.shields.io/badge/theme-lab-2f6bf2)
 ![theme editorial](https://img.shields.io/badge/theme-editorial-1f4e9e)
 ![theme onair](https://img.shields.io/badge/theme-onair-17a865)
@@ -14,13 +15,14 @@
 
 🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
 
-[Slidev](https://sli.dev) 테마 일곱 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 여덟 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
 | `hossam` | 강의 | 코딩 수업 교안. 코드 · 프롬프트 · 출력이 많은 쪽 | [hossam.html](https://slidev-themes.hossam.kr/hossam.html) |
 | `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://slidev-themes.hossam.kr/lab.html) |
 | `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://slidev-themes.hossam.kr/jussam.html) |
+| `cupertino` | 발표 | 제품 · 서비스 발표. 한 화면에 큰 문장이나 숫자 하나, 벤토 카드 | [cupertino.html](https://slidev-themes.hossam.kr/cupertino.html) |
 | `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://slidev-themes.hossam.kr/editorial.html) |
 | `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://slidev-themes.hossam.kr/onair.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 레이아웃 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
@@ -68,6 +70,19 @@ onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossa
 
 ![onair 흐름도](docs/img/onair-flow-4.jpg)
 
+`cupertino`는 큰 무대 발표용 테마입니다. 순검정 바탕 가운데에 아주 큰 제목과 짧은 보조 문장을 두고, 한 화면에 메시지 하나만 보여 줍니다. 처음 열면 어두운 바탕이고 d 키나 `colorMode: light`로 흰 바탕이 됩니다. 이 테마만 목차 사이드바의 기본값이 끔입니다. 애플 발표 무대의 분위기를 참고해 새로 만든 **비공식 테마이며 애플(Apple Inc.)과 관계가 없습니다.** 애플의 글꼴 파일 · 로고 · 제품 사진은 들어 있지 않습니다.
+
+cupertino에서 쪽을 만드는 법
+
+- 표지 · 간지: `layout: cover`(제목의 `**굵게**`만 그라디언트 글자) · `layout: section`
+- 큰 문장: 본문 쪽에 `class: message`
+- 큰 숫자: `<Metric top="…" v="42만" sub="…" big />`
+- 비교: `<BeforeAfter>` 안에 `<Side from>` · `<Side to>`
+- 벤토 카드: `layout: cards` + `class: bento`, 칸에 `wide`(두 칸 폭) · `tall`(두 칸 높이)
+- 자세한 내용은 [cupertino 사용법](https://slidev-themes.hossam.kr/cupertino.html)에 있음
+
+![cupertino 벤토 카드](docs/img/cupertino-bento.jpg)
+
 `noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos)을 엽서처럼 꾸밉니다. 두 테마 모두 jussam과 같은 레이아웃과 컴포넌트를 써서 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
 
 ![noel 표지](docs/img/noel-cover.jpg)
@@ -85,8 +100,8 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · editorial · onair · noel · mitten
-sidebar: true        # 생략하면 켬. 처음엔 접힌 채 열리고 s 키로 펼침
+theme: ./slidev-themes/hossam   # lab · jussam · cupertino · editorial · onair · noel · mitten
+sidebar: true        # 생략하면 켬(cupertino는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
 fontScale: 1        # 생략 가능. 0.6~2, 덱을 열 때의 본문 배율
@@ -103,6 +118,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/lecture-example.md](docs/examples/lecture-example.md): hossam · 파이썬 기초 3강. 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 콜아웃 · 프롬프트(터미널 표) · 출력 · 번호 머리띠 · 타일 · 핵심 한 줄 · 칩 · 형광펜 · 빈칸 · 단계 목록 · 흐름도 · 타임라인 · 큰 숫자 타일과 사이드바.
 - [docs/examples/lab-example.md](docs/examples/lab-example.md): lab · 파이썬 LAB 실습. 문제 상자 · 프롬프트 · 출력 · 타일 · 단계 목록. [lab-teal-example.md](docs/examples/lab-teal-example.md)는 `palette: teal` 판.
 - [docs/examples/jussam-example.md](docs/examples/jussam-example.md): jussam · 분기 개발 생산성 리뷰(가상의 수치). 표지 · 파트 간지 · 발표 컴포넌트 전부와 기본 컴포넌트, 카드형 · 웹진형 레이아웃.
+- [docs/examples/cupertino-example.md](docs/examples/cupertino-example.md): cupertino · 산책 지도 앱 새 버전 발표(가상). 표지 · 간지 · 큰 문장 · 큰 숫자 · 비교 · 벤토 카드.
 - [docs/examples/editorial-example.md](docs/examples/editorial-example.md): editorial · 분석 보고서 평가 가이드(가상의 조). 레이아웃 4종과 인포그래픽 컴포넌트 15종.
 - [docs/examples/onair-example.md](docs/examples/onair-example.md): onair · 양말 실종 사건(가상의 이야기). 처음부터 끝까지 이어지는 3분짜리 영상 한 편. 레이아웃 3종, 컴포넌트 13종, 단계별 대본과 동영상 클립(`docs/examples/public/clips/`).
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
@@ -115,6 +131,7 @@ _core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이�
 hossam/     강의 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css 무대 색) · deck.ts · global-top.vue · package.json
 lab/        실습 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(_core 다시 내보내기) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
+cupertino/  큰 무대 발표 테마(jussam 계열). layouts/ · components/(_core 다시 내보내기) · styles/(shared.css 색 토큰 · cupertino.css 겉모습) · deck.ts(sidebar 기본 끔 · colorMode 기본 dark)
 editorial/  보고서 발표 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/
 onair/      영상 녹화용 테마. layouts/(cover · section · default, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)

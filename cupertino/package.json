@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-cupertino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "발표용 Slidev 테마(기본은 순검정 바탕, d 키나 colorMode: light 로 밝게). 가운데 정렬 표지 · 간지, 한 화면에 큰 문장 하나, 큰 숫자, 크기가 다른 둥근 카드를 붙이는 벤토 배치. 파란 강조색 하나. sidebar: true/false(왼쪽 목차 사이드바, 기본 끔). 애플과 관계없는 비공식 테마.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

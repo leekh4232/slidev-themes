@@ -2,6 +2,15 @@
 
 ## 1.1.0 (작업 중)
 
+### cupertino 테마 추가
+
+- 큰 무대 발표용 테마 `cupertino`를 더함. 기본은 순검정 바탕이고 `colorMode: light`나 d 키로 흰 바탕이 됨. 테마는 여덟 가지가 됨
+- 가운데 정렬 표지 · 간지, 본문 쪽 `class: message`(큰 문장), `<Metric big>`(큰 숫자), `layout: cards` + `class: bento`(칸에 `wide` · `tall`)
+- 강조색은 파랑 하나. 그라디언트 글자는 표지의 `**굵게**` · 간지 제목 · 큰 숫자에만 씀
+- 다른 테마와 다른 기본값: `sidebar` 끔, `colorMode` dark
+- 공용 컴포넌트 73종 · 레이아웃 11종 · 쪽 프런트매터 · 배치 클래스를 그대로 씀. `_core/`의 코드는 바꾸지 않음
+- 애플과 관계없는 비공식 테마임. 애플의 글꼴 파일 · 로고 · 제품 사진을 넣지 않음
+
 ### 공용 틀 `_core/`
 
 - 사이드바 · 원고 보기 · 넘침 표시(`global-top.vue`), 덱 헤더 옵션(`deck.ts`), 원고 보기(`manuscript.ts`), Slidev 기본 레이아웃 스타일(`styles/layouts.css`), UnoCSS 설정(`setup/unocss.ts`)을 `_core/` 한 벌로 모음

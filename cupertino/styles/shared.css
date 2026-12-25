@@ -1,0 +1,143 @@
+/* cupertino 의 색 · 글꼴 · 모서리 토큰. 규칙은 cupertino.css */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 글자 크기는 rem 기준: 캔버스(1280×720)에서 1rem = 20px */
+html.cupertino {
+  font-size: 20px;
+  --sans: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+  --radius: 28px;
+  --oa-r2: 18px;            /* 카드 안 작은 상자 */
+  --grid-gap: 20px;
+  --sh: none;
+  --sh-lo: none;
+  /* 강조색은 파랑 하나. 파트 색 · 차트 첫째 색 · onair 계열의 초록 자리도 파랑이다 */
+  --g1: var(--py);
+  --g2: var(--py);
+  --c1: var(--py);
+  --slidev-theme-primary: var(--py);
+  --oa-grn: var(--py);
+  --oa-grn-fill: var(--py);
+  --oa-soft: var(--py-soft);
+  --oa-on-fill: var(--cx-ink);
+  --oa-pop: var(--ease);    /* 튀어 오르는 등장 대신 부드럽게 */
+  --slidev-transition-duration: 0.35s;
+  --rise-delay: 0.25s;
+}
+
+/* 밝은 테마(colorMode: light · d 키): 흰 바탕, 옅은 회색 카드, 먹색 글 */
+html.cupertino {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #e8e8ed;
+  --card: #f5f5f7;
+  --card-bg: #f5f5f7;
+  --card-2: #fafafc;
+  --line: rgba(0, 0, 0, 0.1);
+  --line-2: rgba(0, 0, 0, 0.18);
+  --track: rgba(0, 0, 0, 0.08);
+  --text: #1d1d1f;
+  --heading: #1d1d1f;
+  --fg: #1d1d1f;
+  --fg-2: #4a4a4f;
+  --fg-3: #636368;
+  --fg-4: #6a6a70;
+  --muted: #636368;
+  --title-line: rgba(0, 0, 0, 0.12);
+  --mag-side: #f5f5f7;
+  --code-bg: #1d1d1f;
+  --py: #0066cc;
+  --py-soft: rgba(0, 102, 204, 0.1);
+  --ai: #b04a00;
+  --ai-soft: rgba(176, 74, 0, 0.1);
+  --ok: #1a7a35;
+  --ok-soft: rgba(26, 122, 53, 0.1);
+  --yellow: #8a6400;
+  --yellow-soft: rgba(138, 100, 0, 0.12);
+  --warn: #965500;
+  --danger: #c8232c;
+  --danger-soft: rgba(200, 35, 44, 0.09);
+  --vi: #7440bd;
+  --vi-soft: rgba(116, 64, 189, 0.1);
+  --c2: #7a7a80;
+  --c-mute: #c7c7cc;
+  --cx-ink: #ffffff;        /* 강조색 면 위의 글자. 밝은 테마의 강조색은 모두 짙다 */
+  /* 반전 상자(Tile kind="fill"). -inv 는 그 위의 강조색이라 반대 테마의 색 */
+  --inv: #1d1d1f;
+  --on-inv: #f5f5f7;
+  --on-inv-2: #b4b4ba;
+  --py-inv: #4aa8ff;
+  --ai-inv: #ffa04d;
+  --ok-inv: #45d469;
+  --yellow-inv: #ffd426;
+  --warn-inv: #ffb43d;
+  --danger-inv: #ff7a72;
+  --muted-inv: #a1a1a6;
+  /* editorial 계열: 흰 글자가 올라가는 파란 면 */
+  --blue: #0066cc;
+  --blue-3: #4a7fb5;
+  /* 표지 · 간지 · 큰 숫자에만 쓰는 은은한 그라디언트 글자 */
+  --cu-grad: linear-gradient(100deg, #0066cc 0%, #5b57c9 55%, #a04a9a 100%);
+  --cu-fill: transparent;
+  --cu-light: rgba(0, 102, 204, 0.1);
+}
+
+/* 어두운 테마(기본): 순검정 바탕, 어두운 회색 카드, 거의 흰 글 */
+html.cupertino.dark {
+  --bg: #000000;
+  --surface: #161618;
+  --surface-2: #2c2c2f;
+  --card: #1c1c1f;
+  --card-bg: #1c1c1f;
+  --card-2: #121214;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --track: rgba(255, 255, 255, 0.12);
+  --text: #f5f5f7;
+  --heading: #f5f5f7;
+  --fg: #f5f5f7;
+  --fg-2: #c8c8cd;
+  --fg-3: #a1a1a6;
+  --fg-4: #97979d;
+  --muted: #a1a1a6;
+  --title-line: rgba(255, 255, 255, 0.16);
+  --mag-side: #161618;
+  --code-bg: #161618;
+  --py: #3a9dff;
+  --py-soft: rgba(58, 157, 255, 0.16);
+  --ai: #ffa04d;
+  --ai-soft: rgba(255, 160, 77, 0.15);
+  --ok: #45d469;
+  --ok-soft: rgba(69, 212, 105, 0.15);
+  --yellow: #ffd426;
+  --yellow-soft: rgba(255, 212, 38, 0.14);
+  --warn: #ffb43d;
+  --danger: #ff7a72;
+  --danger-soft: rgba(255, 122, 114, 0.15);
+  --vi: #c199ff;
+  --vi-soft: rgba(193, 153, 255, 0.15);
+  --c2: #8e8e94;
+  --c-mute: #48484c;
+  --cx-ink: #000000;
+  --inv: #f5f5f7;
+  --on-inv: #1d1d1f;
+  --on-inv-2: #4a4a4f;
+  --py-inv: #0066cc;
+  --ai-inv: #b04a00;
+  --ok-inv: #1a7a35;
+  --yellow-inv: #8a6400;
+  --warn-inv: #965500;
+  --danger-inv: #c8232c;
+  --muted-inv: #636368;
+  --blue: #0a68cf;
+  --blue-3: #2b5a8c;
+  --cu-grad: linear-gradient(100deg, #6db8ff 0%, #a9a4ff 55%, #eda6d6 100%);
+  --cu-light: rgba(58, 157, 255, 0.2);
+}
