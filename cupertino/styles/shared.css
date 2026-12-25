@@ -7,8 +7,9 @@
   :root { --sidebar-w: 0px !important; }
 }
 
-/* 두 모드가 함께 쓰는 값. 글자 크기는 rem 기준: 캔버스(1280×720)에서 1rem = 20px */
-html.cupertino {
+/* 두 모드가 함께 쓰는 값. 글자 크기는 rem 기준: 캔버스(1280×720)에서 1rem = 20px
+   .dark 도 적어야 _core/styles/jussam.css 의 html.st-jussam.dark 가 정한 --g1 · --g2 · --c1 · --sh-lo 를 이긴다 */
+html.cupertino, html.cupertino.dark {
   font-size: 20px;
   --sans: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
