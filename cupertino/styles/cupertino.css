@@ -268,6 +268,13 @@ html.cupertino .slidev-layout :is(
   .ed-bars, .ed-stat, .ed-donut, .ed-waffle, .ed-dumbbell, .ed-trend .chart, .ed-trend .fact, .ed-review section, .ed-review .foot,
   .ed-vargrid .target, .ed-vargrid .card, .ed-hypogrid .card, .ed-hypo-row > div, .ed-cancannot .col, .ed-cancannot .notes
 ) { border: 0; border-radius: 20px; }
+/* 파란 면 위의 이름표는 흰색. 어두운 화면의 강조색(--py)은 흰 글자를 올리기에 밝아 짙은 파랑으로 바꾼다 */
+html.cupertino .slidev-layout .ed-flow-step .head .kicker { color: #fff; }
+html.cupertino .slidev-layout .ed-flow-step:nth-child(2) .head { background: var(--blue); }
+html.cupertino .slidev-layout .ed-flow-step .body p { font-size: 0.95rem; }   /* 제목(1rem)보다 작게 */
+html.cupertino .slidev-layout .ed-steptrack .body p { font-size: 0.85rem; }   /* 제목(0.9rem)보다 작게 */
+html.cupertino .slidev-layout .ed-vargrid .badges i.new { color: var(--cx-ink) !important; }
+html.cupertino .slidev-layout .ed-vargrid .target .badges i.new { color: #1d1d1f !important; }   /* 옅은 파랑 면 위 */
 html.cupertino .slidev-layout .ed-review { gap: 0.6rem; }
 html.cupertino .slidev-layout .ed-review .foot { color: var(--cx-ink); }
 html.cupertino .slidev-layout .ed-check { border-top: 0; }
