@@ -169,6 +169,16 @@
 .oa-win { box-sizing: border-box; z-index: 4; display: flex; flex-direction: column; border: 1px solid var(--oa-line2); border-radius: var(--oa-r); background: var(--oa-panel); color: var(--oa-ink); opacity: 0; transform: translateY(10px) scale(0.94); transition: opacity 0.3s, transform 0.45s var(--oa-pop); }
 .oa-win.on { opacity: 1; transform: none; }
 .oa-win.dark { background: #111821; color: #e9eef4; border-color: #2f3b49; }
+/* 밝은 테마의 어두운 창: 굵은 글자 · 색 클래스 · 안에 넣은 컴포넌트가 테마의 어두운 글자색을 쓰지 않게 색 이름을 다시 정한다(강조색은 반전 바탕용 *-inv) */
+:where(html:not(.dark)) .oa-win.dark {
+  --heading: #e9eef4; --text: #e9eef4; --fg: #e9eef4; --fg-2: #c3ccd6; --muted: #93a0ae; --line: #222c38; --line-2: #2f3b49;
+  --card: #111821; --surface: #0d131a; --surface-2: #0a0f15;
+  --py: var(--py-inv); --ai: var(--ai-inv); --ok: var(--ok-inv); --yellow: var(--yellow-inv); --warn: var(--warn-inv); --danger: var(--danger-inv);
+  --oa-ink: var(--text); --oa-sub: var(--fg-2); --oa-mute: var(--muted); --oa-line: var(--line); --oa-line2: var(--line-2);
+  --oa-panel: var(--card); --oa-panel2: var(--surface); --oa-track: var(--surface-2);
+  --oa-grn: var(--ok); --oa-amb: var(--yellow); --oa-blu: var(--py); --oa-red: var(--danger); --oa-danger: var(--danger);
+  --oa-grn-fill: var(--ok); --oa-amb-fill: var(--yellow); --oa-blu-fill: var(--py); --oa-red-fill: var(--danger); --oa-gray-fill: #2f3b49; --oa-on-gray: var(--text);
+}
 .oa-win .win-head { display: flex; align-items: baseline; gap: 8px; padding: 14px 18px 0; }
 .oa-win .win-head b { font-size: 18px; font-weight: 800; } .oa-win .win-head :is(small, em) { font-style: normal; font-size: 13px; color: var(--oa-sub); }
 :is(.oa-win, .oa-chat) .sp { flex: 1; }

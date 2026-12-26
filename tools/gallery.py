@@ -455,7 +455,7 @@ def layouts(theme):
     front, rest = split_front(md)
     front = '\n'.join(ln for ln in front.split('\n') if ln.split(':')[0] not in DECK_KEYS)
     cover = f'---\n{front}\n---\n\n' + COMMENT.sub('', rest.split('\n---\n', 1)[0]).strip()
-    m = re.search(r'\n---\n(layout: section\n.*?)\n---\n(.*?)(?=\n---\n)', md, re.S)
+    m = re.search(r'\n---\n(layout: section(?:\n(?!---\n)[^\n]*)*)\n---\n(.*?)(?=\n---\n)', md, re.S)
     section = f'---\n{m.group(1)}\n---\n\n' + COMMENT.sub('', m.group(2)).strip() if m else SECTION[theme]
     return [('cover', 'cover', '표지 레이아웃', cover, False), ('section', 'section', '간지 레이아웃', section, False)]
 

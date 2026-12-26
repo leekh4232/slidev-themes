@@ -44,11 +44,13 @@
 - onair에 간지 레이아웃 `section`이 생김(`part` · `eyebrow`, 상단 바 `series` · `label` · `badge`). 모든 테마가 `layout: section`을 같은 이름 · 프롭으로 받음
 - 매뉴얼마다 「모든 컴포넌트」 절이 생김. 갤러리는 모든 탭에 같은 칸이 같은 순서로 있음
 - 다른 테마에서 온 컴포넌트는 처음 만든 테마의 글자 크기에 맞춰져 있어 쪽 안에서 크기가 조금 다르게 보일 수 있음
+- `<Win dark>`: 밝은 테마에서 제목과 굵은 글자가 어두운 창에 묻히던 것을 고침(jussam · cupertino · noel · mitten). 색 글자와 작은 설명도 모든 테마에서 어두운 바탕용 색으로 보임
 
 ### 컴포넌트 갤러리
 
 - 새 페이지 [components.html](https://slidev-themes.hossam.kr/components.html): 테마 탭(hossam · onair · jussam · noel · mitten · lab · editorial)을 누르면 그 테마로 실제 빌드해 찍은 컴포넌트 그림으로 바뀜. 칸마다 이름 · 한 줄 설명 · 사용 예
 - 그림과 페이지는 `tools/gallery.py`가 만듦(갤러리 덱 `docs/examples/gallery-<테마>.md` → 빌드 → 640×360 jpg). 매뉴얼 사이드바에서 링크함
+- 갤러리 도구가 hossam · lab의 간지 칸에 다음 쪽까지 넣던 것을 고침(표지 · 간지 뒤 칸의 그림이 한 쪽씩 밀릴 수 있었음)
 
 ### news 테마 삭제
 

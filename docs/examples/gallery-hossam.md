@@ -26,23 +26,6 @@ layout: section
 
 ---
 
-## 변수란 — 값에 붙이는 이름표
-
-- 변수는 값을 담는 **이름표**다. `=` 로 값을 넣는다
-- 이름은 뜻이 드러나게 짓는다: `age`, `user_name`
-
-```python
-age = 20          # 정수
-name = "하늘"     # 문자열
-print(name, age)
-```
-
-<Callout kind="eli5">
-상자에 이름표를 붙여 두면, 나중에 상자를 열지 않아도 이름만으로 찾을 수 있다.
-</Callout>
-
----
-
 <Grid cols="2">
 <Callout kind="eli5">왼쪽 칸</Callout>
 <Callout kind="warn" title="오른쪽 칸">칸 수와 간격은 cols · gap</Callout>

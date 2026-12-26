@@ -144,6 +144,8 @@ html.cupertino .slidev-layout .oa-stat { --c: var(--heading); }
 html.cupertino .slidev-layout .oa-stat:is(.grn, .blu) { --c: var(--py); }
 html.cupertino .slidev-layout .oa-stat.amb { --c: var(--oa-amb); }
 html.cupertino .slidev-layout .oa-stat.red { --c: var(--oa-red); }
+/* 밝은 테마의 어두운 창(_core/styles/onair-parts.css)도 초록 자리는 파랑 */
+html.cupertino .oa-win.dark { --oa-grn: var(--py); --oa-grn-fill: var(--py); }
 html.cupertino .slidev-layout .oa-stat b { font-size: 72px; font-weight: 700; }
 html.cupertino .slidev-layout .oa-stat small { font-size: 20px; }
 html.cupertino .slidev-layout .oa-stat em { font-size: 20px; }
