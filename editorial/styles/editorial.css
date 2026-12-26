@@ -179,6 +179,8 @@ html.editorial .slidev-layout.cover:has(.cover-meta > *) > .oa-side { bottom: 12
 
 /* 파랑 바탕 제목의 굵은 글(제목색과 바탕이 같은 파랑이라 금색으로) */
 :where(html.editorial) .slidev-layout:is(.cover, .section) h1 strong { color: var(--gold); }
+/* 파랑 바탕에 놓은 Hero(_core/styles/talk.css): 단위 · 제목은 흰색, 작은 설명은 조금 옅은 흰색 */
+:where(html.editorial) .slidev-layout:is(.cover, .section) .hero { --fg: var(--on-blue); --heading: var(--on-blue); --fg-3: rgba(255, 255, 255, 0.8); }
 
 /* ---------- 간지 ---------- */
 :where(html.editorial) .slidev-layout.section { display: flex; align-items: center; gap: 2.6rem; padding: 0 5rem; background: var(--blue); color: #fff; }
