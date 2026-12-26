@@ -13,24 +13,24 @@
 [![Open with Slidev](https://img.shields.io/badge/Open%20with%20Slidev-VS%20Code-007ACC)](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-🌐 **소개 페이지 · [slidev-themes.hossam.kr](https://slidev-themes.hossam.kr/)**
+🌐 **소개 페이지 · [hossam.kr/slidev-themes](https://hossam.kr/slidev-themes/)**
 
 [Slidev](https://sli.dev) 테마 여덟 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
-| `hossam` | 강의 | 코딩 수업 교안. 코드 · 프롬프트 · 출력이 많은 쪽 | [hossam.html](https://slidev-themes.hossam.kr/hossam.html) |
-| `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://slidev-themes.hossam.kr/lab.html) |
-| `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://slidev-themes.hossam.kr/jussam.html) |
-| `cupertino` | 발표 | 제품 · 서비스 발표. 한 화면에 큰 문장이나 숫자 하나, 벤토 카드 | [cupertino.html](https://slidev-themes.hossam.kr/cupertino.html) |
-| `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://slidev-themes.hossam.kr/editorial.html) |
-| `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://slidev-themes.hossam.kr/onair.html) |
-| `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 레이아웃 그대로 | [noel.html](https://slidev-themes.hossam.kr/noel.html) |
-| `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 엽서 모양 장소 · 사진 쪽 | [mitten.html](https://slidev-themes.hossam.kr/mitten.html) |
+| `hossam` | 강의 | 코딩 수업 교안. 코드 · 프롬프트 · 출력이 많은 쪽 | [hossam.html](https://hossam.kr/slidev-themes/hossam.html) |
+| `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://hossam.kr/slidev-themes/lab.html) |
+| `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://hossam.kr/slidev-themes/jussam.html) |
+| `cupertino` | 발표 | 제품 · 서비스 발표. 한 화면에 큰 문장이나 숫자 하나, 벤토 카드 | [cupertino.html](https://hossam.kr/slidev-themes/cupertino.html) |
+| `editorial` | 발표 | 분석 보고서 평가 · 피드백. 근거를 표 · 인포그래픽으로 정리 | [editorial.html](https://hossam.kr/slidev-themes/editorial.html) |
+| `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://hossam.kr/slidev-themes/onair.html) |
+| `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 레이아웃 그대로 | [noel.html](https://hossam.kr/slidev-themes/noel.html) |
+| `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 엽서 모양 장소 · 사진 쪽 | [mitten.html](https://hossam.kr/slidev-themes/mitten.html) |
 
-각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 73종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://slidev-themes.hossam.kr/components.html)를 엽니다.
+각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 73종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
 
-`hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://slidev-themes.hossam.kr/hossam.html)에 있습니다.
+`hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://hossam.kr/slidev-themes/hossam.html)에 있습니다.
 
 hossam에 더 들어 있는 것
 
@@ -41,21 +41,21 @@ hossam에 더 들어 있는 것
 - Prompt 안의 코드 펜스는 어두운 상자 하나로 묶어 고정폭 글꼴로 보임
 - ← 키는 클릭 단계를 되돌리지 않고 바로 이전 쪽으로 감
 
-![hossam 표지와 목차 사이드바](docs/img/lecture-cover.jpg)
+![hossam 표지와 목차 사이드바](https://hossam.kr/slidev-themes/img/lecture-cover.jpg)
 
-`jussam`은 특강·발표용 테마입니다. 처음 열면 검정 바탕이고 d 키로 밝게 바꿉니다. 메시 그라디언트 표지 · 파트별 시그니처 색(`part: 1~4`) · 둥근 카드(12px)와 그림자가 특징이고, 카드(Card) · 큰 숫자(Stat `n`) · 히어로(Hero) · 목차(Agenda · NumList · Item) · 전후 비교(BeforeAfter · Side) · 맺음말(Kicker) · 차트(Gauge · Slope · Meter · HBar · Bars · Funnel · Branch · Mul · Formula · 날짜 축 Timeline `events`) · 단계 로드맵(Roadmap) · 좌표 흐름도(NodeMap) · 시대 영역도(Eras) · 그림 채우기(Figure, 흰 받침 `paper`) 컴포넌트가 있습니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시 · 쪽 번호, 카드형 · 웹진형 · 인포그래픽 레이아웃, Callout · Prompt · Output · Steps · Tile · Core · Chip 같은 기본 컴포넌트는 hossam과 같은 방식으로 들어 있습니다. 자세한 내용은 [jussam 사용법](https://slidev-themes.hossam.kr/jussam.html)에 있습니다.
+`jussam`은 특강·발표용 테마입니다. 처음 열면 검정 바탕이고 d 키로 밝게 바꿉니다. 메시 그라디언트 표지 · 파트별 시그니처 색(`part: 1~4`) · 둥근 카드(12px)와 그림자가 특징이고, 카드(Card) · 큰 숫자(Stat `n`) · 히어로(Hero) · 목차(Agenda · NumList · Item) · 전후 비교(BeforeAfter · Side) · 맺음말(Kicker) · 차트(Gauge · Slope · Meter · HBar · Bars · Funnel · Branch · Mul · Formula · 날짜 축 Timeline `events`) · 단계 로드맵(Roadmap) · 좌표 흐름도(NodeMap) · 시대 영역도(Eras) · 그림 채우기(Figure, 흰 받침 `paper`) 컴포넌트가 있습니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시 · 쪽 번호, 카드형 · 웹진형 · 인포그래픽 레이아웃, Callout · Prompt · Output · Steps · Tile · Core · Chip 같은 기본 컴포넌트는 hossam과 같은 방식으로 들어 있습니다. 자세한 내용은 [jussam 사용법](https://hossam.kr/slidev-themes/jussam.html)에 있습니다.
 
-![jussam 표지](docs/img/jussam-cover.jpg)
+![jussam 표지](https://hossam.kr/slidev-themes/img/jussam-cover.jpg)
 
-`lab`은 LAB 실습용 테마입니다. hossam의 사이드바 · 원고 보기 · 직각 상자를 쓰면서 상자를 옅은 색 면으로 칠하고, 코딩 테스트 문제 상자(Problem: `tier` 맛보기 · 필수 · 도전, `level` · `id`(프로그래머스 번호) · `source` · `time`(예상 소요시간))가 있습니다. 덱 헤더에 `palette: teal`을 적으면 흰 바탕에 어울리는 청록 · 남색으로 바뀝니다. 자세한 내용은 [lab 사용법](https://slidev-themes.hossam.kr/lab.html)에 있습니다.
+`lab`은 LAB 실습용 테마입니다. hossam의 사이드바 · 원고 보기 · 직각 상자를 쓰면서 상자를 옅은 색 면으로 칠하고, 코딩 테스트 문제 상자(Problem: `tier` 맛보기 · 필수 · 도전, `level` · `id`(프로그래머스 번호) · `source` · `time`(예상 소요시간))가 있습니다. 덱 헤더에 `palette: teal`을 적으면 흰 바탕에 어울리는 청록 · 남색으로 바뀝니다. 자세한 내용은 [lab 사용법](https://hossam.kr/slidev-themes/lab.html)에 있습니다.
 
-![lab 문제 상자](docs/img/lab-problem.jpg)
+![lab 문제 상자](https://hossam.kr/slidev-themes/img/lab-problem.jpg)
 
-`editorial`은 보고서 · 평가 자료처럼 숫자와 근거를 차분하게 보여 주는 발표용 테마입니다. 연세블루 색면과 금색 가는 선, 굵은 제목과 가는 큰 번호를 대비시킨 편집 디자인이고 상자는 모두 직각입니다. 표지 · 간지 · 블록형(blocks) 레이아웃과, 배열만 넘기면 그려지는 인포그래픽 컴포넌트 15종(Bars · Trend · Dumbbell · Donut · Waffle · Flow · Lanes · Hypo · HypoGrid · VarGrid · Stats · Checklist · StepTrack · CanCannot · Review)이 있습니다. 차트와 숫자 칸은 쪽이 열릴 때 차례로 그려집니다. 자세한 내용은 [editorial 사용법](https://slidev-themes.hossam.kr/editorial.html)에 있습니다.
+`editorial`은 보고서 · 평가 자료처럼 숫자와 근거를 차분하게 보여 주는 발표용 테마입니다. 연세블루 색면과 금색 가는 선, 굵은 제목과 가는 큰 번호를 대비시킨 편집 디자인이고 상자는 모두 직각입니다. 표지 · 간지 · 블록형(blocks) 레이아웃과, 배열만 넘기면 그려지는 인포그래픽 컴포넌트 15종(Bars · Trend · Dumbbell · Donut · Waffle · Flow · Lanes · Hypo · HypoGrid · VarGrid · Stats · Checklist · StepTrack · CanCannot · Review)이 있습니다. 차트와 숫자 칸은 쪽이 열릴 때 차례로 그려집니다. 자세한 내용은 [editorial 사용법](https://hossam.kr/slidev-themes/editorial.html)에 있습니다.
 
-![editorial 표지](docs/img/editorial-cover.jpg)
+![editorial 표지](https://hossam.kr/slidev-themes/img/editorial-cover.jpg)
 
-`onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 칸(사람 아이콘 · 내 그림 · 립싱크 영상)을 세우고, `hostCamera: true`면 그 칸에 웹캠 영상을 띄웁니다(발표는 크롬에서 개발 서버 주소로 엽니다). 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://slidev-themes.hossam.kr/onair.html)에 있습니다.
+`onair`는 유튜브 영상을 녹화할 때 화면에 띄우는 테마입니다. 처음 열면 어두운 바탕이고 d 키로 밝게 바꿉니다. 쪽 프런트매터의 `series` · `part` · `label` · `badge`로 위에 시리즈 바를 붙이고, `host: right | left`로 진행자 칸(사람 아이콘 · 내 그림 · 립싱크 영상)을 세우고, `hostCamera: true`면 그 칸에 웹캠 영상을 띄웁니다(발표는 크롬에서 개발 서버 주소로 엽니다). 기본 쪽은 카드(Card) · 큰 숫자(Stat) · 막대(Bars) · 표를 흘려 놓는 카드 쪽이고, `head`(단계별 제목)를 적으면 가운데에 흰 보드(1000 × 500)가 놓입니다. 보드에서는 `clicks`로 정한 단계마다 Flow(흐름도 · 조직도) · Chat(채팅) · Gantt(일정 막대) · Cursor(마우스) · Stamp(도장) · Win(작은 창)이 움직이고, `camera`로 확대하고 픽셀 로봇(Bot)이 표정을 바꿉니다. 동영상은 `video` 레이아웃(한 쪽 가득)이나 Clip 컴포넌트로 넣으면 그 쪽에 들어설 때 재생하고 넘기면 멈춥니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시는 hossam과 같고, 녹화할 때는 `sidebar: false`로 버튼까지 없앨 수 있습니다. 자세한 내용은 [onair 사용법](https://hossam.kr/slidev-themes/onair.html)에 있습니다.
 
 onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossam과 같고 색 · 둥근 모서리는 onair에 맞춤)
 
@@ -66,9 +66,9 @@ onair에 더 들어 있는 것(hossam에서 옮긴 컴포넌트, 프롭은 hossa
 - 그림: Mascot(claude · codex · genai · user 캐릭터, `pose` 배열이면 단계별) · Glyph(folder · file · terminal · chat) · AgentLoop(목표 → 계획 → 실행 → 확인 반복 도식)
 - 색 이름은 hossam과 같음(`py` 파랑 · `ai` 주황 · `ok` 초록 · `yellow` · `warn` 노랑 · `danger` 빨강 · `muted` 회색)
 - Chip · Stat은 받은 프롭으로 모양을 고름. onair에서 프롭 없이 쓰면 Pill · Metric 모양이고, hossam 프롭(`color` · `value` …)을 주면 hossam 모양
-- 쓰는 법은 [onair 사용법 · hossam에서 옮긴 컴포넌트](https://slidev-themes.hossam.kr/onair.html#hossam-parts)에 있음
+- 쓰는 법은 [onair 사용법 · hossam에서 옮긴 컴포넌트](https://hossam.kr/slidev-themes/onair.html#hossam-parts)에 있음
 
-![onair 흐름도](docs/img/onair-flow-4.jpg)
+![onair 흐름도](https://hossam.kr/slidev-themes/img/onair-flow-4.jpg)
 
 `cupertino`는 큰 무대 발표용 테마입니다. 순검정 바탕 가운데에 아주 큰 제목과 짧은 보조 문장을 두고, 한 화면에 메시지 하나만 보여 줍니다. 처음 열면 어두운 바탕이고 d 키나 `colorMode: light`로 흰 바탕이 됩니다. 이 테마만 목차 사이드바의 기본값이 끔입니다. 애플 발표 무대의 분위기를 참고해 새로 만든 **비공식 테마이며 애플(Apple Inc.)과 관계가 없습니다.** 애플의 글꼴 파일 · 로고 · 제품 사진은 들어 있지 않습니다.
 
@@ -79,14 +79,14 @@ cupertino에서 쪽을 만드는 법
 - 큰 숫자: `<Metric top="…" v="42만" sub="…" big />`
 - 비교: `<BeforeAfter>` 안에 `<Side from>` · `<Side to>`
 - 벤토 카드: `layout: cards` + `class: bento`, 칸에 `wide`(두 칸 폭) · `tall`(두 칸 높이)
-- 자세한 내용은 [cupertino 사용법](https://slidev-themes.hossam.kr/cupertino.html)에 있음
+- 자세한 내용은 [cupertino 사용법](https://hossam.kr/slidev-themes/cupertino.html)에 있음
 
-![cupertino 벤토 카드](docs/img/cupertino-bento.jpg)
+![cupertino 벤토 카드](https://hossam.kr/slidev-themes/img/cupertino-bento.jpg)
 
-`noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos)을 엽서처럼 꾸밉니다. 두 테마 모두 jussam과 같은 레이아웃과 컴포넌트를 써서 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://slidev-themes.hossam.kr/noel.html) · [mitten 사용법](https://slidev-themes.hossam.kr/mitten.html)에 있습니다.
+`noel`과 `mitten`은 jussam을 바탕으로 만든 시즌 테마입니다. `noel`은 짙은 전나무색 밤 바탕에 금색 가는 선 · 빨강 포인트 · 명조 제목을 쓰고 눈이 천천히 내리는 크리스마스 테마입니다. `mitten`은 눈송이와 목도리 줄무늬로 꾸민 귀여운 겨울 테마로, 장소 소개(place)와 사진 모음(photos)을 엽서처럼 꾸밉니다. 두 테마 모두 jussam과 같은 레이아웃과 컴포넌트를 써서 테마 경로만 바꾸면 jussam 덱을 그대로 열 수 있습니다. 자세한 내용은 [noel 사용법](https://hossam.kr/slidev-themes/noel.html) · [mitten 사용법](https://hossam.kr/slidev-themes/mitten.html)에 있습니다.
 
-![noel 표지](docs/img/noel-cover.jpg)
-![mitten 장소 소개](docs/img/mitten-place.jpg)
+![noel 표지](https://hossam.kr/slidev-themes/img/noel-cover.jpg)
+![mitten 장소 소개](https://hossam.kr/slidev-themes/img/mitten-place.jpg)
 
 ## 쓰는 법
 
@@ -136,8 +136,8 @@ editorial/  보고서 발표 테마. layouts/(cover · section, 나머지는 _co
 onair/      영상 녹화용 테마. layouts/(cover · section · default, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 계열). styles/(shared.css · mitten-skin.css)
-docs/       소개 페이지 · 테마별 매뉴얼(<테마>.html) · 컴포넌트 갤러리(components.html) · 화면(img/) · 예제 덱(examples/)
-tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(docs/components.html)와 그 그림을 만든다
+docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)
+tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다
 ```
 
 각 테마의 `package.json` `slidev.defaults`에 화면 비율 · 캔버스 폭 · 글꼴 기본값이 있습니다. 컴포넌트의 프롭은 각 `.vue` 파일 머리 주석과 매뉴얼에 있습니다.

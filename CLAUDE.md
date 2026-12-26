@@ -8,7 +8,9 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 
 테마는 `@slidev/types` · `@slidev/theme-default` 같은 패키지를 import하지 않습니다. 테마 폴더를 경로로 열 때 그 패키지를 찾지 못해 실행이 멈추거나 스타일이 통째로 빠지기 때문입니다. 필요한 스타일은 저장소 안에 복사해 둡니다(`_core/styles/layouts.css`).
 
-**테마를 고치면 그 테마를 설명하는 html도 반드시 함께 고칩니다.** 테마 폴더(`<테마>/`)의 파일을 하나라도 바꿨으면 같은 커밋에서 매뉴얼 `docs/<테마>.html`을 맞추고, 화면이 달라졌으면 `docs/img/`의 캡처도 다시 찍습니다. 소개 페이지 `docs/index.html`에 실린 내용이 달라졌으면 그것도 고칩니다. 겉으로 드러나는 변화가 없어 고칠 문장이 없을 때도 매뉴얼을 열어 확인한 뒤에 넘어갑니다. html을 맞추지 않은 테마 변경은 push하지 않습니다. 자세한 순서는 아래 「1. 문서 갱신」에 있습니다.
+**소개 페이지 · 매뉴얼 · 갤러리 · 화면 캡처는 이 저장소에 없습니다.** 원본은 `leekh4232/hossam-main` 저장소의 `slidev-themes/`이고, 그 저장소의 `main`에 push하면 https://hossam.kr/slidev-themes/ 에 공개됩니다. 아래에서 `<사이트>/`는 그 폴더(이 맥은 `~/orca/repos/hossam-main/slidev-themes/`)를 뜻합니다.
+
+**테마를 고치면 그 테마를 설명하는 html도 반드시 함께 고칩니다.** 테마 폴더(`<테마>/`)의 파일을 하나라도 바꿨으면 매뉴얼 `<사이트>/<테마>.html`도 맞추고, 화면이 달라졌으면 `<사이트>/img/`의 캡처도 다시 찍습니다. 소개 페이지 `<사이트>/index.html`에 실린 내용이 달라졌으면 그것도 고칩니다. 겉으로 드러나는 변화가 없어 고칠 문장이 없을 때도 매뉴얼을 열어 확인한 뒤에 넘어갑니다. html을 맞추지 않은 테마 변경은 push하지 않고, 두 저장소를 이어서 push합니다. 자세한 순서는 아래 「1. 문서 갱신」에 있습니다.
 
 응답과 문서는 한글로 씁니다. 코드, 커밋 메시지는 원래 언어를 유지합니다.
 
@@ -24,24 +26,25 @@ VS Code 확장 **Open with Slidev**(`/Users/leekh/open-with-slidev`)는 테마�
 | `editorial/` | 보고서 발표 테마. `html.editorial` 아래. 인포그래픽 컴포넌트 15종(차트는 등장 애니메이션, 원본은 `_core/components`, Bars · Flow는 `items` · `steps` 프롭 모양). `feedback-viz-followup` 스킬이 씁니다 |
 | `onair/` | 유튜브 영상 녹화용 테마. `html.onair` 아래(`styles/onair.css`), 사이드바는 `_core/global-top.vue`를 `board` 프롭으로 씀(원고 보기의 프런트매터 글). 사이드바 색 · 모서리는 `onair.css`의 `--toc-*` 변수. 색은 `--oa-*` 토큰 두 벌(밝음 · 어두움)이고 흰 보드(`.oa-board`) 안은 늘 밝은 색, 영상 위(`.oa-video`) · `.oa-win.dark`는 늘 어두운 색. 레이아웃 cover · section(간지, `part` · `eyebrow`) · default · video. default는 쪽 프런트매터 `head` · `camera` · `board`가 없으면 카드 쪽, 있으면 보드 쪽(1000×500, 좌표는 보드 기준 px. 자리 · 배율은 `_core/components/parts/Board.vue`가 계산). 움직임은 Slidev 클릭 수(`$clicks`)로 하고 도우미는 `_core/step.ts`(`useStep`: 배열 값을 단계로 고르기 · `at`/`until`, `at()`: 확대한 본문에서 좌표 맞추기, `mark`: 제목의 `**초록**` `*주황*`). 쪽 프런트매터 `clicks`(테마 컴포넌트는 Slidev가 셀 수 없어 반드시 적음). 영상 키는 `clip`(`src`는 Slidev의 md 불러오기 키라 쓰면 쪽이 사라짐). 컴포넌트는 모두 `_core/components`(`setup/main.ts`가 `html.st-round`를 붙여 둥근 모양). 13종(Card · Stat · Bars · Clip · Host · Chip · Flow · Chat · Gantt · Cursor · Bot · Stamp · Win, 스타일은 `onair.css`의 `.oa-*`. Chip · Flow · Stat은 프롭 없이 쓰면 `Pill` · `NodeFlow` · `Metric` 모양)과 레이아웃이 쓰는 SeriesBar · StepHead, hossam과 같은 컴포넌트 18종(Callout · Prompt · Output · Steps · Timeline · Tile · Core · Grid · YoutubeCard · Punch · Strike · Versus · Quote · DoDont · Pick · Mascot · Glyph · AgentLoop, 스타일 `styles/hossam-parts.css`가 hossam 색 이름(`--py` …)을 `--oa-*` 토큰에 이음). 목차 제목은 `# 제목`이 없으면 `title` → `label` → `head` 첫 글. 원래 코드와 다른 점: 쪽 번호는 레이아웃이 그림, 넘침은 보드 안을 따로 잼. 매뉴얼 머리의 움직이는 모습은 `docs/img/onair-motion.mp4`. 예제 영상은 `docs/examples/public/clips/`(덱 옆 `public/`만 빌드에 복사됨) |
 | `noel/` · `mitten/` | jussam 계열 공용 규칙(`_core/styles/jussam.css`, mitten은 `jussam-extra.css`도)을 쓰는 시즌 테마. 색 · 장식은 `styles/noel-skin.css` · `styles/mitten-skin.css`. |
-| `docs/index.html` | 소개 페이지 https://slidev-themes.hossam.kr (`docs/CNAME`). 라이트, 한 페이지. 테마 고르기 표와 테마별 미리보기 썸네일 |
-| `docs/llms.txt` · `docs/robots.txt` · `docs/sitemap.xml` | AI · 크롤러용. `llms.txt`는 사이트 요약(마크다운)과 문서 링크. 각 html `<head>`에는 JSON-LD 구조화 데이터와 `llms.txt` 링크가 있습니다 |
-| `docs/<테마>.html` | 테마 매뉴얼(미리보기 · 설정 · 사이드바 · 글쓰기 · 레이아웃 · 컴포넌트). 맨 위 `#preview`에 쪽 모양 미리보기 격자(`.gallery`). 스타일은 `docs/manual.css`(라이트, 왼쪽 사이드바에 문서 링크와 목차). 코드 블록은 Prism.js로 칠하고 색은 `docs/code.css`(html 공통) |
-| `docs/lightbox.js` | 매뉴얼 미리보기 격자(`.gallery`)의 그림을 누르면 jpg로 이동하지 않고 그 자리에서 크게 띄움(← → 앞뒤, Esc · 바깥 누르기로 닫기). 스타일은 `docs/manual.css` 끝. 매뉴얼 html마다 `</body>` 앞에서 불러오므로 새 매뉴얼을 만들 때도 넣습니다 |
-| `docs/img/` | 매뉴얼과 소개 페이지의 화면 캡처 (960×540 jpg, `<테마>-<이름>.jpg`. hossam의 옛 캡처는 `lecture-*`). Open with Slidev 소개 페이지도 여기 그림을 씁니다 |
+| `<사이트>/index.html` | 소개 페이지 https://hossam.kr/slidev-themes/ . 라이트, 한 페이지. 테마 고르기 표와 테마별 미리보기 썸네일 |
+| `<사이트>/llms.txt` | AI용 사이트 요약(마크다운)과 문서 링크. 각 html `<head>`에는 JSON-LD 구조화 데이터와 `llms.txt` 링크가 있습니다. 페이지 주소는 hossam-main 루트의 `sitemap.xml`에 적습니다 |
+| `<사이트>/<테마>.html` | 테마 매뉴얼(미리보기 · 설정 · 사이드바 · 글쓰기 · 레이아웃 · 컴포넌트). 맨 위 `#preview`에 쪽 모양 미리보기 격자(`.gallery`). 스타일은 `manual.css`(라이트, 왼쪽 사이드바에 문서 링크와 목차). 코드 블록은 Prism.js로 칠하고 색은 `code.css`(html 공통). 맨 위 「hossam.kr · 블로그」 메뉴의 모양은 hossam-main의 `apps/hossam-nav.css` |
+| `<사이트>/lightbox.js` | 매뉴얼 미리보기 격자(`.gallery`)의 그림을 누르면 jpg로 이동하지 않고 그 자리에서 크게 띄움(← → 앞뒤, Esc · 바깥 누르기로 닫기). 스타일은 `manual.css` 끝. 매뉴얼 html마다 `</body>` 앞에서 불러오므로 새 매뉴얼을 만들 때도 넣습니다 |
+| `<사이트>/img/` | 매뉴얼 · 소개 페이지 · 이 저장소 README의 화면 캡처 (960×540 jpg, `<테마>-<이름>.jpg`. hossam의 옛 캡처는 `lecture-*`). |
 | `docs/examples/` | 예제 덱 `lecture-example.md`(hossam) · `lab-example.md` · `lab-teal-example.md` · `jussam-example.md` · `cupertino-example.md` · `editorial-example.md` · `onair-example.md` · `noel-example.md` · `mitten-example.md`. 예제 그림은 `img/`, 예제 영상은 `public/clips/` |
+| `docs/index.html` · `docs/404.html` | https://leekh4232.github.io/slidev-themes/ 로 온 사람을 https://hossam.kr/slidev-themes/ 의 같은 이름 쪽으로 보내는 안내 쪽. 이 저장소의 GitHub Pages(`main`의 `/docs`)가 띄웁니다 |
 | `tools/capture.py` | 빌드한 예제 덱에서 미리보기 그림을 찍는 도구(사용법은 파일 머리 주석) |
-| `docs/components.html` · `tools/gallery.py` | 테마 탭으로 바꿔 보는 컴포넌트 갤러리(모든 탭에 같은 칸, 모양이 여럿인 이름은 모양마다 칸). 그림은 테마마다 갤러리 덱(`docs/examples/gallery-<테마>.md`, 도구가 만듦)을 빌드해 찍은 640×360 jpg(`docs/img/gallery/`). 컴포넌트를 더하거나 사용 예를 바꾸면 `tools/gallery.py`의 `add()`를 고치고 decks → 빌드 → shots → page 순서로 다시 만듭니다(사용법은 파일 머리 주석). 스타일 `docs/gallery.css`, 외부 자원 · 스크립트 없음 |
+| `<사이트>/components.html` · `tools/gallery.py` | 테마 탭으로 바꿔 보는 컴포넌트 갤러리(모든 탭에 같은 칸, 모양이 여럿인 이름은 모양마다 칸). 그림은 테마마다 갤러리 덱(`docs/examples/gallery-<테마>.md`, 도구가 만듦)을 빌드해 찍은 640×360 jpg(`<사이트>/img/gallery/`). 컴포넌트를 더하거나 사용 예를 바꾸면 `tools/gallery.py`의 `add()`를 고치고 decks → 빌드 → shots → page 순서로 다시 만듭니다(사용법은 파일 머리 주석). 저장 위치는 환경 변수 `SLIDEV_THEMES_SITE`로 바꿉니다. 스타일 `gallery.css`, 외부 자원 · 스크립트 없음 |
 | `README.md` | 배지, 테마 고르기 표, 쓰는 법, 예제 덱, 폴더 구조 |
 
 ## 테마를 고친 뒤에는 항상 아래 1~3을 이 순서로 합니다
 
 ### 1. 문서 갱신
 
-- 레이아웃 · 컴포넌트 · 프롭 · 프런트매터가 바뀌면 그 테마의 매뉴얼(`docs/<테마>.html`), 예제 덱, README를 맞춥니다. 화면이 달라졌으면 `tools/capture.py`로 `docs/img/`의 캡처를 다시 찍고, 매뉴얼의 미리보기 격자도 맞춥니다. 새 테마를 더하면 매뉴얼(미리보기 포함) · 예제 덱 · 소개 페이지 카드 · 모든 매뉴얼의 사이드바 문서 링크를 함께 만듭니다.
+- 레이아웃 · 컴포넌트 · 프롭 · 프런트매터가 바뀌면 그 테마의 매뉴얼(`<사이트>/<테마>.html`), 예제 덱, README를 맞춥니다. 화면이 달라졌으면 `tools/capture.py`로 `<사이트>/img/`의 캡처를 다시 찍고, 매뉴얼의 미리보기 격자도 맞춥니다. 새 테마를 더하면 매뉴얼(미리보기 포함) · 예제 덱 · 소개 페이지 카드 · 모든 매뉴얼의 사이드바 문서 링크를 함께 만듭니다.
 - 매뉴얼 페이지의 목차(`<nav class="toc">`)는 그 페이지의 `<h2 id>` 목록과 같아야 합니다.
 - **제거된 기능은 "제거됨"이라고 쓰지 않고 아예 언급하지 않습니다.**
-- 기능 · 명령 · 메뉴 · 요구 버전이 바뀌면 `docs/llms.txt`의 요약과 html `<head>`의 JSON-LD(`description` · `softwareRequirements`)도 맞춥니다. 페이지를 더하거나 빼면 `docs/sitemap.xml`도 고칩니다.
+- 기능 · 명령 · 메뉴 · 요구 버전이 바뀌면 `<사이트>/llms.txt`의 요약과 html `<head>`의 JSON-LD(`description` · `softwareRequirements`)도 맞춥니다. 페이지를 더하거나 빼면 hossam-main 루트의 `sitemap.xml`도 고칩니다.
 - 소개 페이지는 테마가 무엇인지만 짧게 씁니다. 자세한 내용은 매뉴얼에 둡니다.
 
 ### 2. 테스트
@@ -65,4 +68,5 @@ git add -A && git commit -m "<type>: <요약>" && git push origin main
 ```
 
 - 커밋 메시지는 영어 Conventional Commits 형식(`feat:` · `fix:` · `docs:`)을 씁니다.
+- `<사이트>/`를 고쳤으면 이어서 hossam-main에서도 커밋하고 push합니다. 다른 작업의 변경이 섞이지 않게 `slidev-themes/`와 `sitemap.xml`만 골라 커밋하고, 커밋 메시지는 그 저장소의 관례(한글)를 따릅니다. 그 폴더에 다른 작업의 변경이 남아 있으면 임시 워크트리에서 고칩니다.
 - 테스트에 실패하면 push하지 않습니다.

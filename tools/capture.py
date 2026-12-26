@@ -5,7 +5,7 @@
 
 예:
   npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/lab-example.md --out /tmp/lab-dist
-  python3 tools/capture.py /tmp/lab-dist docs/img/lab "1:cover,2:section,5:problem" --mode dark
+  python3 tools/capture.py /tmp/lab-dist ~/orca/repos/hossam-main/slidev-themes/img/lab "1:cover,2:section,5:problem" --mode dark
 
 - 빌드 폴더를 루트로 띄운다(하위 경로로 열면 자원 경로가 깨져 빈 화면이 나온다)
 - 사이드바는 접고 ☰ 버튼은 숨겨 슬라이드만 찍는다(--sidebar 를 주면 펼친 채 찍는다). 애니메이션을 꺼서 클릭 단계(v-click)가 모두 보인 상태로 찍는다

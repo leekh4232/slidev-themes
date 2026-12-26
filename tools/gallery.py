@@ -1,13 +1,15 @@
-"""컴포넌트 갤러리(docs/components.html)를 만든다. 그림은 테마마다 실제로 빌드해 찍은 모양이다.
+"""컴포넌트 갤러리(https://hossam.kr/slidev-themes/components.html)를 만든다. 그림은 테마마다 실제로 빌드해 찍은 모양이다.
 
 사용법(저장소 루트에서):
   python3 tools/gallery.py decks              # docs/examples/gallery-<테마>.md 를 만든다(컴포넌트 하나에 한 쪽)
   for t in hossam onair jussam cupertino noel mitten lab editorial; do
     npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/gallery-$t.md --out /tmp/gallery/$t
   done
-  python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 docs/img/gallery/<테마>-<이름>.jpg (640×360)
-  python3 tools/gallery.py page               # docs/components.html
+  python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 <사이트>/img/gallery/<테마>-<이름>.jpg (640×360)
+  python3 tools/gallery.py page               # <사이트>/components.html
 
+- <사이트>는 hossam-main 저장소의 slidev-themes 폴더다. 기본은 ~/orca/repos/hossam-main/slidev-themes 이고,
+  다른 곳(임시 워크트리 등)이면 환경 변수 SLIDEV_THEMES_SITE 에 그 폴더를 적는다
 - 모든 테마가 _core/components 의 같은 컴포넌트를 쓴다. 탭마다 같은 칸이 같은 순서로 있고 그림만 그 테마 모양이다
 - 사용 예(SNIPPETS)는 매뉴얼의 예에서 줄였다. 쪽 본문이 그대로 사용 예로 실린다
 - 프롭으로 모양을 고르는 이름(Card · Bars · Flow · Stat · Chip)과 Timeline 은 모양마다 칸을 따로 둔다(add 의 v)
@@ -15,6 +17,7 @@
 - 칸마다 유형(KINDS)이 있고, 페이지 위의 유형 단추(라디오 · CSS)로 고른 유형만 보인다. 탭을 바꿔도 고른 유형은 그대로임
 """
 import html
+import os
 import re
 import subprocess
 import sys
@@ -23,6 +26,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = Path(os.environ.get('SLIDEV_THEMES_SITE', '~/orca/repos/hossam-main/slidev-themes')).expanduser()
 # 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
 THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
 EXAMPLE = {'hossam': 'lecture'}                          # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
@@ -470,7 +474,7 @@ def decks():
 
 
 def shots(dist_root):
-    out_dir = ROOT / 'docs/img/gallery'
+    out_dir = SITE / 'img/gallery'
     out_dir.mkdir(parents=True, exist_ok=True)
     cs, _ = cells()
     for t, mode in THEMES.items():
@@ -511,7 +515,7 @@ def page():
         tabs.append(f'<input type="radio" name="kind" id="f-{k}"><label class="f" for="f-{k}">{label}</label>')
         show += f'\n#f-{k}:checked ~ .panel article:not(.k-{k}) {{ display: none; }}'
     out = TEMPLATE.replace('{{SHOW}}', show).replace('{{TABS}}', '\n'.join(tabs)).replace('{{PANELS}}', '\n'.join(panels))
-    (ROOT / 'docs/components.html').write_text(out)
+    (SITE / 'components.html').write_text(out)
 
 
 TEMPLATE = '''<!doctype html>
@@ -522,13 +526,16 @@ TEMPLATE = '''<!doctype html>
 <title>컴포넌트 갤러리 · Slidev Themes</title>
 <meta name="description" content="Slidev Themes의 컴포넌트를 테마별로 실제 그린 모양으로 모아 본 갤러리. 칸마다 이름, 한 줄 설명, 사용 예">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://hossam.kr/slidev-themes/components.html">
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="../apps/hossam-nav.css">
 <style>{{SHOW}}</style>
 </head>
 <body>
-<!-- tools/gallery.py page 가 만든 파일. 그림은 docs/img/gallery/ -->
-<header><a class="brand" href="index.html">Slidev Themes</a><h1>컴포넌트 갤러리</h1>
+<nav class="hossam-nav" data-app="slidev-themes" aria-label="호쌤 사이트"><div><a href="https://hossam.kr/">hossam.kr</a><a href="https://blog.hossam.kr/">블로그</a></div></nav>
+<!-- slidev-themes 저장소의 tools/gallery.py page 가 만든 파일. 그림은 img/gallery/ -->
+<header><a class="brand" href="./">Slidev Themes</a><h1>컴포넌트 갤러리</h1>
 <p>모든 테마가 같은 컴포넌트를 씁니다. 테마 탭을 누르면 같은 코드를 그 테마로 빌드해 찍은 모양으로 바뀝니다. 그림 아래 코드는 그 그림을 만든 쪽 본문입니다. Card · Bars · Flow · Stat · Chip은 받은 프롭으로 모양을 고르므로 모양마다 칸을 따로 둡니다. 탭마다 맨 앞에 그 테마의 표지 · 간지가 있고, 유형 단추로 고른 유형만 볼 수 있습니다.</p></header>
 <main>
 {{TABS}}
