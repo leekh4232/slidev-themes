@@ -66,4 +66,4 @@ author: 홍길동 강사    # 생략 가능. 표지 부제 아래 작성자
 - [jussam 소스](https://github.com/leekh4232/slidev-themes/tree/main/jussam)
 - [cupertino 소스](https://github.com/leekh4232/slidev-themes/tree/main/cupertino)
 - [lab 소스](https://github.com/leekh4232/slidev-themes/tree/main/lab) · [editorial 소스](https://github.com/leekh4232/slidev-themes/tree/main/editorial) · [onair 소스](https://github.com/leekh4232/slidev-themes/tree/main/onair) · [noel 소스](https://github.com/leekh4232/slidev-themes/tree/main/noel) · [mitten 소스](https://github.com/leekh4232/slidev-themes/tree/main/mitten)
-- [Open with Slidev](https://open-with-slidev.hossam.kr/llms.txt): 이 테마를 VS Code에서 바로 여는 확장
+- [Open with Slidev](https://hossam.kr/apps/hossam-open-with-slidev-for-vscode/llms.txt): 이 테마를 VS Code에서 바로 여는 확장
