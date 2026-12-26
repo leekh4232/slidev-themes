@@ -7,6 +7,8 @@ author: 동네 산책 모임
 layout: cover
 eyebrow: winter day trip · 2026
 footer: 동네 산책 모임 / 2026년 12월
+defaults:
+  bar: false   # part 를 색으로만 쓰는 덱이라 상단 바를 끈다
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->

@@ -6,6 +6,8 @@ author: 플랫폼팀
 layout: cover
 eyebrow: engineering review · 2026 Q3
 footer: 플랫폼팀 / 2026년 10월
+defaults:
+  bar: false   # part 를 색으로만 쓰는 덱이라 상단 바를 끈다
 ---
 
 <!-- tools/gallery.py 가 만든 파일. 고치려면 그 도구의 사용 예를 고친 뒤 다시 만든다 -->
