@@ -12,7 +12,7 @@ html.seoga .slidev-layout :is(
   table, .src, .note, .fig-cap, .callout-tag, .problem-head,
   .bars, .hbar-box, .funnel-box, .meter, .gauge-card, .slope, .tlx, .roadmap, .nodemap, .eras, .formula, .stat-big .foot,
   .oa-bar, .oa-bars, .oa-gantt, .oa-chat, .oa-win, .oa-flow, .versus,
-  .ed-bars, .ed-trend, .ed-dumbbell, .ed-donut, .ed-waffle, .ed-stats, .ed-check, .ed-steptrack, .ed-vargrid, .ed-hypo, .ed-hypogrid, .ed-lanes, .ed-flow
+  .ed-bars, .ed-trend, .ed-dumbbell, .ed-donut, .ed-waffle, .ed-stats, .ed-check, .ed-steptrack, .ed-vargrid, .ed-hypo, .ed-hypogrid, .ed-lanes, .ed-flow, .ed-review, .ed-cancannot
 ) { font-family: var(--sans); }
 /* 큰 한자: 본문 어디서나 <span class="hanja">溫故</span> */
 html.seoga .slidev-layout .hanja { font-family: var(--hanja); font-weight: 400; letter-spacing: 0.04em; }
@@ -51,6 +51,15 @@ html.seoga .slidev-layout .eyebrow.acc { font-size: 0.75rem; letter-spacing: 0.0
 html.seoga .slidev-layout th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; }
 html.seoga .slidev-layout .src { font-size: 0.62rem; }
 
+/* ── 카드 안 목록: 공용 규칙은 글머리 자리를 두지 않아 가로선이 첫 글자에 겹친다 ── */
+html.seoga .slidev-layout.cards > div ul:not([class]) > li,
+html.seoga .slidev-layout .card ul:not([class]) > li { margin-left: 0; padding-left: 1.1rem; }
+
+/* ── 다른 테마의 색이 박힌 곳: 큰 숫자의 무지개색, 출력 상자와 어두운 창의 남색 ── */
+html.seoga .slidev-layout .grad { background-image: linear-gradient(96deg, var(--g1), var(--g2)); }
+html.seoga .slidev-layout .callout.output { background: var(--code-bg) !important; }
+html.seoga .slidev-layout .oa-win.dark { background: #1c140c; border-color: #5b3f26; color: #fff3d6; }
+
 /* 파트 색: 금빛, 주홍, 풀빛, 옥빛. 뒤 색은 늘 등불 빛 */
 html.seoga.dark .part-1 { --g1: #ffd98a; --g2: #f0a04b; }
 html.seoga.dark .part-2 { --g1: #f4937f; --g2: #ffc46a; }
@@ -62,9 +71,12 @@ html.seoga:not(.dark) .part-3 { --g1: #4b5320; --g2: #8a4b0f; }
 html.seoga:not(.dark) .part-4 { --g1: #3c5b50; --g2: #8a4b0f; }
 
 /* ── 강조색 면 위의 글자: 강조색이 어두운 테마에서는 밝고 밝은 테마에서는 어두워, 글자는 그 반대로 바뀌는 --cx-ink 로 쓴다 ── */
-html.seoga .slidev-layout :is(.fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term, .flow-tag, .oa-bot .bot-tag, .ed-review .foot, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i, .ed-flow-step:nth-child(2) .head),
+html.seoga .slidev-layout :is(.fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term, .flow-tag, .oa-bot .bot-tag, .ed-review .foot, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i, .ed-flow-step:nth-child(2) .head, .callout-n),
+html.seoga .slidev-layout :is(.steps, .flow) > li::before,
 html.seoga .slidev-layout .ed-flow-step:nth-child(2) .head :is(.no, .kicker) { color: var(--cx-ink); }
 html.seoga .slidev-layout .ed-vargrid .badges i.new { color: var(--cx-ink) !important; }
+html.seoga .slidev-layout .ed-flow-step .head .kicker { color: inherit; }
+html.seoga .slidev-layout :is(.tile.fill .tile-body p, .ed-review .limit :is(li, p, span:not(.mk))) { color: inherit; }
 /* 주홍 면(--blue) 위의 보조색은 늘 옅은 금색 */
 html.seoga .slidev-layout :is(.ed-stat:first-child, .ed-hypo-row .name, .ed-lanes .tag, .ed-vargrid .target, .ed-trend .fact, .ed-review .limit, .ed-steptrack .now .bar) { --gold: #ffe9b0; }
 html.seoga .slidev-layout .ed-vargrid .target .badges i.new { color: #33251a !important; }

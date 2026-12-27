@@ -147,7 +147,7 @@ source: 『논어』 「위정」 / 글자의 뜻은 자전의 대표 뜻
 | <span class="hanja">知</span> | 지 | 알다 | 밑줄 친 까닭이 떠오름 |
 | <span class="hanja">新</span> | 신 | 새롭다 | 처음 보는 문장 |
 
-<Kicker>원문은 가운데에 而를 넣은 다섯 글자, <span class="hanja">溫故而知新</span></Kicker>
+<Kicker>원문은 가운데에 <span class="hanja">而</span>를 넣은 다섯 글자, <span class="hanja">溫故而知新</span></Kicker>
 
 ---
 part: 1
@@ -227,12 +227,12 @@ source: 헌책방 장부 (가상의 수치)
 # 눈 오는 날에 **더 오래 머문다**
 
 <Grid cols="3">
-<Stat n="48" unit="분" label="눈 오는 날" :fill="80" scale="60분">맑은 날의 두 배</Stat>
-<Stat n="24" unit="분" label="맑은 날" :fill="40" scale="60분">대부분 한 권만 봄</Stat>
-<Stat n="2" unit="권" label="다시 꺼낸 책" :fill="40" scale="5권">오늘 밤의 기록</Stat>
+<Stat n="48" unit="분" label="눈 오는 날" :fill="80" scale="60분" />
+<Stat n="24" unit="분" label="맑은 날" :fill="40" scale="60분" />
+<Stat n="2" unit="권" label="다시 꺼낸 책" :fill="40" scale="5권" />
 </Grid>
 
-<HBar title="손님이 앉은 자리 · 단위 명" :rows="[['난로 옆', 18, true], ['창가', 11], ['책장 앞 바닥', 7], ['계단', 3]]" :max="20" />
+<HBar title="손님이 앉은 자리 · 단위 명" :rows="[['난로 옆', 18, true], ['창가', 11], ['책장 앞 바닥', 7]]" :max="20" />
 
 ---
 part: 2
@@ -248,7 +248,7 @@ eyebrow: 문 닫는 순서
 <li><b>등불 끄기</b>눈이 그친 뒤에</li>
 </Flow>
 
-<Callout kind="tip">
+<Callout kind="tip" title="다음 사람에게">
 
 책에 남긴 한 줄은 **연필**로 쓴다. 다음 사람이 이어 쓸 수 있다.
 
