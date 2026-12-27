@@ -58,6 +58,13 @@ html.seoga {
   --c1: #a3231d;
   --c2: #3c5b50;
   --c-mute: #c9ab7c;
+  /* 여러 색 막대 · 번호(Roadmap · Steps · Tile): 주홍 · 금빛 · 종이빛 · 풀빛 · 옥빛 · 달빛. 막대 글자가 #0a0a0a 라 밝은 색으로 둔다 */
+  --pastel-1: #d9705c;
+  --pastel-2: #d39a3a;
+  --pastel-3: #c9ab7c;
+  --pastel-4: #9aa75c;
+  --pastel-5: #7fa595;
+  --pastel-6: #98a1cf;
   --g1: #a3231d;
   --g2: #8a4b0f;
   --cx-ink: #fff3d6;        /* 강조색 면 위의 글자 */
@@ -122,6 +129,13 @@ html.seoga .slidev-layout:is(.cover, .section) {
   --c1: #e9bb6b;
   --c2: #9cbcae;
   --c-mute: #5b3f26;
+  /* 여러 색 막대 · 번호(Roadmap · Steps · Tile): 주홍 · 금빛 · 종이빛 · 풀빛 · 옥빛 · 달빛. 막대 글자가 #0a0a0a 라 밝은 색으로 둔다 */
+  --pastel-1: #f4937f;
+  --pastel-2: #e9bb6b;
+  --pastel-3: #f3dcae;
+  --pastel-4: #b9c98a;
+  --pastel-5: #9cbcae;
+  --pastel-6: #b8bfe6;
   --g1: #ffd98a;
   --g2: #f0a04b;
   --cx-ink: #140d09;

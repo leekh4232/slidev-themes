@@ -91,7 +91,7 @@ def main() -> None:
             out = f"{a.prefix}-{name}.jpg"
             page.screenshot(path=out, type="jpeg", quality=86)
             over = page.locator(".over-tag")
-            note = f"  ⚠ {over.first.inner_text()}" if over.count() else ""
+            note = f"  ⚠ {over.first.inner_text()}" if over.count() and over.first.is_visible() else ""
             print(f"{out}{note}")
         browser.close()
     httpd.shutdown()

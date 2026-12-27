@@ -51,9 +51,8 @@ html.seoga .slidev-layout .eyebrow.acc { font-size: 0.75rem; letter-spacing: 0.0
 html.seoga .slidev-layout th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; }
 html.seoga .slidev-layout .src { font-size: 0.62rem; }
 
-/* ── 카드 안 목록: 공용 규칙은 글머리 자리를 두지 않아 가로선이 첫 글자에 겹친다 ── */
-html.seoga .slidev-layout.cards > div ul:not([class]) > li,
-html.seoga .slidev-layout .card ul:not([class]) > li { margin-left: 0; padding-left: 1.1rem; }
+/* ── cards 레이아웃의 목록: 공용 규칙은 글머리 자리를 두지 않아 가로선이 첫 글자에 겹친다 ── */
+html.seoga .slidev-layout.cards > div ul:not([class]) > li { margin-left: 0; padding-left: 1.1rem; }
 
 /* ── 다른 테마의 색이 박힌 곳: 큰 숫자의 무지개색, 출력 상자와 어두운 창의 남색 ── */
 html.seoga .slidev-layout .grad { background-image: linear-gradient(96deg, var(--g1), var(--g2)); }
@@ -79,4 +78,6 @@ html.seoga .slidev-layout .ed-flow-step .head .kicker { color: inherit; }
 html.seoga .slidev-layout :is(.tile.fill .tile-body p, .ed-review .limit :is(li, p, span:not(.mk))) { color: inherit; }
 /* 주홍 면(--blue) 위의 보조색은 늘 옅은 금색 */
 html.seoga .slidev-layout :is(.ed-stat:first-child, .ed-hypo-row .name, .ed-lanes .tag, .ed-vargrid .target, .ed-trend .fact, .ed-review .limit, .ed-steptrack .now .bar) { --gold: #ffe9b0; }
+/* 주홍 면 위의 작은 글: 공용 규칙의 투명도를 걷어 낸다 */
+html.seoga .slidev-layout :is(.ed-stat:first-child p, .ed-hypo-row .name small, .ed-lanes .tag small, .ed-vargrid .target :is(p, .badges i), .ed-trend .fact span) { color: #fff3d6; opacity: 1; }
 html.seoga .slidev-layout .ed-vargrid .target .badges i.new { color: #33251a !important; }
