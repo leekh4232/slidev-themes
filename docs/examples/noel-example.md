@@ -190,13 +190,13 @@ source: 가족 투표 결과
 
 <Grid cols="1fr 400px" gap="44" align="start">
 <Funnel title="후보 장소 · 투표 단계" :rows="[['처음 모은 후보', '24', 100], ['두 명 이상 추천', '11', 72], ['이동 30분 이내', '6', 50], ['최종 선택', '4', 34]]" note="폭은 단계별 장소 수 비율" />
-<Grid cols="1" gap="16">
-<Card sm k="top pick" t="경포 해변">여섯 명 모두 추천<br>숙소에서 걸어서 5분</Card>
-<Card sm k="dropped" t="스키장">이동 1시간 20분<br>다음 겨울로 미룬다</Card>
+<Grid cols="1" gap="16" style="--block-gap:0.5rem">
+<Card sm k="top pick" t="경포 해변">여섯 명 모두 추천 · 걸어서 5분</Card>
+<Card sm k="dropped" t="스키장">이동 1시간 20분 · 다음 겨울로 미룬다</Card>
 </Grid>
 </Grid>
 
-<Kicker style="margin-top:26px">멀리 가는 대신 오래 머문다</Kicker>
+<Kicker style="margin-top:8px">멀리 가는 대신 오래 머문다</Kicker>
 
 ---
 part: 2
@@ -252,11 +252,12 @@ part: 3
 part: 3
 eyebrow: budget
 source: 여행 경비 정산표 (가상의 수치)
+class: tight
 ---
 
 # 돈은 **어디에 쓰이나**
 
-<Grid cols="3" gap="16" style="margin-bottom:30px">
+<Grid cols="3" gap="16" style="margin-bottom:20px">
 <Stat sm n="42" unit="%" label="숙소" />
 <Stat sm n="23" unit="%" label="교통" />
 <Stat sm n="35" unit="%" label="식비 · 기타" />
@@ -264,9 +265,9 @@ source: 여행 경비 정산표 (가상의 수치)
 
 <HBar title="식비 · 기타 세부 · 단위 만 원" :rows="[['바비큐 저녁', 18, true], ['시장 점심', 9], ['카페', 7.5], ['기념품', 6]]" :max="20" />
 
-<Kicker style="margin-top:36px">가장 큰 한 끼는 마지막 밤의 바비큐</Kicker>
+<Kicker style="margin-top:20px">가장 큰 한 끼는 마지막 밤의 바비큐</Kicker>
 
-<Note>참고 · 여섯 명 합계, 1인당 약 28만 원<br>KTX는 가족 할인 적용 전 금액</Note>
+<Note>참고 · 여섯 명 합계, 1인당 약 28만 원 · KTX는 가족 할인 적용 전 금액</Note>
 
 ---
 part: 3

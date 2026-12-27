@@ -261,9 +261,9 @@ source: 분기 계획 설문
 
 <HBar title="운영 시간 중 비중 · 단위 %" :rows="[['알림 확인', 18.5, true], ['배포 작업', 6.2], ['장애 대응', 11.8]]" :max="25" />
 
-<Kicker style="margin-top:36px">알림 확인이 배포 작업의 세 배</Kicker>
+<Kicker style="margin-top:20px">알림 확인이 배포 작업의 세 배</Kicker>
 
-<Note>참고 · 설문 응답 31명, 주 단위 자기 보고 기준<br>회의 시간은 캘린더 집계와 10% 안팎 차이</Note>
+<Note>참고 · 설문 응답 31명, 주 단위 자기 보고 기준 · 회의 시간은 캘린더 집계와 10% 안팎 차이</Note>
 
 ---
 part: 4
