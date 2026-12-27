@@ -2,7 +2,7 @@
 
 사용법(저장소 루트에서):
   python3 tools/gallery.py decks              # docs/examples/gallery-<테마>.md 를 만든다(컴포넌트 하나에 한 쪽)
-  for t in hossam onair jussam cupertino noel mitten lab editorial; do
+  for t in hossam onair jussam cupertino noel mitten seoga lab editorial; do
     npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/gallery-$t.md --out /tmp/gallery/$t
   done
   python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 <사이트>/img/gallery/<테마>-<이름>.jpg (640×360)
@@ -28,7 +28,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get('SLIDEV_THEMES_SITE', '~/orca/repos/hossam-main/slidev-themes')).expanduser()
 # 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
-THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'lab': 'light', 'editorial': 'light'}
+THEMES = {'hossam': 'dark', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'seoga': 'dark', 'lab': 'light', 'editorial': 'light'}
 EXAMPLE = {'hossam': 'lecture'}                          # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
 # 예제 덱에 간지 쪽이 없는 테마의 간지 사용 예
 SECTION = {'onair': '''---
@@ -50,7 +50,7 @@ KIND = {cid: k for k, ids in {
     'chart': 'Stat Stat-n Stat-v Metric Bars Bars-items Bars-groups ColBars HBar Meter Gauge Slope Funnel Versus '
              'Trend Dumbbell Donut Waffle Gantt',
     'flow': 'Flow Flow-steps Flow-nodes NodeFlow NodeMap Branch Roadmap Eras Timeline-events Lanes StepTrack AgentLoop Formula',
-    'media': 'YoutubeCard Clip Host Mascot Glyph Bot Figure Cursor Chat Stamp',
+    'media': 'YoutubeCard Clip Host Mascot Glyph Bot Figure Cursor Chat Stamp Reading Shelf Night Moves',
 }.items() for cid in ids.split()}
 # 칸 id(이름, 모양이 여럿이면 이름-v) → (이름, 한 줄 설명, 사용 예, 보드 여부). 넣은 순서가 칸 순서
 # 사용 예 앞에 '---\n…\n---\n' 머리말을 두면 그 쪽의 프런트매터가 된다. board=True 는 좌표로 놓는 보드 컴포넌트
@@ -392,6 +392,56 @@ add('CanCannot', '말할 수 있는 것과 없는 것', '''<CanCannot :can="['�
 ]" />''')
 
 
+add('Reading', '책 한 권을 읽는 쪽. 클릭 0~5에 이야기 · 원문 · 소식 · 주의 · 행운 물건 · 마지막 문장(그림은 마지막 문장)', '''---
+clicks: 5
+---
+
+<script setup>
+import library from './img/seoga/page/library.webp'
+import bookmark from './img/seoga/item/bookmark.svg'
+</script>
+
+<Reading
+  volume="第一卷" title="오래된 책장" :art="library"
+  verse="다 읽은 줄 알았던 책에서 / 처음 보는 문장이 나옵니다"
+  source="『논어』 「위정」에서 온 말" hanja="溫故知新" sounds="온고지신"
+  news="접어 둔 계획을 / 다시 꺼낼 기회"
+  caution="지난 방식만 / 고집하지 않기"
+  :item="bookmark" item-name="붉은 책갈피"
+  last="“다시 읽는 / 사람에게는 / 새 책입니다.”"
+  :moves="[{ kind: 'dust', inside: '170 45, 615 45, 622 600, 105 605' }]"
+/>''')
+add('Shelf', '책 다섯 권의 표지 그림 고르기. 클릭하면 번호가 나타남', '''---
+clicks: 1
+---
+
+<script setup>
+import library from './img/seoga/cover/library.webp'
+import greenhouse from './img/seoga/cover/greenhouse.webp'
+import yard from './img/seoga/cover/yard.webp'
+import cafe from './img/seoga/cover/cafe.webp'
+import gallery from './img/seoga/cover/gallery.webp'
+
+const books = [[library, '오래된 책장', 50], [greenhouse, '유리 온실', 50], [yard, '눈사람', 40], [cafe, '따뜻한 잔', 45], [gallery, '작은 액자', 50]]
+</script>
+
+<Shelf words="오늘 밤 펼칠 책을 골라 주세요" :books="books" />''')
+add('Night', '책 이야기의 여는 쪽 · 닫는 쪽. art는 study · closed · 그림 주소', '''
+<Night art="study" :top="128" :moves="[{ kind: 'glow', at: [1172, 392, 150] }]">
+<div class="u-night-name">열두 번째 밤</div>
+<div class="u-brand">헌책방</div>
+<div class="u-date">눈 오는 저녁 여덟 시</div>
+<div class="u-subtitle"><div>주인이 자리를 비운 사이</div><div>책장이 먼저 말을 걸었습니다</div></div>
+</Night>''')
+add('Moves', '그림 위의 작은 움직임(눈 · 먼지 · 안개 · 등불 · 물결)', '''
+<script setup>
+import yard from './img/seoga/cover/yard.webp'
+</script>
+
+<div style="position:relative; width:380px; height:437px; margin:0 auto; overflow:hidden">
+<img :src="yard" alt="눈 쌓인 마당의 눈사람" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+<Moves :moves="[{ kind: 'snow', inside: '0 0, 380 0, 380 437, 0 437' }]" />
+</div>''')
 # 모양 고르기 이름의 나머지 모양: 같은 그림을 그리는 컴포넌트의 사용 예를 이름만 바꿔 쓴다
 same_as('Bars', '묶음 세로 막대(labels · groups, ColBars 모양)', 'ColBars', 'groups')
 same_as('Flow', '좌표로 놓는 흐름도(nodes · edges, NodeFlow 모양)', 'NodeFlow', 'nodes')

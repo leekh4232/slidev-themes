@@ -16,18 +16,19 @@
 | `deck.ts` | 위와 같음 | `<테마>/deck.ts`(`useDeckBase()` + 테마 옵션) |
 | `manuscript.ts` | 위와 같음 | 없음(`global-top.vue`가 부름) |
 | `styles/tokens.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 앞 import. 테마가 정하지 않은 토큰의 기본값(아래 「토큰」) |
-| `styles/layouts.css` | hossam · jussam · cupertino · noel · mitten · editorial | `<테마>/styles/index.ts`의 import |
-| `styles/jussam.css` | jussam · cupertino · noel · mitten | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
-| `styles/jussam-extra.css` | jussam · cupertino · mitten | `styles/talk.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · vivid 모양) |
+| `styles/layouts.css` | hossam · jussam · cupertino · noel · mitten · seoga · editorial | `<테마>/styles/index.ts`의 import |
+| `styles/jussam.css` | jussam · cupertino · noel · mitten · seoga | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
+| `styles/jussam-extra.css` | jussam · cupertino · mitten · seoga | `styles/talk.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · vivid 모양) |
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
 | `styles/pages.css` | 모든 테마 | `<테마>/styles/index.ts`에서 `enter.css` 바로 앞 import. 쪽 부품(진행자 · 로봇 · 보드) · 배치와 글자 클래스 · `v-click` 등장 · 공용 레이아웃의 배치. 테마 CSS보다 뒤라 같은 특이도면 이 파일이 이김 |
 | `styles/enter.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 끝 import. 등장 효과 `.in` · `.d1`~`.d5` |
+| `styles/book.css` · `assets/book/*.webp` | 책 쪽을 쓰는 덱 | 없음(`Night` · `Shelf` · `Reading`이 직접 import). 쪽을 가득 채우기 · 테마가 그리는 것 끄기 · 여는 쪽과 닫는 쪽의 글, 바탕 그림 네 장 |
 | `setup/unocss.ts` | 모든 테마 | `<테마>/setup/unocss.ts`(다시 내보내기) |
 | `setup/shiki.ts` | onair 밖의 모든 테마 | `<테마>/setup/shiki.ts`(다시 내보내기). 코드 색(고대비 테마), 프롬프트 안 `python` 색칠 |
-| `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 73종을 가짐 |
-| `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · cupertino · noel · mitten | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
+| `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 77종을 가짐 |
+| `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · cupertino · noel · mitten · seoga | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
 | `layouts/cards.vue` · `magazine.vue` · `infographic.vue` · `blocks.vue` · `stage.vue` · `place.vue` · `photos.vue` · `video.vue` | 모든 테마 | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
 | `layouts/default.vue` | hossam · lab · editorial | 위와 같음. onair는 자기 `default.vue`(`head`만 있어도 보드 쪽) |
 | `page.ts` · `components/parts/PageChrome.vue` · `parts/Board.vue` | 모든 레이아웃 | 없음(직접 import). 쪽 프런트매터 읽기 · 쪽 부품 묶음 · 보드 |
@@ -78,13 +79,20 @@
 
 - `useDeckBase()`: `sidebar` · `exportDark` · `colorMode` · `fontScale` · `manuscript`와 덱 헤더 전체(`fm`)를 돌려줌
 - `<html>`의 테마 클래스 · `st-base` · 모양 클래스는 테마의 `setup/main.ts`가 `themeSetup('<클래스>', '<모양>', useDeckOptions)`로 앱이 뜰 때 붙임. `styles/layouts.css`가 `html.st-base` 아래에 걸림
-- 모양 클래스: onair `st-round`, jussam · cupertino · noel · mitten `st-jussam`(`styles/jussam.css`도 이 클래스 아래에 걸림), lab `st-tint`
+- 모양 클래스: onair `st-round`, jussam · cupertino · noel · mitten · seoga `st-jussam`(`styles/jussam.css`도 이 클래스 아래에 걸림), lab `st-tint`
 
 ## 컴포넌트
 
 - Slidev는 테마 `components/` 폴더만 찾으므로, 테마마다 `<이름>.ts`에 `export { default } from '../../_core/components/<이름>.vue'` 한 줄을 둠
 - 테마마다 기본값이 다르면 `themeSetup`의 넷째 인자(「쪽 부품」)로 넘김
 - 컴포넌트 안에서 다른 컴포넌트를 쓸 때는 `./Pill.vue`처럼 직접 import함. 이름만 적으면 그 테마에서 같은 이름의 다른 컴포넌트가 잡힘
+
+### 책 쪽
+
+- `Reading` · `Shelf` · `Night`는 바탕이 책 그림이라 테마를 따르지 않음. 글자색은 컴포넌트에 적은 먹색 · 주홍색 · 금색이고, 바깥 상자의 `st-book` 클래스로 `styles/book.css`가 여백 · 등장 · 쪽 번호 · 진행 막대 · 넘침 표시를 끔
+- 덱의 그림은 주소를 프롭으로 받음. 덱이 `<script setup>`에서 `import`해 넘겨야 테마의 `vite.config.mjs`가 데이터 URI로 묻음. editorial · onair에는 그 설정이 없어 그림이 파일로 나옴
+- 글자리의 좌표는 바탕 그림에 맞춰져 있음. `assets/book/desk.webp`를 바꾸면 `Reading.vue`의 `.u-page`와 `tools/book_art.py`의 `PAGE`, `shelf.webp`를 바꾸면 `Shelf.vue`의 `PANELS`를 고침
+- `data-box` 이름 · `Reading`의 클릭 0~5 · `Moves`가 `loop`초마다 처음과 같아지는 규칙은 바깥 도구가 기대므로 바꾸지 않음
 
 ### 이름 하나, 모양 여럿
 
@@ -99,7 +107,7 @@
 | `Stat` | `value` · `n` · `unit` · `label` · `fill` → `parts/StatBase` / `v` · `top` · `sub` → `Metric` | onair는 `Metric`, 그 밖은 `StatBase` |
 | `Chip` | `kind`=soft · outline · dashed · fill, `color` → `parts/ChipBase` / `kind`=grn · amb · blu · red · gray, `dot` → `Pill` | onair는 `Pill`, 그 밖은 `ChipBase` |
 
-- 프롭만으로 못 가를 때 쓰는 테마 모양은 테마의 `setup/main.ts`가 `app.provide(LOOK_KEY, …)`로 줌(lab `st-tint`, jussam · cupertino · noel · mitten `st-jussam`, onair `st-round`)
+- 프롭만으로 못 가를 때 쓰는 테마 모양은 테마의 `setup/main.ts`가 `app.provide(LOOK_KEY, …)`로 줌(lab `st-tint`, jussam · cupertino · noel · mitten · seoga `st-jussam`, onair `st-round`)
 - 예전 이름 `OnairChip` · `OnairFlow` · `OnairStat`(hossam)은 `Pill` · `NodeFlow` · `Metric`을 바로 가리킴
 - `Timeline`(Steps 별칭, `events`를 주면 날짜 축)도 같은 방식으로 한 컴포넌트 안에서 두 모양을 그림
 

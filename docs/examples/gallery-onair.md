@@ -597,3 +597,61 @@ eras:
 <CanCannot :can="['기온이 높은 달에 대여 건수가 많은 경향이 있다.']" :cannot="['날이 따뜻해지면 사람들이 자전거를 더 많이 탄다.']" :notes="[
   '자치구 · 월 합계라서 한 사람의 선택으로 옮겨 말할 수 없습니다.'
 ]" />
+
+---
+clicks: 5
+---
+
+
+<script setup>
+import library from './img/seoga/page/library.webp'
+import bookmark from './img/seoga/item/bookmark.svg'
+</script>
+
+<Reading
+  volume="第一卷" title="오래된 책장" :art="library"
+  verse="다 읽은 줄 알았던 책에서 / 처음 보는 문장이 나옵니다"
+  source="『논어』 「위정」에서 온 말" hanja="溫故知新" sounds="온고지신"
+  news="접어 둔 계획을 / 다시 꺼낼 기회"
+  caution="지난 방식만 / 고집하지 않기"
+  :item="bookmark" item-name="붉은 책갈피"
+  last="“다시 읽는 / 사람에게는 / 새 책입니다.”"
+  :moves="[{ kind: 'dust', inside: '170 45, 615 45, 622 600, 105 605' }]"
+/>
+
+---
+clicks: 1
+---
+
+
+<script setup>
+import library from './img/seoga/cover/library.webp'
+import greenhouse from './img/seoga/cover/greenhouse.webp'
+import yard from './img/seoga/cover/yard.webp'
+import cafe from './img/seoga/cover/cafe.webp'
+import gallery from './img/seoga/cover/gallery.webp'
+
+const books = [[library, '오래된 책장', 50], [greenhouse, '유리 온실', 50], [yard, '눈사람', 40], [cafe, '따뜻한 잔', 45], [gallery, '작은 액자', 50]]
+</script>
+
+<Shelf words="오늘 밤 펼칠 책을 골라 주세요" :books="books" />
+
+---
+
+<Night art="study" :top="128" :moves="[{ kind: 'glow', at: [1172, 392, 150] }]">
+<div class="u-night-name">열두 번째 밤</div>
+<div class="u-brand">헌책방</div>
+<div class="u-date">눈 오는 저녁 여덟 시</div>
+<div class="u-subtitle"><div>주인이 자리를 비운 사이</div><div>책장이 먼저 말을 걸었습니다</div></div>
+</Night>
+
+---
+
+<script setup>
+import yard from './img/seoga/cover/yard.webp'
+</script>
+
+<div style="position:relative; width:380px; height:437px; margin:0 auto; overflow:hidden">
+<img :src="yard" alt="눈 쌓인 마당의 눈사람" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+<Moves :moves="[{ kind: 'snow', inside: '0 0, 380 0, 380 437, 0 437' }]" />
+</div>

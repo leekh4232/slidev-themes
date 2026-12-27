@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-seoga",
+  "version": "1.0.0",
+  "private": true,
+  "description": "이야기 · 낭독 영상용 Slidev 테마(기본은 어두운 서재의 나무색 바탕과 금빛 글자, d 키나 colorMode: light 로 낡은 종이 바탕과 먹색 글자). 명조 제목과 본문, 달빛 서재 표지, 닫은 책과 등불 간지. 펼친 책 쪽은 공용 컴포넌트 Reading · Shelf · Night · Moves 로 만든다. sidebar: true/false(왼쪽 목차 사이드바, 기본 끔).",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

@@ -1,0 +1,26 @@
+/* 책 컴포넌트(Night · Shelf · Reading)가 함께 쓰는 스타일. 컴포넌트가 직접 import 하므로 쓰는 덱에만 실린다.
+   바탕이 책 그림이라 글자색은 테마 토큰에 잇지 않고 어느 테마에서나 같은 먹색 · 주홍색 · 금색으로 둔다.
+   테마 CSS 와의 순서를 알 수 없으므로 테마가 그리는 것을 끄는 규칙에는 !important 를 쓴다 */
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Yuji+Boku&display=swap");
+
+/* 책이 쪽을 가득 채운다: 여백 · 본문 배율 · 등장 · 둥근 귀 없음. 상속되는 글 간격도 테마와 상관없이 같다 */
+.slidev-layout:has(.st-book) { padding: 0 !important; background: #140d09 !important; animation: none !important; }
+.slidev-layout:has(.st-book), .slidev-layout:has(.st-book) .oa-body { zoom: 1 !important; }
+.slidev-layout .st-book { margin: 0 !important; animation: none !important; font-size: 22px; font-weight: 400; line-height: 1.5; letter-spacing: normal; word-break: keep-all; }
+.slidev-layout .st-book img { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.st-book, .st-book .full { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: hidden; }
+
+/* 쪽 번호 · 진행 막대 · 넘침 표시(_core/global-top.vue)와 레이아웃이 그리는 머리줄 · 바닥선 · 쪽 번호. 내보내기에서는 쪽마다 따로 그려진다 */
+:is(#slide-content:has(.slidev-page-active .st-book), .print-slide-container:has(.st-book)) :is(.page-no, .talk-bar, .over-frame),
+.slidev-layout:has(.st-book) > :is(.running-head, .foot-rule, .oa-no) { display: none !important; }
+
+/* 여는 쪽과 닫는 쪽의 글(Night 의 슬롯) */
+.u-night { font-family: 'Gowun Batang', serif; color: #ffe9b0; text-shadow: 0 3px 14px #000; }
+.u-night .u-words { position: absolute; left: 92px; }
+.u-night .u-night-name { font-size: 24px; letter-spacing: .3em; color: #e0b56a; }
+.u-night .u-brand { margin: 14px 0 6px -4px; font-size: 112px; font-weight: 700; line-height: 1.25; }
+.u-night .u-date { font-size: 27px; letter-spacing: .12em; color: #f3dcae; }
+.u-night .u-subtitle { margin-top: 46px; font-size: 36px; font-weight: 700; line-height: 1.55; color: #fff3d6; }
+.u-night .u-end-title { font-size: 24px; letter-spacing: .06em; color: #e0b56a; }
+.u-night .u-end-line { margin-top: 4px; font-size: 36px; font-weight: 700; line-height: 1.75; color: #fff3d6; }
+.u-night .u-end-source { margin-top: 12px; font-size: 16px; color: #c9ab7c; }

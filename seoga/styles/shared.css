@@ -1,0 +1,150 @@
+/* seoga 의 색 · 글꼴 · 모서리 토큰. 규칙은 seoga.css. 색은 책 컴포넌트(_core/components 의 Reading · Shelf · Night)와 그 바탕 그림에서 골랐다 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 글자 크기는 rem 기준: 캔버스(1280×720)에서 1rem = 20px */
+html.seoga {
+  font-size: 20px;
+  --serif: "Gowun Batang", "Yuji Boku", "Nanum Myeongjo", "Noto Serif KR", serif;   /* 제목 · 본문. Gowun Batang 에 없는 한자는 붓글씨로 */
+  --hanja: "Yuji Boku", "Gowun Batang", serif;                                       /* 큰 한자 */
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트는 머리말 · 눈금 · 숫자 같은 작은 글에 --mono 를 쓴다. 이 테마의 작은 글은 Pretendard 이고, 코드에는 seoga.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
+  --radius: 6px;
+  --grid-gap: 20px;
+}
+
+/* 밝은 테마(colorMode: light · d 키): 낡은 종이 바탕, 먹색 글, 주홍색 강조 */
+html.seoga {
+  --bg: #f2e0ca;
+  --surface: #ead3b4;
+  --surface-2: #e8d0ac;
+  --card: #fbf0dc;
+  --card-bg: #fbf0dc;
+  --card-2: #f7e8d0;
+  --line: rgba(91, 63, 38, 0.2);
+  --line-2: rgba(91, 63, 38, 0.36);
+  --track: rgba(91, 63, 38, 0.14);
+  --text: #1c140c;
+  --heading: #14100b;
+  --fg: #1c140c;
+  --fg-2: #33251a;
+  --fg-3: #5b3f26;
+  --fg-4: #6f4c2a;
+  --muted: #5b3f26;
+  --title-line: rgba(163, 35, 29, 0.4);
+  --mag-side: #ead3b4;
+  --code-bg: #1c140c;
+  --py: #a3231d;
+  --py-soft: rgba(163, 35, 29, 0.1);
+  --ai: #8a4b0f;
+  --ai-soft: rgba(138, 75, 15, 0.12);
+  --ok: #4b5320;
+  --ok-soft: rgba(75, 83, 32, 0.14);
+  --yellow: #7a5300;
+  --yellow-soft: rgba(176, 124, 20, 0.2);
+  --warn: #8a4b0f;
+  --danger: #8e1a18;
+  --danger-soft: rgba(142, 26, 24, 0.1);
+  --vi: #37406b;
+  --vi-soft: rgba(55, 64, 107, 0.12);
+  --slidev-theme-primary: #a3231d;
+  --c1: #a3231d;
+  --c2: #3c5b50;
+  --c-mute: #c9ab7c;
+  --g1: #a3231d;
+  --g2: #8a4b0f;
+  --cx-ink: #fff3d6;        /* 강조색 면 위의 글자 */
+  /* 반전 상자(Tile kind="fill"). -inv 는 그 위의 강조색이라 반대 테마의 색 */
+  --inv: #33251a;
+  --on-inv: #fff3d6;
+  --on-inv-2: #e3cba0;
+  --py-inv: #e9bb6b;
+  --ai-inv: #ffa65c;
+  --ok-inv: #b9c98a;
+  --yellow-inv: #ffd98a;
+  --warn-inv: #ffc46a;
+  --danger-inv: #f4937f;
+  --muted-inv: #c9ab7c;
+  /* editorial 계열: --blue 는 흰 글자가 올라가는 면 */
+  --blue: #a3231d;
+  --blue-2: #8e1a18;
+  --blue-3: #7a5530;
+  --gold: #8a4b0f;
+  --oa-on-fill: var(--cx-ink);
+  --sh: 0 1px 2px rgba(91, 63, 38, 0.12), 0 8px 18px -10px rgba(91, 63, 38, 0.4), inset 0 0 0 1px rgba(122, 85, 48, 0.28);
+  --sh-lo: 0 1px 2px rgba(91, 63, 38, 0.12), inset 0 0 0 1px rgba(122, 85, 48, 0.28);
+}
+
+/* 어두운 테마(기본): 짙은 나무색 바탕, 금빛 글자.
+   표지 · 간지는 바탕이 어두운 그림이라 밝은 테마에서도 이 색을 쓴다. 다른 이름에 이어진 토큰(--oa-* · --muted 의 별칭)은 <html> 에서 한 번 풀리므로 여기서 다시 잇는다 */
+html.seoga.dark,
+html.seoga .slidev-layout:is(.cover, .section) {
+  --bg: #140d09;
+  --surface: #1c140c;
+  --surface-2: #33251a;
+  --card: #271b13;
+  --card-bg: #271b13;
+  --card-2: #1f150e;
+  --line: rgba(233, 187, 107, 0.18);
+  --line-2: rgba(233, 187, 107, 0.34);
+  --track: rgba(233, 187, 107, 0.14);
+  --text: #fff3d6;
+  --heading: #ffe9b0;
+  --fg: #fff3d6;
+  --fg-2: #f3dcae;
+  --fg-3: #d9bd8c;
+  --fg-4: #c9ab7c;
+  --muted: #d0b283;
+  --title-line: rgba(233, 187, 107, 0.4);
+  --mag-side: #1c140c;
+  --code-bg: #1c140c;
+  --py: #e9bb6b;
+  --py-soft: rgba(233, 187, 107, 0.14);
+  --ai: #ffa65c;
+  --ai-soft: rgba(255, 154, 60, 0.15);
+  --ok: #b9c98a;
+  --ok-soft: rgba(185, 201, 138, 0.14);
+  --yellow: #ffd98a;
+  --yellow-soft: rgba(255, 217, 138, 0.14);
+  --warn: #ffc46a;
+  --danger: #f4937f;
+  --danger-soft: rgba(244, 147, 127, 0.15);
+  --vi: #b8bfe6;
+  --vi-soft: rgba(184, 191, 230, 0.15);
+  --slidev-theme-primary: #e9bb6b;
+  --c1: #e9bb6b;
+  --c2: #9cbcae;
+  --c-mute: #5b3f26;
+  --g1: #ffd98a;
+  --g2: #f0a04b;
+  --cx-ink: #140d09;
+  --inv: #f3dcae;
+  --on-inv: #1c140c;
+  --on-inv-2: #5b3f26;
+  --py-inv: #a3231d;
+  --ai-inv: #8a4b0f;
+  --ok-inv: #4b5320;
+  --yellow-inv: #7a5300;
+  --warn-inv: #8a4b0f;
+  --danger-inv: #8e1a18;
+  --muted-inv: #5b3f26;
+  --blue: #b5362c;
+  --blue-2: #e0b56a;
+  --blue-3: #7a5530;
+  --gold: #e9bb6b;
+  --sh: 0 1px 1px rgba(0, 0, 0, 0.3), 0 10px 22px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(233, 187, 107, 0.2);
+  --sh-lo: 0 1px 1px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(233, 187, 107, 0.2);
+  --oa-ink: var(--text); --oa-sub: var(--fg-2); --oa-mute: var(--muted); --oa-line: var(--line); --oa-line2: var(--line-2);
+  --oa-panel: var(--card); --oa-panel2: var(--surface); --oa-track: var(--surface-2); --oa-soft: var(--ok-soft); --oa-host: var(--surface);
+  --oa-grn: var(--ok); --oa-amb: var(--yellow); --oa-blu: var(--py); --oa-red: var(--danger);
+  --oa-grn-fill: var(--ok); --oa-amb-fill: var(--yellow); --oa-blu-fill: var(--py); --oa-red-fill: var(--danger); --oa-gray-fill: var(--surface-2);
+  --oa-on-fill: var(--cx-ink); --oa-on-gray: var(--text); --oa-shadow: var(--sh);
+  --blue-soft: var(--py-soft); --silver: var(--muted); --ink: var(--heading); --paper: var(--card);
+}

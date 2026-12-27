@@ -9,13 +9,14 @@
 ![theme onair](https://img.shields.io/badge/theme-onair-17a865)
 ![theme noel](https://img.shields.io/badge/theme-noel-1f6b45)
 ![theme mitten](https://img.shields.io/badge/theme-mitten-c2416b)
+![theme seoga](https://img.shields.io/badge/theme-seoga-8a5a12)
 [![Last commit](https://img.shields.io/github/last-commit/leekh4232/slidev-themes?color=7c5cff)](https://github.com/leekh4232/slidev-themes/commits/main)
 [![Open with Slidev](https://img.shields.io/badge/Open%20with%20Slidev-VS%20Code-007ACC)](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 🌐 **소개 페이지 · [hossam.kr/slidev-themes](https://hossam.kr/slidev-themes/)**
 
-[Slidev](https://sli.dev) 테마 여덟 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -27,8 +28,9 @@
 | `onair` | 영상 | 유튜브 영상 녹화. 키를 누를 때마다 쌓이는 장면 · 동영상 클립 · 진행자 캐릭터 | [onair.html](https://hossam.kr/slidev-themes/onair.html) |
 | `noel` | 시즌 | 크리스마스 · 연말 모임. jussam 레이아웃 그대로 | [noel.html](https://hossam.kr/slidev-themes/noel.html) |
 | `mitten` | 시즌 | 겨울 나들이 · 여행 계획. 엽서 모양 장소 · 사진 쪽 | [mitten.html](https://hossam.kr/slidev-themes/mitten.html) |
+| `seoga` | 이야기 | 이야기 · 낭독 영상. 어두운 서재와 펼친 책 쪽 | [seoga.html](https://hossam.kr/slidev-themes/seoga.html) |
 
-각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 73종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
+각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 77종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
 
 `hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://hossam.kr/slidev-themes/hossam.html)에 있습니다.
 
@@ -88,6 +90,19 @@ cupertino에서 쪽을 만드는 법
 ![noel 표지](https://hossam.kr/slidev-themes/img/noel-cover.jpg)
 ![mitten 장소 소개](https://hossam.kr/slidev-themes/img/mitten-place.jpg)
 
+`seoga`는 이야기 · 낭독 영상용 테마입니다. 처음 열면 짙은 나무색 바탕에 금빛 글자이고 d 키나 `colorMode: light`로 낡은 종이 바탕에 먹색 글자가 됩니다. 제목과 본문은 명조, 큰 한자는 붓글씨로 쓰고, 표지에는 달빛 서재, 간지에는 닫은 책과 등불 그림이 깔립니다. jussam과 같은 레이아웃과 컴포넌트를 쓰며, 녹화 화면을 비우려고 사이드바 · 쪽 번호 · 진행 막대의 기본값이 끔입니다.
+
+책 쪽을 만드는 컴포넌트(모든 테마에서 같은 모양)
+
+- `Night`: 여는 쪽 · 닫는 쪽. 그림의 어두운 왼쪽에 글
+- `Shelf`: 책 다섯 권의 표지에서 그림 고르기. 클릭하면 번호
+- `Reading`: 펼친 책. 왼쪽 그림, 오른쪽에 클릭마다 이야기 · 원문 네 글자 · 소식 · 주의 · 행운 물건 · 마지막 문장
+- `Moves`: 그림 위의 눈 · 먼지 · 안개 · 등불 · 물결
+- 책에 얹을 그림을 굽는 도구 `tools/book_art.py`
+- 만드는 순서는 [seoga 사용법 · 책 쪽 만들기](https://hossam.kr/slidev-themes/seoga.html#book)에 있음
+
+![seoga 표지](https://hossam.kr/slidev-themes/img/seoga-cover.jpg)
+
 ## 쓰는 법
 
 이 저장소를 받은 뒤, 슬라이드 md 파일의 프런트매터에 테마 폴더 경로를 적습니다. 경로는 md 파일이 있는 폴더 기준입니다.
@@ -100,8 +115,8 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · cupertino · editorial · onair · noel · mitten
-sidebar: true        # 생략하면 켬(cupertino는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
+theme: ./slidev-themes/hossam   # lab · jussam · cupertino · editorial · onair · noel · mitten · seoga
+sidebar: true        # 생략하면 켬(cupertino · seoga는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
 fontScale: 1        # 생략 가능. 0.6~2, 덱을 열 때의 본문 배율
@@ -123,11 +138,12 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/onair-example.md](docs/examples/onair-example.md): onair · 양말 실종 사건(가상의 이야기). 처음부터 끝까지 이어지는 3분짜리 영상 한 편. 레이아웃 3종, 컴포넌트 13종, 단계별 대본과 동영상 클립(`docs/examples/public/clips/`).
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
+- [docs/examples/seoga-example.md](docs/examples/seoga-example.md): seoga · 언덕 위 헌책방(가상의 이야기). 책 쪽 컴포넌트 4종과 표지 · 간지 · 카드형 · 표 · 숫자 쪽. 책 그림은 `docs/examples/img/seoga/`.
 
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 73종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 77종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css · book.css 책 쪽) · assets/book/(책 쪽의 바탕 그림 네 장) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
 hossam/     강의 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css 무대 색) · deck.ts · global-top.vue · package.json
 lab/        실습 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(_core 다시 내보내기) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
@@ -136,8 +152,9 @@ editorial/  보고서 발표 테마. layouts/(cover · section, 나머지는 _co
 onair/      영상 녹화용 테마. layouts/(cover · section · default, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · styles/(onair.css · hossam-parts.css) · deck.ts · global-top.vue
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 계열). styles/(shared.css · mitten-skin.css)
+seoga/      이야기 · 낭독 영상 테마(jussam 계열). styles/(shared.css 색 토큰 · seoga.css 겉모습) · deck.ts(sidebar · pageNumber · talkBar 기본 끔, colorMode 기본 dark) · setup/main.ts(표지 · 간지 그림)
 docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)
-tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다
+tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다 · book_art.py: 책 쪽(Reading · Shelf · Night)에 넣을 그림을 굽는다
 ```
 
 각 테마의 `package.json` `slidev.defaults`에 화면 비율 · 캔버스 폭 · 글꼴 기본값이 있습니다. 컴포넌트의 프롭은 각 `.vue` 파일 머리 주석과 매뉴얼에 있습니다.
