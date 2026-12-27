@@ -1,0 +1,33 @@
+/* 강조색 면 위의 글자색. editorial 인포그래픽과 띠 · 이름표는 짙은 남색 면에 맞춰 흰색 · 금색 글자로 짜여 있어, 강조색이 밝거나 중간 밝기인 테마에서는 읽히지 않는다.
+   면의 색(--face)이 어두우면 흰색, 밝으면 검정으로 글자를 바꾼다. 면 위의 글자색을 스스로 정한 테마(editorial · cupertino · seoga)는 이 파일을 불러오지 않는다.
+   onair(st-round)의 이름표와 lab(st-tint)의 번호는 자기 색이 따로 있어 뺀다.
+   talk.css · onair-parts.css · editorial-parts.css 뒤에 불러온다 */
+
+/* 면의 색. 적지 않은 자리는 --blue */
+html.st-base .ed-flow-step .head { --face: var(--blue-3); }
+html.st-base :is(.ed-flow-step:nth-child(2) .head, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i) { --face: var(--blue-2); }
+html.st-base .ed-flow-step.last .head { --face: var(--blue); }
+html.st-base :is(.ed-review .foot, .ed-vargrid .badges i.new) { --face: var(--gold); }
+/* 그라디언트 면: 글자가 놓인 쪽의 색 */
+html.st-base :is(.rm-band, .nm-node.term) { --face: color-mix(in srgb, var(--g1), var(--g2)); }
+html.st-base .fn-row.is-final .fl { --face: color-mix(in srgb, var(--g1) 85%, var(--g2)); }
+html.st-base .fn-row.is-final .fv { --face: color-mix(in srgb, var(--g2) 85%, var(--g1)); }
+html.st-base .flow-tag { --face: var(--oa-amb-fill); }
+html.st-base .bot-tag { --face: var(--danger); }
+html.st-base:not(.st-tint) :is(.callout-n, .steps > li, .flow > li) { --face: var(--c); }
+
+html.st-base .slidev-layout :is(
+  .ed-stat:first-child, .ed-hypo-row .name, .ed-lanes .tag, .ed-vargrid .target, .ed-trend .fact, .ed-review .limit, .ed-steptrack .now .bar,
+  .ed-flow-step .head, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i, .ed-review .foot, .ed-vargrid .badges i.new,
+  .fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term
+),
+html.st-base:not(.st-round) .slidev-layout :is(.flow-tag, .bot-tag),
+html.st-base:not(.st-tint) .slidev-layout :is(.callout-n, .steps > li, .flow > li) {
+  /* 밝기(l) 49.5 아래의 면에서는 흰 글자의 대비가 4.5 를 넘는다. 0 아래와 100 위는 잘려 검정 · 흰색이 된다 */
+  --on-face: lab(from var(--face, var(--blue)) calc((49.5 - l) * 1e5) 0 0);
+  &:not(li), &:not(li) *, &:is(li)::before { color: var(--on-face); }
+  &:not(li) * { opacity: 1; }
+}
+html.st-base .ed-vargrid .badges i.new { color: var(--on-face) !important; }
+/* 반전 타일의 본문은 문단 색 대신 타일이 정한 색을 쓴다 */
+html.st-base:not(.st-tint) .slidev-layout .tile.fill .tile-body p { color: inherit; }

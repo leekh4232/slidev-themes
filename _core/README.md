@@ -22,6 +22,7 @@
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
+| `styles/on-accent.css` | hossam · lab · jussam · noel · mitten · onair | `<테마>/styles/index.ts`에서 `pages.css` 바로 앞 import. 강조색 면 위의 글자색을 면의 밝기에 따라 흰색이나 검정으로 정함. editorial · cupertino · seoga는 자기 CSS에서 정함 |
 | `styles/pages.css` | 모든 테마 | `<테마>/styles/index.ts`에서 `enter.css` 바로 앞 import. 쪽 부품(진행자 · 로봇 · 보드) · 배치와 글자 클래스 · `v-click` 등장 · 공용 레이아웃의 배치. 테마 CSS보다 뒤라 같은 특이도면 이 파일이 이김 |
 | `styles/enter.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 끝 import. 등장 효과 `.in` · `.d1`~`.d5` |
 | `styles/book.css` · `assets/book/*.webp` | 책 쪽을 쓰는 덱 | 없음(`Night` · `Shelf` · `Reading`이 직접 import). 쪽을 가득 채우기 · 테마가 그리는 것 끄기 · 여는 쪽과 닫는 쪽의 글, 바탕 그림 네 장 |
