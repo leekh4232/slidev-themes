@@ -51,9 +51,6 @@ html.seoga .slidev-layout .eyebrow.acc { font-size: 0.75rem; letter-spacing: 0.0
 html.seoga .slidev-layout th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; }
 html.seoga .slidev-layout .src { font-size: 0.62rem; }
 
-/* ── cards 레이아웃의 목록: 공용 규칙은 글머리 자리를 두지 않아 가로선이 첫 글자에 겹친다 ── */
-html.seoga .slidev-layout.cards > div ul:not([class]) > li { margin-left: 0; padding-left: 1.1rem; }
-
 /* ── 다른 테마의 색이 박힌 곳: 큰 숫자의 무지개색, 출력 상자와 어두운 창의 남색 ── */
 html.seoga .slidev-layout .grad { background-image: linear-gradient(96deg, var(--g1), var(--g2)); }
 html.seoga .slidev-layout .callout.output { background: var(--code-bg) !important; }

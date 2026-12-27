@@ -9,7 +9,10 @@
 - 다른 테마와 다른 기본값: `sidebar` 끔, `colorMode` dark. 이 테마만의 옵션 `pageNumber` · `talkBar`(둘 다 기본 끔)
 - 공용 컴포넌트 `Reading` · `Shelf` · `Night` · `Moves`를 더함. 모든 테마에서 같은 모양으로 그려지고, 컴포넌트는 77종이 됨
 - 책 쪽에 넣을 그림을 굽는 도구 `tools/book_art.py`
-- `_core/`에 원래 있던 코드는 바꾸지 않음
+
+### 카드 안 목록의 글머리 겹침 수정 (jussam · cupertino · noel · mitten)
+
+- `cards` 레이아웃의 카드 안 목록에서 글머리 가로선이 첫 글자에 겹치던 것을 고침. 고친 곳은 공용 규칙 `_core/styles/jussam.css`이고 seoga도 같은 규칙을 씀
 
 ### cupertino 테마 추가
 

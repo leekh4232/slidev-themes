@@ -152,7 +152,6 @@ part: 2
 ---
 part: 2
 eyebrow: three days
-source: 여행 준비팀 계획표
 ---
 
 # 사흘, **하루 한 가지 주제**
