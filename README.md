@@ -153,6 +153,7 @@ onair/      영상 녹화용 테마. layouts/(cover · section · default, 나�
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 계열). styles/(shared.css · mitten-skin.css)
 seoga/      이야기 · 낭독 영상 테마(jussam 계열). styles/(shared.css 색 토큰 · seoga.css 겉모습) · deck.ts(sidebar · pageNumber · talkBar 기본 끔, colorMode 기본 dark) · setup/main.ts(표지 · 간지 그림)
+_kit/       말하는 캐릭터와 움직이는 설명 그림이 든 강의용 부품(Slidev addon). hossam 테마 위에 얹어 씀. 쓰는 법은 KIT.md
 docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)
 tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다 · book_art.py: 책 쪽(Reading · Shelf · Night)에 넣을 그림을 굽는다
 ```

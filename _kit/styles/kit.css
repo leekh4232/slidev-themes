@@ -1,0 +1,219 @@
+/* 말하는 호쌤과 코드 창으로 이루어진 강의 쪽. 바탕과 제목은 hossam 테마를 그대로 쓴다 */
+@import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+
+.slidev-layout:is(.kit, .cover, .section) {
+  --round: Jua, "Pretendard Variable", Pretendard, sans-serif;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
+  --shade: rgba(95, 201, 248, 0.24);
+  --ink: #23264a;
+  --paper: #fffdf6;
+  --sun: #ffe352;
+}
+
+/* /=, ==, != 처럼 두 글자로 된 연산자가 한 글자처럼 합쳐져 보이지 않게 한다 */
+.slidev-layout, .slidev-layout * { font-variant-ligatures: none !important; }
+
+/* ── 본문 쪽: 제목 h · 내용 m · 호쌤 t · 말풍선 b ── */
+.slidev-layout.kit {
+  --block-gap: 0px; /* 테마가 블록마다 넣는 아래 여백을 끈다. 켜 두면 코드 창 아래가 잘린다 */
+  display: grid; gap: 10px 20px; padding: 53px 40px 18px;
+}
+.kit.at-left { grid: "h h" 50px "m m" minmax(0, 1fr) "t b" 100px / auto minmax(0, 1fr); }
+.kit.at-right { grid: "h h" 50px "m m" minmax(0, 1fr) "b t" 100px / minmax(0, 1fr) auto; }
+.kit.at-tall-left { grid: "h h" 50px "t b" 100px "t m" minmax(0, 1fr) / 230px minmax(0, 1fr); }
+.kit.at-tall-right { grid: "h h" 50px "b t" 100px "m t" minmax(0, 1fr) / minmax(0, 1fr) 230px; }
+/* 제목은 fontScale 이 없는 hossam 덱과 화면에서 같은 크기와 자리로 보이게 테마 값(44px · 36px)을 1.2 로 나눠 둔다 */
+.slidev-layout.kit > :is(h2, h3) { grid-area: h; align-self: start; margin: 0; padding: 0 0 11px; font-size: 36.7px !important; line-height: 37.5px; white-space: nowrap; }
+.slidev-layout.kit > h3 { padding-bottom: 10px; font-size: 30px !important; line-height: 33.3px; }
+.kit-main { grid-area: m; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.kit-main > :is(.ct, .blanks, .stickers, .machine, table) { align-self: stretch; }
+.kit-main img { border-radius: 10px; }
+.kit .kit-main p { margin: 14px 0 0; font-size: 20px; }
+
+/* 손그림 쪽: 배경이 투명한 그림 조각(모두 1280:600)을 같은 자리에 겹치고 대사마다 하나씩 띄운다 */
+.kit.sketch { display: block; }
+/* 쪽 전체를 종이 질감의 밝은 배경으로. 프런트매터에 paper: false 를 적으면 원래 슬라이드 배경 */
+.kit.sketch.on-paper { color: var(--ink); background: #fbf7ee url("../assets/paper.webp") 0 0 / 640px 640px; }
+.kit.sketch.on-paper > :is(h2, h3) { color: var(--ink); border-bottom-color: rgba(35, 38, 74, 0.25); }
+.kit.sketch > p { position: absolute; inset: 0; margin: 0; animation: none !important; } /* 문단이 움직이면 그 안의 그림이 자리를 옮긴다 */
+.kit.sketch img { position: absolute; left: 0; bottom: 0; width: 100%; }
+.kit.sketch .slidev-vclick-current { animation: lecture-rise 0.7s var(--ease) backwards; }
+
+/* 표는 흰 종이 위에 */
+.kit .kit-main table { margin: 0; overflow: hidden; border-collapse: separate; border-spacing: 0; border-radius: 20px; background: var(--paper); color: var(--ink); font-size: 20px; box-shadow: 0 8px 0 var(--shade); }
+.kit .kit-main th { background: var(--sun); color: var(--ink); font: 400 22px/1.4 var(--round); }
+.kit .kit-main :is(th, td) { padding: 13px 22px; border-bottom: 1px solid rgba(35, 38, 74, 0.12); }
+.kit .kit-main tr:last-child td { border-bottom: 0; }
+.kit .kit-main :is(th, td) code { padding: 1px 7px; border: 0; border-radius: 7px; background: #e7e5fb; color: #4a35b0; }
+
+.kit .bubble {
+  position: relative; grid-area: b; align-self: end; justify-self: start; margin: 0 70px 16px 0; padding: 13px 24px; border-radius: 22px;
+  background: var(--paper); color: var(--ink);
+  font-size: 21px; font-weight: 600; line-height: 1.45;
+  box-shadow: 0 6px 0 var(--shade);
+}
+/* ── 움직임: 말풍선과 그림이 늘 같은 순간에 같은 모양으로 떠오른다 ──
+   말풍선에는 테마의 lecture-rise 가 --rise-delay + 280ms(네 번째 요소) 늦게 걸려 있어, 이 값만 바꿔 시작을 맞춘다.
+   첫 장면: 내용(두 번째 요소, --rise-delay + 120ms)과 같게. 키를 누른 장면(moved): 바로.
+   길이(--beat)는 0.42초면 짧고 0.99초면 늘어져 보여 그 중간으로 정했다(2026-12-28 주인 결정) */
+.kit .bubble { --rise-delay: 0.29s; }
+.kit.moved { --beat: 0.7s; }
+.kit.moved .bubble { --rise-delay: -280ms; animation-duration: var(--beat) !important; }
+.kit.moved :is(.sticker.on, .cells-row.on, .ball.on, .box span, .vbox, .hole.full, .ct-out, .want, .slidev-vclick-current) { animation: lecture-rise var(--beat) var(--ease) backwards; }
+.kit.moved .ct mark { animation: kit-ink var(--beat) var(--ease) backwards; } /* 글자는 그대로 두고 형광펜만 켠다 */
+.kit.moved .num-ring .on .dot { animation: kit-lamp var(--beat) var(--ease) backwards; }
+.kit .slidev-vclick-target { transition: none !important; }
+.kit .bubble::before { content: ""; position: absolute; left: -10px; bottom: 16px; border: 10px solid transparent; border-right-color: var(--paper); border-left: 0; }
+.kit:is(.at-right, .at-tall-right) .bubble { justify-self: end; margin-right: 0; }
+.kit:is(.at-right, .at-tall-right) .bubble::before { left: auto; right: -10px; scale: -1 1; }
+.kit.at-tall-left .bubble { margin-right: 0; }
+.kit .bubble.red { background: #ffe1e4; }
+.kit .bubble.red::before { border-right-color: #ffe1e4; }
+.kit .bubble code { padding: 1px 7px; border: 0; border-radius: 7px; background: #e7e5fb; color: #4a35b0; font-family: var(--code); font-size: 0.92em; }
+
+/* ── 코드 창 ── */
+.ct { position: relative; overflow: hidden; border-radius: 14px; background: #1a1d25; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.4); }
+.ct-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 15px; background: #2a2f3d; }
+.ct-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.ct-bar i:nth-child(2) { background: #febc2e; }
+.ct-bar i:nth-child(3) { background: #28c840; }
+.ct-bar span { position: absolute; inset: 0; text-align: center; font: 500 14px/32px var(--code); color: #a7aec4; }
+.ct-code { padding: 13px 20px; font-family: var(--code); font-size: calc(var(--lh) * 0.63); line-height: var(--lh); font-variant-ligatures: none; }
+.ct-line { display: flex; height: var(--lh); white-space: pre; }
+.ct-no { flex: none; width: 1.6em; margin-right: 1em; text-align: right; font-size: 0.75em; color: #5d657d; }
+.ct-text { color: #e6e9f5; }
+.t-comment { color: #8fd3a5; }
+.t-string { color: #c3e88d; }
+.t-esc { color: #ff9e7a; }
+.t-pre, .t-key { color: #d59bf6; }
+.t-type { color: #7fd6ff; }
+.t-num { color: #ffb86b; }
+.t-fn { color: #86a8ff; }
+
+/* 형광펜: 칠한 곳의 글자는 바탕에 맞춰 한 색으로 바꿔 또렷하게 읽히게 한다 */
+.ct mark { margin: 0 -5px; padding: 2px 5px; border-radius: 4px; font-weight: 700; }
+.ct mark.part { margin: 0 -1px; padding: 2px 1px; }
+.ct mark.yellow { background: var(--sun); color: #1b1d38; }
+.ct mark.red { background: #b3122f; color: #fff; }
+.ct mark.green { background: #1c8f5a; color: #fff; }
+
+.ct.with-out .ct-code { min-height: 240px; } /* 짧은 코드에서 결과 창이 마지막 줄을 가리지 않게 */
+.ct-out { position: absolute; right: 18px; bottom: 16px; min-width: 250px; max-width: 430px; overflow: hidden; border: 2px solid #4a5270; border-radius: 12px; background: #05060b; }
+.ct-out b { display: block; padding: 4px 14px; background: #2b3146; font: 400 15px/1.5 var(--round); color: #dfe4f7; }
+.ct-out pre { margin: 0; padding: 9px 14px 11px; font: 500 17px/1.5 var(--code); font-variant-ligatures: none; color: #fff; white-space: pre-wrap; overflow-wrap: normal; }
+.ct-out.red { border-color: #ff5c72; }
+.ct-out.red pre { color: #ff9aa8; }
+.ct-caret { display: inline-block; width: 9px; height: 17px; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: kit-blink 1s steps(2) infinite; }
+
+/* ── 스티커 카드 ── */
+.stickers { display: flex; justify-content: center; gap: 24px; }
+.sticker { flex: 1 1 0; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 38px 18px 34px; border-radius: 24px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 8px 0 var(--shade); }
+.sticker:nth-child(odd) { transform: rotate(-1.6deg); }
+.sticker:nth-child(even) { transform: rotate(1.4deg); }
+.sticker.off { opacity: 0; }
+.sticker .icon { font-size: 78px; line-height: 1.15; }
+.kit .sticker b { font: 400 28px/1.3 var(--round); }
+.kit .kit-main .sticker p { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.5; color: #4c5075; }
+.kit .sticker code { padding: 0; border: 0; background: none; color: #4a35b0; font-family: var(--code); font-size: 0.92em; }
+
+/* ── 함수 기계 ── */
+.machine { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.machine .ball { position: relative; display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; background: var(--sun); color: var(--ink); font: 400 60px/1 var(--round); box-shadow: 0 8px 0 var(--shade); }
+.machine .ball.long { font-size: 42px; }
+.machine .ball.out { background: #7df0b8; }
+.machine .ball.off { opacity: 0; }
+.machine .ball small { position: absolute; top: -34px; font-size: 20px; color: var(--text); }
+.machine .arrow { font-size: 40px; opacity: 0.85; }
+.machine .box { display: grid; gap: 10px; min-width: 340px; padding: 36px 28px; border-radius: 28px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 8px 0 var(--shade); }
+.kit .machine .box b { font: 400 46px/1.1 var(--round); color: #4a35b0; }
+.machine .box span { font: 600 28px/1.3 var(--code); }
+
+/* ── 변수 상자 ── */
+.kit-main .ct + .boxes { margin-top: 24px; }
+.boxes { display: flex; justify-content: center; gap: 26px; min-height: 134px; }
+.vbox { display: flex; flex-direction: column; align-items: center; min-width: 168px; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 0 var(--shade); }
+.vbox b { align-self: stretch; padding: 3px 18px; border-radius: 18px 18px 0 0; background: var(--sun); text-align: center; font: 700 20px/1.5 var(--code); }
+.vbox span { padding: 6px 20px 0; font: 400 40px/1.35 var(--round); }
+.vbox small { padding-bottom: 8px; font: 500 16px/1.4 var(--code); color: #4c5075; }
+.vbox.empty span { color: #a9adc6; }
+.vbox.red b { background: #b3122f; color: #fff; }
+.vbox.red span { color: #b3122f; }
+.vbox.green b { background: #7df0b8; }
+
+/* ── 빈칸이 있는 문장: 정수 네모, 실수 둥근 알약, 글자 동그라미, 문장 긴 막대. 그림 속 이름표(.tag)도 같은 색을 쓴다 ── */
+.kit-main .ct + .blanks { margin-top: 20px; }
+:is(.hole, .val, .tag) { --c: #d9dbe8; --r: 8px; }
+:is(.hole, .val, .tag).int { --c: #7fd6ff; }
+:is(.hole, .val, .tag).real { --c: #7df0b8; --r: 999px; }
+:is(.hole, .val, .tag).char { --c: var(--sun); --r: 50%; }
+:is(.hole, .val, .tag).str { --c: #ffa9cb; }
+:is(.hole, .val, .tag).pct { --c: #c9bcff; }
+.tag.bad { --c: #ff8a9a; }
+.kit .kit-main .blank-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin: 0; padding: 14px 20px; border-radius: 20px; background: var(--paper); color: var(--ink); font: 400 28px/1.6 var(--round); white-space: pre; box-shadow: 0 8px 0 var(--shade); }
+.kit :is(.hole, .val b) { min-width: 58px; padding: 0 14px; border: 3px solid var(--ink); border-radius: var(--r); background: var(--c); color: var(--ink); text-align: center; font: 700 25px/1.75 var(--code); }
+.kit .hole { margin: 0 6px; }
+.kit .hole:not(.full) { border-style: dashed; background: color-mix(in srgb, var(--c) 35%, white); }
+.kit .hole.red { --c: #b3122f; color: #fff; }
+.kit .hole.str { min-width: 120px; }
+.blank-vals { display: flex; justify-content: center; gap: 30px; margin-top: 20px; }
+.val { display: grid; justify-items: center; gap: 4px; }
+.val small { font: 600 18px/1.3 var(--code); color: #dfe4f7; }
+
+/* ── 이름표가 붙는 그림 ── */
+.pic { position: relative; height: 345px; }
+.kit .pic img { height: 100%; border-radius: 20px; box-shadow: 0 8px 0 var(--shade); }
+.pic.wide { height: auto; }
+.kit .tag { position: absolute; translate: -50% -50%; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 12px; background: var(--c); color: var(--ink); white-space: nowrap; font: 400 24px/1.45 var(--round); }
+.kit .tag code { padding: 0; border: 0; background: none; color: inherit; font: 700 0.95em var(--code); }
+.kit .tag.bare { padding: 0; border: 0; background: none; font-size: 40px; }
+
+/* ── 크기 칸 ── */
+.cells { display: grid; gap: 14px; }
+.cells-row { display: grid; grid-template-columns: 200px calc(8 * (var(--cell) + 6px)) 190px; align-items: center; gap: 18px; }
+.cells-row.off { opacity: 0; }
+.kit .cells-row b { text-align: right; font: 700 24px/1.2 var(--code); }
+.cells-row div { display: flex; gap: 6px; }
+.cells-row i { display: grid; place-items: center; width: var(--cell); height: var(--cell); border-radius: 10px; background: var(--sun); color: var(--ink); font: 400 calc(var(--cell) * 0.6)/1 var(--round); }
+.cells-row:nth-child(even) i { background: #7df0b8; }
+.cells-row span { font: 400 24px/1.2 var(--round); }
+
+/* ── 숫자 고리 ── */
+.num-ring { height: 100%; max-height: 380px; max-width: 100%; }
+.num-ring .track { fill: none; stroke: #4a5270; stroke-width: 12; }
+.num-ring .seam { stroke: #ff5c72; stroke-width: 4; stroke-dasharray: 8 7; }
+.num-ring .dot { fill: var(--paper); }
+.num-ring text { text-anchor: middle; dominant-baseline: central; font: 400 24px var(--round); fill: var(--ink); }
+.num-ring .name { font: 700 28px var(--code); fill: #7fd6ff; }
+.num-ring .range { font-size: 22px; fill: #e6e9f5; }
+.num-ring .on .dot { fill: var(--sun); }
+.num-ring .want { font-size: 34px; fill: #ff9aa8; }
+
+/* ── 호쌤 ── */
+.teacher { pointer-events: none; }
+.kit .teacher { position: relative; z-index: 1; } /* 머리 끝이 코드 창에 가리지 않게 앞에 세운다 */
+.teacher, .teacher img { animation: none !important; } /* 한 쪽 안에서는 움직이지 않는다 */
+.teacher img { max-width: none; }
+.teacher:is(.left, .tall-left) img.point { scale: -1 1; } /* 그림은 왼쪽을 가리킨다 */
+/* 아래: 손동작까지 보이게 쪽 아래 끝에서 자른다 */
+.kit .teacher:is(.left, .right) { grid-area: t; align-self: end; height: 128px; margin-bottom: -18px; overflow: hidden; }
+.kit .teacher:is(.left, .right) img { height: 176px; }
+.kit .teacher.right { margin-right: 50px; } /* 쪽 번호 자리 */
+/* 크게: 온몸 */
+.kit .teacher:is(.tall-left, .tall-right) { grid-area: t; min-height: 0; }
+.kit .teacher:is(.tall-left, .tall-right) img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+/* 표지 · 간지: 글을 비켜 세운다 */
+.slidev-layout.cover:has(.teacher.right) { padding-right: 300px; }
+.slidev-layout.cover:has(.teacher.left) { padding-left: 300px; }
+.slidev-layout.section:has(.teacher.left) { padding-left: 340px; }
+:is(.cover, .section) .teacher { position: absolute; top: 50%; translate: 0 -50%; }
+:is(.cover, .section) .teacher img { height: 430px; max-width: 290px; object-fit: contain; }
+.cover .teacher.right { right: 50px; }
+.cover .teacher.left { left: 50px; }
+.section .teacher.right { right: 20px; }
+.section .teacher.left { right: calc(100% + 30px); }
+
+@keyframes kit-ink { from { background: transparent; color: #e6e9f5; } }
+@keyframes kit-lamp { from { fill: var(--paper); } }
+@keyframes kit-blink { to { visibility: hidden; } }
+:is(html.no-anim, .print-slide-container) .kit * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .kit * { animation: none !important; transition: none !important; } }
