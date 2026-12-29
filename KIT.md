@@ -1,23 +1,23 @@
 # _kit 사용 지침
 
-`_kit`은 말하는 호쌤과 움직이는 설명 그림이 들어 있는 강의용 부품 모음입니다. `hossam` 테마 위에 얹어 쓰며, 과목에 관계없이 어느 Slidev 덱에서나 쓸 수 있습니다. 덱을 새로 만들 때는 「연결 방법」과 「쪽의 기본 틀」을 먼저 읽고, 부품은 「부품 고르기」에서 찾습니다.
+`_kit`은 말하는 호쌤과 움직이는 설명 그림이 들어 있는 강의용 부품 모음입니다. `mallang`이나 `hossam` 테마 위에 얹어 쓰며, 과목에 관계없이 어느 Slidev 덱에서나 쓸 수 있습니다. 덱을 새로 만들 때는 「연결 방법」과 「쪽의 기본 틀」을 먼저 읽고, 부품은 「부품 고르기」에서 찾습니다.
 
 ## 연결 방법
 
 덱의 첫 프런트매터에 테마와 `_kit`을 경로로 적습니다. 경로는 덱 md 파일이 있는 폴더에서 시작합니다. 아래는 `강의/NN강-제목/교안/덱.md`에서 `강의/slidev-themes`를 쓰는 예입니다.
 
 ```yaml
-theme: ../../slidev-themes/hossam
+theme: ../../slidev-themes/mallang
 addons:
   - '@/../../slidev-themes/_kit'   # '@/'는 덱 md가 있는 폴더
-colorMode: dark
+colorMode: light
 sidebar: true
 fontScale: 1.2
 layout: cover
 ```
 
 - `fontScale: 1.2` 고정, 글자와 창의 크기를 모두 이 배율에 맞춰 둠
-- `hossam` 테마 전용, 다른 테마와 함께 쓴 적 없음
+- 말랑말랑 과목은 `mallang`과 `colorMode: light`, 어두운 코딩 교안은 `hossam`과 `colorMode: dark`, 그 밖의 테마와 함께 쓴 적 없음
 - 표지는 `layout: cover`, 간지는 `layout: section`과 `eyebrow: PART 1`, 둘 다 본문 끝에 `<Teacher pose="wave" />`
 
 ## 부품 고르기

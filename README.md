@@ -2,6 +2,7 @@
 
 [![Slidev theme](https://img.shields.io/badge/Slidev-theme-2b90b6)](https://sli.dev)
 ![theme hossam](https://img.shields.io/badge/theme-hossam-ff3d9a)
+![theme mallang](https://img.shields.io/badge/theme-mallang-ff9fb2)
 ![theme jussam](https://img.shields.io/badge/theme-jussam-007cf0)
 ![theme cupertino](https://img.shields.io/badge/theme-cupertino-0066cc)
 ![theme lab](https://img.shields.io/badge/theme-lab-2f6bf2)
@@ -16,11 +17,12 @@
 
 🌐 **소개 페이지 · [hossam.kr/slidev-themes](https://hossam.kr/slidev-themes/)**
 
-[Slidev](https://sli.dev) 테마 아홉 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 열 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
 | `hossam` | 강의 | 코딩 수업 교안. 코드 · 프롬프트 · 출력이 많은 쪽 | [hossam.html](https://hossam.kr/slidev-themes/hossam.html) |
+| `mallang` | 강의 | 밝고 말랑한 입문 강의. 파트마다 바탕색이 바뀌고 말하는 캐릭터 부품(`_kit`)과 함께 씀 | [mallang.html](https://hossam.kr/slidev-themes/mallang.html) |
 | `lab` | 실습 | LAB 실습 덱. 문제 상자(Problem), 흰 바탕 과목은 `palette: teal` | [lab.html](https://hossam.kr/slidev-themes/lab.html) |
 | `jussam` | 발표 | 특강 · 세미나. 큰 숫자와 차트로 말하는 발표 | [jussam.html](https://hossam.kr/slidev-themes/jussam.html) |
 | `cupertino` | 발표 | 제품 · 서비스 발표. 한 화면에 큰 문장이나 숫자 하나, 벤토 카드 | [cupertino.html](https://hossam.kr/slidev-themes/cupertino.html) |
@@ -44,6 +46,21 @@ hossam에 더 들어 있는 것
 - ← 키는 클릭 단계를 되돌리지 않고 바로 이전 쪽으로 감
 
 ![hossam 표지와 목차 사이드바](https://hossam.kr/slidev-themes/img/lecture-cover.jpg)
+
+`mallang`은 「말랑말랑」 강의용 테마입니다. `colorMode: light`로 밝게 여는 것이 기본 쓰임이고, 젤리처럼 둥근 상자와 둥근 제목 글꼴(Jua)을 씁니다. 표지 · 간지와 `_kit` 부품을 쓰는 쪽은 파트마다 바탕색이 분홍 · 민트 · 살구 · 하늘 · 노랑 · 보라로 바뀝니다. 파트는 앞에 나온 간지(`layout: section`)의 수로 정해지므로 따로 적을 것이 없습니다. 그 밖의 쪽은 흰 바탕에 `hossam`과 같은 모양으로 그려집니다. 자세한 내용은 [mallang 사용법](https://hossam.kr/slidev-themes/mallang.html)에 있습니다.
+
+mallang 덱의 첫 프런트매터
+
+```yaml
+theme: ./slidev-themes/mallang
+addons:
+  - '@/slidev-themes/_kit'   # '@/'는 덱 md가 있는 폴더. 말하는 호쌤과 설명 그림
+colorMode: light
+fontScale: 1.2               # _kit 부품의 크기 기준
+```
+
+![mallang 표지](https://hossam.kr/slidev-themes/img/mallang-cover.jpg)
+![mallang 배열 사물함 쪽](https://hossam.kr/slidev-themes/img/mallang-lockers.jpg)
 
 `jussam`은 특강·발표용 테마입니다. 처음 열면 검정 바탕이고 d 키로 밝게 바꿉니다. 메시 그라디언트 표지 · 파트별 시그니처 색(`part: 1~4`) · 둥근 카드(12px)와 그림자가 특징이고, 카드(Card) · 큰 숫자(Stat `n`) · 히어로(Hero) · 목차(Agenda · NumList · Item) · 전후 비교(BeforeAfter · Side) · 맺음말(Kicker) · 차트(Gauge · Slope · Meter · HBar · Bars · Funnel · Branch · Mul · Formula · 날짜 축 Timeline `events`) · 단계 로드맵(Roadmap) · 좌표 흐름도(NodeMap) · 시대 영역도(Eras) · 그림 채우기(Figure, 흰 받침 `paper`) 컴포넌트가 있습니다. 목차 사이드바 · 원고 보기 · 확대/축소 · 넘침 표시 · 쪽 번호, 카드형 · 웹진형 · 인포그래픽 레이아웃, Callout · Prompt · Output · Steps · Tile · Core · Chip 같은 기본 컴포넌트는 hossam과 같은 방식으로 들어 있습니다. 자세한 내용은 [jussam 사용법](https://hossam.kr/slidev-themes/jussam.html)에 있습니다.
 
@@ -115,7 +132,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # lab · jussam · cupertino · editorial · onair · noel · mitten · seoga
+theme: ./slidev-themes/hossam   # mallang · lab · jussam · cupertino · editorial · onair · noel · mitten · seoga
 sidebar: true        # 생략하면 켬(cupertino · seoga는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -131,6 +148,7 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 예제 덱
 
 - [docs/examples/lecture-example.md](docs/examples/lecture-example.md): hossam · 파이썬 기초 3강. 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 콜아웃 · 프롬프트(터미널 표) · 출력 · 번호 머리띠 · 타일 · 핵심 한 줄 · 칩 · 형광펜 · 빈칸 · 단계 목록 · 흐름도 · 타임라인 · 큰 숫자 타일과 사이드바.
+- [docs/examples/mallang-example.md](docs/examples/mallang-example.md): mallang · 붕어빵 가게 계산기(가상의 가게). 표지 · 파트 간지 다섯 개와 `_kit` 부품(스티커 카드 · 코드 창 · 변수 상자 · 함수 기계 · 배열 사물함 · 빈칸 · 묶음 자료 · 크기 칸 · 숫자 고리).
 - [docs/examples/lab-example.md](docs/examples/lab-example.md): lab · 파이썬 LAB 실습. 문제 상자 · 프롬프트 · 출력 · 타일 · 단계 목록. [lab-teal-example.md](docs/examples/lab-teal-example.md)는 `palette: teal` 판.
 - [docs/examples/jussam-example.md](docs/examples/jussam-example.md): jussam · 분기 개발 생산성 리뷰(가상의 수치). 표지 · 파트 간지 · 발표 컴포넌트 전부와 기본 컴포넌트, 카드형 · 웹진형 레이아웃.
 - [docs/examples/cupertino-example.md](docs/examples/cupertino-example.md): cupertino · 산책 지도 앱 새 버전 발표(가상). 표지 · 간지 · 큰 문장 · 큰 숫자 · 비교 · 벤토 카드.
@@ -143,8 +161,9 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 77종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css · book.css 책 쪽) · assets/book/(책 쪽의 바탕 그림 네 장) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 77종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css · book.css 책 쪽) · assets/book/(책 쪽의 바탕 그림 네 장) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts · part.ts(지금 쪽의 파트 번호)
 hossam/     강의 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css 무대 색) · deck.ts · global-top.vue · package.json
+mallang/    「말랑말랑」 강의 테마. 짜임은 hossam과 같고 layouts/(cover · section)가 파트 번호를 붙임 · styles/mallang.css(파트별 바탕색 · 젤리 모양 · _kit 부품의 겉모습)
 lab/        실습 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
 jussam/     발표 테마. layouts/(_core 다시 내보내기) · components/(_core 다시 내보내기) · styles/shared.css(색 토큰, 공용 규칙은 _core/styles/jussam.css)
 cupertino/  큰 무대 발표 테마(jussam 계열). layouts/ · components/(_core 다시 내보내기) · styles/(shared.css 색 토큰 · cupertino.css 겉모습) · deck.ts(sidebar 기본 끔 · colorMode 기본 dark)
@@ -153,7 +172,7 @@ onair/      영상 녹화용 테마. layouts/(cover · section · default, 나�
 noel/       크리스마스 테마(jussam 계열). styles/(shared.css · noel-skin.css)
 mitten/     겨울 테마(jussam 계열). styles/(shared.css · mitten-skin.css)
 seoga/      이야기 · 낭독 영상 테마(jussam 계열). styles/(shared.css 색 토큰 · seoga.css 겉모습) · deck.ts(sidebar · pageNumber · talkBar 기본 끔, colorMode 기본 dark) · setup/main.ts(표지 · 간지 그림)
-_kit/       말하는 캐릭터와 움직이는 설명 그림이 든 강의용 부품(Slidev addon). hossam 테마 위에 얹어 씀. 쓰는 법은 KIT.md
+_kit/       말하는 캐릭터와 움직이는 설명 그림이 든 강의용 부품(Slidev addon). mallang이나 hossam 테마 위에 얹어 씀. _core/를 불러 쓰므로 같은 부모 폴더에 함께 둠. 쓰는 법은 KIT.md
 docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)
 tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다 · book_art.py: 책 쪽(Reading · Shelf · Night)에 넣을 그림을 굽는다
 ```

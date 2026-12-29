@@ -1,0 +1,157 @@
+/* mallang 테마 — 「말랑말랑」 과목의 겉모습. hossam 의 짜임(lecture.css)과 _kit 부품 위에 색과 모양만 얹는다.
+   내보내기(PDF · PNG)는 상자 그림자를 끄므로 젤리의 두께는 그림자가 아니라 테두리와 그라디언트로 그린다. */
+@import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+
+html.mallang {
+  --ink: #2b2a4c;
+  --soft-ink: #5f5d86;
+  --text: var(--ink);
+  --heading: var(--ink);
+  --muted: var(--soft-ink);
+  --round: Jua, "Pretendard Variable", Pretendard, sans-serif;
+  --squish: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* 파트마다 바탕(--milk), 바닥의 언덕(--hill), 젤리(--jelly)가 바뀐다. 0은 표지와 첫 간지 앞 */
+html.mallang .slidev-layout[data-part] { --milk: #ffeef0; --hill: #ffd3da; --jelly: #ff9fb2; --deep: #b3365a; }
+html.mallang .slidev-layout[data-part="1"] { --milk: #e6f8f1; --hill: #bdebda; --jelly: #6fd8b5; --deep: #14735a; }
+html.mallang .slidev-layout[data-part="2"] { --milk: #fff1e1; --hill: #ffd8b3; --jelly: #ffb072; --deep: #a34e0d; }
+html.mallang .slidev-layout[data-part="3"] { --milk: #e6f3ff; --hill: #c0e0ff; --jelly: #78bdf8; --deep: #1c5f9e; }
+html.mallang .slidev-layout[data-part="4"] { --milk: #fff8d8; --hill: #ffe990; --jelly: #ffd148; --deep: #7d5b00; }
+html.mallang .slidev-layout[data-part="5"] { --milk: #f2ecff; --hill: #dacbff; --jelly: #b69af7; --deep: #5e3fb0; }
+
+html.mallang .slidev-layout:is(.kit, .cover, .section) {
+  --paper: #ffffff;
+  --sun: #ffe25c;
+  --shade: var(--hill);
+  color: var(--ink);
+  isolation: isolate;
+}
+html.mallang .slidev-layout:is(.kit:not(.on-paper), .cover, .section) { background: var(--milk); } /* 손그림 쪽은 종이 질감 그대로 */
+/* 바닥의 언덕: 호쌤이 서 있는 자리 */
+html.mallang .kit:not(.on-paper)::before,
+html.mallang :is(.cover, .section)::before {
+  content: ""; position: absolute; z-index: -1; left: -14%; right: -14%; bottom: -70px; height: 190px;
+  border-radius: 50%; background: var(--hill);
+}
+html.mallang :is(.cover, .section)::before { bottom: -200px; height: 380px; }
+/* 구석의 젤리 */
+html.mallang .kit:not(.on-paper)::after {
+  content: ""; position: absolute; z-index: -1; right: -46px; top: -62px; width: 190px; height: 170px;
+  border-radius: 58% 42% 47% 53% / 52% 55% 45% 48%;
+  background: radial-gradient(ellipse 26% 16% at 34% 62%, rgba(255, 255, 255, 0.85) 0 60%, transparent 100%), var(--hill);
+}
+
+/* ── 제목 ── */
+html.mallang .kit > :is(h2, h3) { border-bottom: 0; color: var(--ink); font-family: var(--round); font-weight: 400; letter-spacing: 0; }
+html.mallang .kit > :is(h2, h3)::before {
+  content: ""; display: inline-block; width: 0.84em; height: 0.8em; margin-right: 0.36em; vertical-align: -0.07em;
+  border-radius: 56% 44% 50% 50% / 54% 50% 50% 46%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 13%, transparent 15%), var(--jelly);
+}
+html.mallang .kit > h3::before { width: 0.6em; height: 0.56em; vertical-align: 0.04em; }
+
+/* ── 흰 상자: 아래쪽이 도톰한 젤리 ── */
+html.mallang .kit :is(.sticker, .vbox, .blank-text, .machine .box) {
+  border: 0 solid var(--jelly); border-bottom-width: 9px; border-radius: 34px; background: #fff; box-shadow: none;
+}
+html.mallang .kit .vbox { overflow: hidden; border-radius: 28px; }
+html.mallang .kit .vbox b { border-radius: 0; }
+html.mallang .kit .vbox.red { border-color: #b3122f; }
+html.mallang .kit .sticker .icon { display: grid; place-items: center; width: 118px; height: 108px; border-radius: 58% 42% 47% 53% / 52% 55% 45% 48%; background: var(--milk); font-size: 62px; }
+html.mallang .kit .kit-main table { border: 0 solid var(--jelly); border-bottom-width: 9px; border-radius: 30px; box-shadow: none; }
+html.mallang .kit .kit-main th { background: var(--jelly); color: var(--ink); }
+html.mallang .kit .machine .ball { border: 0 solid rgba(43, 42, 76, 0.18); border-bottom-width: 8px; box-shadow: none; }
+html.mallang .kit .kit-main .pic img { border: 7px solid #fff; border-radius: 30px; box-shadow: none; }
+
+/* ── 말풍선 ── */
+html.mallang .kit .bubble { padding: 14px 28px; border: 0 solid var(--jelly); border-bottom-width: 6px; border-radius: 30px; background: #fff; color: var(--ink); box-shadow: none; }
+html.mallang .kit .bubble::before { bottom: 18px; left: -13px; border-width: 9px 15px 9px 0; border-right-color: #fff; }
+html.mallang .kit:is(.at-right, .at-tall-right) .bubble::before { left: auto; right: -13px; }
+html.mallang .kit .bubble.red { background: #ffe0e5; border-color: #f0526c; }
+html.mallang .kit .bubble.red::before { border-right-color: #ffe0e5; }
+
+/* ── 코드 창: 스티커처럼 흰 테를 두른 포도색 창 ── */
+html.mallang .kit .ct { border: 6px solid #fff; border-radius: 30px; background: #2d2a4a; box-shadow: none; }
+html.mallang .kit .ct-bar { background: #413d66; }
+html.mallang .kit .ct-bar span { color: #cfcbee; }
+html.mallang .kit .ct-no { color: #8480ae; }
+html.mallang .kit .ct mark { border-radius: 9px; }
+html.mallang .kit .ct-out { border: 3px solid #8b85bd; border-radius: 20px; background: #17152b; }
+html.mallang .kit .ct-out b { background: #524d80; color: #fff; }
+html.mallang .kit .ct-out.red { border-color: #ff7288; }
+
+/* 밝은 바탕에서 글자색을 맞출 것 */
+html.mallang .kit :is(.val small, .machine .ball small) { color: var(--soft-ink); }
+html.mallang .kit .num-ring .track { stroke: var(--hill); }
+html.mallang .kit .num-ring .name { fill: var(--deep); }
+html.mallang .kit .num-ring .range { fill: var(--ink); }
+html.mallang .kit .num-ring .want { fill: #b3122f; }
+
+/* ── 표지와 간지 ── */
+html.mallang .slidev-layout.cover:has(.teacher.left) { padding-left: 360px; }
+html.mallang .slidev-layout.cover:has(.teacher.right) { padding-right: 360px; }
+html.mallang :is(.cover, .section) :is(.dots, .ring) { display: none; }
+html.mallang :is(.cover, .section) .blob {
+  opacity: 1; filter: none; animation: none;
+  border-radius: 58% 42% 47% 53% / 52% 55% 45% 48%;
+  background: radial-gradient(ellipse 20% 11% at 31% 23%, rgba(255, 255, 255, 0.9) 0 62%, transparent 100%), var(--jelly);
+}
+html.mallang .cover .blob.b1 { inset: 50px 24px auto auto; width: 400px; height: 390px; }
+html.mallang .cover:has(.teacher.left) .blob.b1 { inset: 50px auto auto 24px; }
+html.mallang .cover .blob.b2 { inset: 34px auto auto 64px; width: 88px; height: 80px; --jelly: #6fd8b5; }
+html.mallang .cover:has(.teacher.left) .blob.b2 { inset: 34px 64px auto auto; }
+html.mallang .cover .blob.b3 { inset: auto auto 128px 34px; width: 58px; height: 52px; --jelly: #ffd148; }
+html.mallang .cover:has(.teacher.left) .blob.b3 { inset: auto 34px 128px auto; }
+html.mallang .section .blob { inset: 50px 0 auto auto; width: 390px; height: 380px; }
+html.mallang .section:has(.teacher.left) .blob { inset: 50px auto auto -56px; }
+
+html.mallang .cover .cover-eyebrow:is(*) { margin-top: 24px; padding: 6px 24px 4px; border: 0 solid var(--jelly); border-bottom-width: 5px; border-radius: 999px; background: #fff; color: var(--deep); font: 400 24px/1.4 var(--round); letter-spacing: 0; text-transform: none; }
+html.mallang .cover .cover-eyebrow:is(.is-empty) { visibility: hidden; }
+html.mallang .cover .cover-eyebrow:is(*)::before, html.mallang .cover .cover-eyebrow:is(*)::after { display: none; }
+html.mallang .slidev-layout.cover h1, html.mallang .print-slide-container .slidev-layout.cover h1 { background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); font-family: var(--round); font-size: 72px !important; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+html.mallang .cover h1 + p { color: var(--soft-ink); font-size: 25px; font-weight: 600; }
+html.mallang .cover p.sub { padding: 0; border: 0; background: none; color: var(--deep); font: 400 24px/1.4 var(--round); }
+html.mallang .cover p.sub::before { display: none; }
+html.mallang .cover .cover-foot { visibility: hidden; }
+
+html.mallang .section .section-eyebrow { margin: 0 0 14px; padding: 6px 24px 4px; border-radius: 999px; background: var(--ink); color: #fff; font: 400 24px/1.4 var(--round); letter-spacing: 0.02em; }
+html.mallang .section .section-eyebrow:is(*)::before { display: none; }
+html.mallang .section .section-body { padding-left: 0; }
+html.mallang .section .section-body::before { display: none; }
+html.mallang .slidev-layout.section h1 { color: var(--ink); font-family: var(--round); font-size: 80px !important; font-weight: 400; letter-spacing: -0.01em; }
+html.mallang .section h1 + p { color: var(--soft-ink); font-size: 26px; font-weight: 600; }
+html.mallang .section .section-bar { display: none; }
+
+/* ── 움직임: 새로 나온 것은 한 번 눌렸다 돌아온다 ── */
+html.mallang .kit.moved :is(.bubble, .sticker.on, .vbox, .ball.on, .hole.full, .ct-out) { animation-name: mallang-pop; }
+@keyframes mallang-pop {
+  0% { opacity: 0; scale: 0.8 0.7; }
+  40% { opacity: 1; scale: 1.07 0.93; }
+  65% { scale: 0.97 1.04; }
+  100% { scale: 1; }
+}
+
+/* ── 설명 그림: 어두운 바탕에 맞춘 이름표와 테를 밝은 바탕에 맞춘다 ── */
+html.mallang .kit :is(.func, .memory, .record) .name, html.mallang .func :is(.room-name, .head-name) { fill: var(--ink); }
+html.mallang .kit :is(.func, .memory, .record) .kind, html.mallang .record .head-text { fill: var(--soft-ink); }
+html.mallang .func .room { fill: rgba(255, 255, 255, 0.72); stroke: var(--jelly); }
+html.mallang :is(.func, .record) .frame { fill: #fff; stroke: var(--soft-ink); }
+html.mallang .func .hot .frame, html.mallang .record .frame.hot { stroke: #f07a13; }
+html.mallang .record .frame.red { stroke: #e0344f; }
+html.mallang .kit :is(.func, .memory, .record) .hot .body { stroke: #f07a13; }
+html.mallang .memory .gone .body { stroke: var(--ink); }
+html.mallang .func .feed { fill: var(--ink); }
+html.mallang .func .link { --c: #2f94d6; }
+html.mallang .func .link.addr, html.mallang .memory .link { --c: #7d5fe0; }
+html.mallang .func .link.back { --c: #12a468; }
+html.mallang .memory .link.bad { --c: #e0344f; }
+html.mallang .record .link path { stroke: #7d5fe0; }
+html.mallang .record .link .tip { fill: #7d5fe0; }
+html.mallang .lk small { color: var(--soft-ink); }
+html.mallang .lk-frame { border-color: #8d8ab5; background: #fff; }
+html.mallang .lk-frame.on { border-color: #f07a13; box-shadow: none; }
+html.mallang .lk.red .lk-frame.on { border-color: #e0344f; box-shadow: none; }
+html.mallang .lk.green .lk-frame.on { border-color: #12a468; box-shadow: none; }
+html.mallang .lk-var i { border: 3px solid #8d8ab5; }
+html.mallang .slots-row i.is-empty { border-color: #8d8ab5; background: rgba(255, 255, 255, 0.6); }

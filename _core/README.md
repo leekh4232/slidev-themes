@@ -16,13 +16,13 @@
 | `deck.ts` | 위와 같음 | `<테마>/deck.ts`(`useDeckBase()` + 테마 옵션) |
 | `manuscript.ts` | 위와 같음 | 없음(`global-top.vue`가 부름) |
 | `styles/tokens.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 앞 import. 테마가 정하지 않은 토큰의 기본값(아래 「토큰」) |
-| `styles/layouts.css` | hossam · jussam · cupertino · noel · mitten · seoga · editorial | `<테마>/styles/index.ts`의 import |
+| `styles/layouts.css` | hossam · mallang · jussam · cupertino · noel · mitten · seoga · editorial | `<테마>/styles/index.ts`의 import |
 | `styles/jussam.css` | jussam · cupertino · noel · mitten · seoga | `<테마>/styles/index.ts`의 import. 뒤에 테마의 `shared.css`(색 토큰)와 skin css가 옴 |
 | `styles/jussam-extra.css` | jussam · cupertino · mitten · seoga | `styles/talk.css` 바로 뒤에 import. noel에 없던 규칙(표지 머리말 크기 · vivid 모양) |
 | `styles/talk.css` | 모든 테마 | jussam 계열 컴포넌트(Panel · Hero · Agenda · 차트 …)의 스타일. jussam 계열은 `jussam.css` 바로 뒤, 그 밖은 테마 CSS 뒤에 import |
 | `styles/editorial-parts.css` | 모든 테마 | editorial 컴포넌트(`ed-*`)의 스타일 |
 | `styles/onair-parts.css` · `styles/concept.css` · `styles/mascot.css` | onair 밖의 모든 테마 | hossam에 있던 onair 계열 컴포넌트(`oa-*`) · 개념 컴포넌트(Glyph · AgentLoop …) · 마스코트 스타일. onair는 `onair.css` · `hossam-parts.css`가 같은 일을 함 |
-| `styles/on-accent.css` | hossam · lab · jussam · noel · mitten · onair | `<테마>/styles/index.ts`에서 `pages.css` 바로 앞 import. 강조색 면 위의 글자색을 면의 밝기에 따라 흰색이나 검정으로 정함. editorial · cupertino · seoga는 자기 CSS에서 정함 |
+| `styles/on-accent.css` | hossam · mallang · lab · jussam · noel · mitten · onair | `<테마>/styles/index.ts`에서 `pages.css` 바로 앞 import. 강조색 면 위의 글자색을 면의 밝기에 따라 흰색이나 검정으로 정함. editorial · cupertino · seoga는 자기 CSS에서 정함 |
 | `styles/pages.css` | 모든 테마 | `<테마>/styles/index.ts`에서 `enter.css` 바로 앞 import. 쪽 부품(진행자 · 로봇 · 보드) · 배치와 글자 클래스 · `v-click` 등장 · 공용 레이아웃의 배치. 테마 CSS보다 뒤라 같은 특이도면 이 파일이 이김 |
 | `styles/enter.css` | 모든 테마 | `<테마>/styles/index.ts`의 맨 끝 import. 등장 효과 `.in` · `.d1`~`.d5` |
 | `styles/book.css` · `assets/book/*.webp` | 책 쪽을 쓰는 덱 | 없음(`Night` · `Shelf` · `Reading`이 직접 import). 쪽을 가득 채우기 · 테마가 그리는 것 끄기 · 여는 쪽과 닫는 쪽의 글, 바탕 그림 네 장 |
@@ -31,9 +31,10 @@
 | `components/*.vue` | 모든 테마 | `<테마>/components/<이름>.ts`(다시 내보내기 한 줄). 모든 테마가 같은 77종을 가짐 |
 | `layouts/jussam-cover.vue` · `jussam-default.vue` · `jussam-section.vue` | jussam · cupertino · noel · mitten · seoga | `<테마>/layouts/cover.ts` · `default.ts` · `section.ts`(다시 내보내기 한 줄) |
 | `layouts/cards.vue` · `magazine.vue` · `infographic.vue` · `blocks.vue` · `stage.vue` · `place.vue` · `photos.vue` · `video.vue` | 모든 테마 | `<테마>/layouts/<이름>.ts`(다시 내보내기 한 줄). setup에서 `useThemeDeck()`으로 테마의 덱 옵션을 부름 |
-| `layouts/default.vue` | hossam · lab · editorial | 위와 같음. onair는 자기 `default.vue`(`head`만 있어도 보드 쪽) |
+| `layouts/default.vue` | hossam · mallang · lab · editorial | 위와 같음. onair는 자기 `default.vue`(`head`만 있어도 보드 쪽) |
 | `page.ts` · `components/parts/PageChrome.vue` · `parts/Board.vue` | 모든 레이아웃 | 없음(직접 import). 쪽 프런트매터 읽기 · 쪽 부품 묶음 · 보드 |
 | `step.ts` · `accent.ts` · `camera.ts` · `look.ts` | 위 컴포넌트, onair 레이아웃, 모든 테마의 `setup/main.ts`(`themeSetup`) | 없음(`../_core/step`처럼 직접 import) |
+| `part.ts` | mallang의 cover · section, `_kit`의 `kit` · `sketch` | 없음(직접 import). `usePart()`: 지금 쪽까지 나온 간지의 수. 첫 간지 앞은 0 |
 
 ## 쪽 부품
 

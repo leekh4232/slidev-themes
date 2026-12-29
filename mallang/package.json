@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-mallang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "「말랑말랑 코딩스쿨」 강의용 Slidev 테마. 밝은 바탕, 젤리처럼 둥근 상자, 파트마다 바뀌는 바탕색. hossam 테마의 짜임에 styles/mallang.css를 얹었고 _kit 부품과 함께 쓴다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "slide-left",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

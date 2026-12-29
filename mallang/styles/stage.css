@@ -1,0 +1,8 @@
+/* 무대 쪽(layout: stage)의 조명 · 격자 색. 배치와 무대 위 클래스(.st-*)는 _core/styles/pages.css. 밝은 화면 값과 어두운 화면 값을 따로 둔다 */
+
+html.lecture {
+  --stage-top: #f7f8fa; --stage-bottom: #e3e7ed; --stage-glow: rgb(255 255 255 / 0.9); --stage-grid: rgb(10 20 40 / 0.07);
+}
+html.lecture.dark {
+  --stage-top: #14203a; --stage-bottom: #070c16; --stage-glow: rgb(95 201 248 / 0.1); --stage-grid: rgb(255 255 255 / 0.06);
+}

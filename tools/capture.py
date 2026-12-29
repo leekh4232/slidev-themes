@@ -51,6 +51,7 @@ def serve(root: str) -> tuple[socketserver.TCPServer, int]:
     class Server(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
         daemon_threads = True
+        request_queue_size = 128  # 기본값 5면 파일이 많은 덱에서 연결이 끊겨 쪽이 그려지지 않는다
 
     httpd = Server(("127.0.0.1", 0), Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
