@@ -77,8 +77,11 @@ html.ridge .rg.v-top + .slidev-layout > h1 { height: 188px; margin-bottom: 20px;
 html.ridge .rg.v-tall + .slidev-layout > h1 { height: 78px; margin-bottom: 0; }
 html.ridge .rg.v-tall + .slidev-layout.default > h1 + * { margin-top: 0; }
 html.ridge .rg.v-tall + .slidev-layout > p { position: absolute; left: 72px; right: 72px; top: 560px; bottom: 0; margin: 0; align-content: center; }
-/* 표지에 놓은 Hero 의 글 */
-html.ridge .slidev-layout.cover .hero { --fg: var(--on-sky); --fg-2: var(--on-sky); --fg-3: var(--on-sky); --text: var(--on-sky); --heading: var(--on-sky); }
+/* 쪽 전체가 풍경일 때 Hero 의 글. 큰 숫자의 그라디언트는 보라 부분이 하늘에 묻히므로 달빛 한 색으로 한다 */
+html.ridge .rg:is(.v-full, .v-rise, .v-valley) + .slidev-layout .hero {
+  --fg: var(--on-sky); --fg-2: var(--on-sky); --fg-3: var(--on-sky); --text: var(--on-sky); --heading: var(--on-sky);
+  .grad { background: none; color: var(--on-sky-2); -webkit-text-fill-color: currentColor; }
+}
 /* 옆 창 */
 html.ridge .rg.v-right + .slidev-layout { padding-right: 476px; }
 html.ridge .rg.v-left + .slidev-layout { padding-left: 386px; padding-right: 56px; }
