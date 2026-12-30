@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-ridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독후감 · 도서리뷰용 Slidev 테마. 노을에서 달밤을 지나 새벽으로 흐르는 하늘과 겹친 능선이 쪽마다 다른 창으로 이어진다. 덱 헤더 sky: stars 로 별이 가득한 밤하늘 색 짝을 고른다. 흰 본문(d 키나 colorMode: dark 로 어둡게), Pretendard 한 가지 글꼴. 표지 프런트매터로 책 정보(book · writer · published · reader · readAt · rating)를 받는다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

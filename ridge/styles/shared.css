@@ -1,0 +1,262 @@
+/* ridge 의 색 · 글꼴 · 모서리 토큰. 규칙은 ridge.css. 풍경의 색은 맨 아래 「시간」이 쪽마다 정하고 art/Scene.vue 가 읽는다 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.ridge {
+  font-size: 20px;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 ridge.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 18px;
+  --grid-gap: 28px;
+  --mag-line: 0px;
+  /* 풍경 위의 글자 */
+  --on-sky: #ffffff;
+  --on-sky-2: #ffe9b0;
+  /* 강조 면(핵심 문장 · 막대)의 두 색과 달빛 색 */
+  --band-1: #4a2bd8;
+  --band-2: #b92e9c;
+  --lamp: #ffc46b;
+  --lamp-ink: #2a1580;
+}
+html.ridge.sky-stars {
+  --on-sky-2: #b9f3ff;
+  --band-1: #101c8c;
+  --band-2: #2a55e8;
+  --lamp: #7fe8f0;
+  --lamp-ink: #0a1446;
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.ridge, html.ridge.dark {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--py);
+  --card-bg: var(--card);
+  --fg: var(--text);
+  --fg-3: var(--muted);
+  --fg-4: var(--muted);
+  --g1: var(--band-1);
+  --g2: var(--band-2);
+  --c1: var(--py);
+  --c2: var(--ai);
+  --mag-side: var(--surface);
+  --yellow: var(--py);
+  --yellow-soft: var(--py-soft);
+  --yellow-inv: var(--py-inv);
+  --warn: var(--ai);
+  --warn-inv: var(--ai-inv);
+}
+
+/* 밝은 테마(기본): 흰 바탕, 짙은 보라 제목, 연보라 · 분홍 · 살구 면 */
+html.ridge {
+  --bg: #ffffff;
+  --surface: #f3eaff;
+  --surface-2: #e8d9ff;
+  --card: #f3eaff;
+  --card-2: #f3eaff;
+  --line: rgba(74, 43, 216, 0.18);
+  --line-2: rgba(74, 43, 216, 0.32);
+  --track: #e8d9ff;
+  --text: #2a1d55;
+  --fg-2: #3a2e5e;
+  --heading: #4722a6;
+  --muted: #5f4f8c;
+  --code-bg: #20115f;
+  --py: #b3207f;
+  --py-soft: #ffe4f2;
+  --ai: #b8421c;
+  --ai-soft: #ffeed6;
+  --ok: #5a2fd6;
+  --ok-soft: #f3eaff;
+  --danger: #b3203c;
+  --danger-soft: #ffe3e6;
+  --vi: #4722a6;
+  --c-mute: #b79cf5;
+  --cx-ink: #ffffff;
+  --inv: #2a1580;
+  --on-inv: #ffffff;
+  --on-inv-2: #d9ccff;
+  --py-inv: #ff9bd2;
+  --ai-inv: #ffc46b;
+  --ok-inv: #c3a8ff;
+  --danger-inv: #ff9dab;
+  --muted-inv: #c3b5ea;
+  --pastel-1: #f0568f;
+  --pastel-2: #ff9a6b;
+  --pastel-3: #ffc46b;
+  --pastel-4: #c77bff;
+  --pastel-5: #8f7bff;
+  --pastel-6: #e08be0;
+}
+html.ridge.sky-stars {
+  --surface: #e4f0ff;
+  --surface-2: #cfe2ff;
+  --card: #e4f0ff;
+  --card-2: #e4f0ff;
+  --line: rgba(20, 60, 190, 0.18);
+  --line-2: rgba(20, 60, 190, 0.32);
+  --track: #cfe2ff;
+  --text: #0f1b4d;
+  --fg-2: #22305f;
+  --heading: #1a2fb0;
+  --muted: #43528a;
+  --code-bg: #0a1446;
+  --py: #1f49d6;
+  --py-soft: #dff9f6;
+  --ai: #7a34c8;
+  --ai-soft: #f0e6ff;
+  --ok: #0a6e80;
+  --ok-soft: #dff9f6;
+  --vi: #1a2fb0;
+  --c-mute: #7cc4f8;
+  --inv: #0f1f7a;
+  --on-inv-2: #cfe2ff;
+  --py-inv: #7fd0ff;
+  --ai-inv: #d6b4ff;
+  --ok-inv: #7fe8f0;
+  --muted-inv: #a9bbe8;
+  --pastel-1: #ff8ad0;
+  --pastel-2: #ffd98a;
+  --pastel-3: #7fe8d8;
+  --pastel-4: #49c6f5;
+  --pastel-5: #5f8bff;
+  --pastel-6: #a07bff;
+}
+
+/* 어두운 테마(d 키 · colorMode: dark): 불 끈 밤. 풍경은 그대로 두고 종이만 깊은 남보라로 */
+html.ridge.dark {
+  --bg: #170d49;
+  --surface: #271866;
+  --surface-2: #35227f;
+  --card: #271866;
+  --card-2: #271866;
+  --line: rgba(205, 185, 255, 0.22);
+  --line-2: rgba(205, 185, 255, 0.38);
+  --track: #3a2688;
+  --text: #ffffff;
+  --fg-2: #e6dcff;
+  --heading: #ffe9b0;
+  --muted: #c0b0ec;
+  --code-bg: #0f0734;
+  --py: #ff8fcb;
+  --py-soft: #4a1a62;
+  --ai: #ffc46b;
+  --ai-soft: #47256a;
+  --ok: #c3a8ff;
+  --ok-soft: #271866;
+  --danger: #ff9dab;
+  --danger-soft: #501a50;
+  --vi: #c3a8ff;
+  --c-mute: #7a5ce0;
+  --cx-ink: #170d49;
+  --inv: #f3eaff;
+  --on-inv: #2a1d55;
+  --on-inv-2: #3a2e5e;
+  --py-inv: #b3207f;
+  --ai-inv: #b8421c;
+  --ok-inv: #5a2fd6;
+  --danger-inv: #b3203c;
+  --muted-inv: #5f4f8c;
+}
+html.ridge.sky-stars.dark {
+  --bg: #070d3a;
+  --surface: #101c5e;
+  --surface-2: #1a2a7c;
+  --card: #101c5e;
+  --card-2: #101c5e;
+  --line: rgba(160, 200, 255, 0.22);
+  --line-2: rgba(160, 200, 255, 0.38);
+  --track: #1e2f86;
+  --text: #ffffff;
+  --fg-2: #dbe7ff;
+  --heading: #b9f3ff;
+  --muted: #a9bbe8;
+  --code-bg: #040825;
+  --py: #7fd0ff;
+  --py-soft: #0f3a68;
+  --ai: #d6b4ff;
+  --ai-soft: #2c2070;
+  --ok: #7fe8f0;
+  --ok-soft: #0f3a68;
+  --vi: #a9b8ff;
+  --c-mute: #3b6be0;
+  --cx-ink: #070d3a;
+  --inv: #e4f0ff;
+  --on-inv: #0f1b4d;
+  --on-inv-2: #22305f;
+  --py-inv: #1f49d6;
+  --ai-inv: #7a34c8;
+  --ok-inv: #0a6e80;
+  --muted-inv: #43528a;
+}
+
+/* ── 시간: 하늘 네 색(위 → 지평선) · 빛 번짐 · 해나 달 · 산 다섯 줄(먼 → 가까운) · 안개 · 앞자락의 꽃과 풀 ── */
+html.ridge .rg {
+  --bloom: #ffffff;
+  --heart: #e0559b;
+  --leaf: #6a4fe0;
+  --stem: #8a6cf0;
+  --road: #ffd9a8;
+  --veil: 0.8;   /* 글 자리를 하늘 위쪽 색으로 누르는 정도 */
+}
+html.ridge .t-dusk {
+  --sky-1: #4a2bd8; --sky-2: #d93bb0; --sky-3: #ff7a5c; --sky-4: #ffc46b;
+  --glow: #ff8a6e; --orb: #fff3cf; --haze: #ff8f7a;
+  --hill-1: #f0568f; --hill-2: #b43bb0; --hill-3: #7a2fc0; --hill-4: #4722a6; --hill-5: #2a1580;
+}
+html.ridge .t-evening {
+  --sky-1: #2f1fb4; --sky-2: #7a2fd6; --sky-3: #e2489f; --sky-4: #ff9a6b;
+  --glow: #ff7fb0; --orb: #ffedbd; --haze: #e052a8;
+  --hill-1: #cf46a6; --hill-2: #9434c0; --hill-3: #6228b8; --hill-4: #3b1a9c; --hill-5: #230f70;
+  --road: #ffc9b0;
+}
+html.ridge .t-night {
+  --sky-1: #1b1f8f; --sky-2: #4336d8; --sky-3: #8a5cf5; --sky-4: #d08bff;
+  --glow: #b79cff; --orb: #fff6d6; --haze: #9a78ff;
+  --hill-1: #7a5cf2; --hill-2: #5a42e0; --hill-3: #4030c4; --hill-4: #2d229c; --hill-5: #1c1470;
+  --road: #cdbcff;
+  --veil: 0.35;
+}
+html.ridge .t-dawn {
+  --sky-1: #4a63f0; --sky-2: #b77bf5; --sky-3: #ff9eae; --sky-4: #ffd98a;
+  --glow: #ffa3a8; --orb: #fff6d0; --haze: #ffa9b8;
+  --hill-1: #ff8fa6; --hill-2: #dd6fcb; --hill-3: #9a5ae4; --hill-4: #6040d2; --hill-5: #3a279f;
+}
+
+/* 별이 가득한 밤하늘(덱 헤더 sky: stars) */
+html.ridge.sky-stars .rg {
+  --bloom: #eaffff;
+  --heart: #ffffff;
+  --leaf: #2a9fd8;
+  --stem: #1b4fc0;
+  --road: #a8e6ff;
+  --blade-1: #143a9c; --blade-2: #1f6fd0; --blade-3: #3fc3e8;
+}
+html.ridge.sky-stars .t-dusk {
+  --sky-1: #0b1470; --sky-2: #1f3fd6; --sky-3: #2fa8f0; --sky-4: #7bf0e0;
+  --glow: #7fe8f0; --orb: #fff3bf; --haze: #4fc8f0;
+  --hill-1: #2f97e6; --hill-2: #2470d4; --hill-3: #1c4dba; --hill-4: #153392; --hill-5: #0c1b5c;
+}
+html.ridge.sky-stars .t-evening {
+  --sky-1: #0a0f5c; --sky-2: #2a2fc9; --sky-3: #7a4df0; --sky-4: #ff8ad0;
+  --glow: #c79bff; --orb: #fff3bf; --haze: #a06cff;
+  --hill-1: #8a56ea; --hill-2: #5f40d6; --hill-3: #3f30b8; --hill-4: #28238e; --hill-5: #14135c;
+}
+html.ridge.sky-stars .t-night {
+  --sky-1: #070b48; --sky-2: #1528a8; --sky-3: #2f5cf5; --sky-4: #49c6f5;
+  --glow: #6fb4ff; --orb: #fff3bf; --haze: #3f8cf5;
+  --hill-1: #2f66ea; --hill-2: #2348c4; --hill-3: #1a3299; --hill-4: #122272; --hill-5: #0a144a;
+}
+html.ridge.sky-stars .t-dawn {
+  --sky-1: #1e3bc8; --sky-2: #2fa0f0; --sky-3: #7fe8d8; --sky-4: #fff0a0;
+  --glow: #8ff5e0; --orb: #fffbe0; --haze: #8ff0e0;
+  --hill-1: #45cbd6; --hill-2: #2c97d4; --hill-3: #246bc4; --hill-4: #1c489e; --hill-5: #142c72;
+}
