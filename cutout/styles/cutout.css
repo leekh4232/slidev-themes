@@ -13,6 +13,8 @@ html.cutout .scene[data-bg='sky'] { background: var(--page-sky); }
 html.cutout .scene[data-bg='orange'] { background: var(--page-orange); }
 html.cutout .scene[data-bg='green'] { background: var(--page-green); }
 html.cutout .slidev-layout { position: relative; background: transparent; }
+/* 흰 종이 쪽에서는 막대와 관계도 칸의 흰 조각이 보이지 않아 하늘색으로 바꾼다 */
+html.cutout .scene[data-bg='paper'] ~ .slidev-layout { --piece: var(--cut-sky); }
 /* 코발트 바탕에서는 흰 글자와 노란 강조, 분홍 · 주황 · 초록 바탕에서는 강조도 글자색 */
 html.cutout .scene[data-bg='blue'] ~ .slidev-layout {
   --text: var(--cut-white); --heading: var(--cut-white); --fg: var(--cut-white); --fg-2: var(--cut-white); --fg-3: var(--cut-white); --fg-4: var(--cut-white); --muted: var(--cut-white);
@@ -95,7 +97,7 @@ html.cutout .slidev-layout .timeline {
   &:not(.vertical, .center) > li:last-child::after { right: 20%; }
 }
 html.cutout .slidev-layout .nm-edge { stroke: var(--text); stroke-width: 6; stroke-linecap: round; marker-end: none; }
-html.cutout .slidev-layout .nm-node { padding: 6px 12px; border: 0; border-radius: 0; line-height: 1.4; background: var(--cut-white); color: var(--cut-ink); clip-path: polygon(0 3%, 99% 0, 100% 96%, 1.2% 100%); }
+html.cutout .slidev-layout .nm-node { padding: 6px 12px; border: 0; border-radius: 0; line-height: 1.4; background: var(--piece, var(--cut-white)); color: var(--cut-ink); clip-path: polygon(0 3%, 99% 0, 100% 96%, 1.2% 100%); }
 html.cutout .slidev-layout .nm-node.term { --face: var(--cut-blue); background: var(--cut-blue); font-weight: 500; }
 html.cutout .slidev-layout .nm-node.io { background: var(--cut-pink); }
 html.cutout .slidev-layout .nm-node:not(.term) b { color: var(--cut-ink); }
@@ -104,7 +106,7 @@ html.cutout .slidev-layout .chart-title { font-size: 1.2rem; font-weight: 700; c
 html.cutout .slidev-layout :is(.hbar-key, .meter-label) { font-size: 1.2rem; font-weight: 600; }
 html.cutout .slidev-layout .hbar-key { width: 11rem; }
 html.cutout .slidev-layout :is(.hbar-track, .hbar-fill) { height: 36px; border-left: 0; border-radius: 0; }
-html.cutout .slidev-layout .hbar-fill { background: var(--cut-white); clip-path: polygon(0 4%, 99% 0, 100% 94%, 0.5% 100%); }
+html.cutout .slidev-layout .hbar-fill { background: var(--piece, var(--cut-white)); clip-path: polygon(0 4%, 99% 0, 100% 94%, 0.5% 100%); }
 html.cutout .slidev-layout .hbar-fill.is-hi { background: var(--cut-blue); }
 html.cutout .slidev-layout .hbar-val { line-height: 36px; font-size: 1.3rem; font-weight: 800; color: var(--text); }
 html.cutout .slidev-layout :is(.meter-track, .meter-fill) { height: 26px; border-radius: 0; box-shadow: none; }

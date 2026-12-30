@@ -57,6 +57,7 @@ html.tiles, html.tiles.dark, html.tiles .slidev-layout, html.tiles .slidev-layou
 html.tiles, html.tiles.dark {
   --sh: none;
   --sh-lo: none;
+  --oa-on-fill: var(--cx-ink);
   --slidev-theme-primary: var(--accent);
   --surface: color-mix(in srgb, var(--t-yellow) 26%, var(--t-paper));
   --surface-2: color-mix(in srgb, var(--t-pink) 45%, var(--t-paper));

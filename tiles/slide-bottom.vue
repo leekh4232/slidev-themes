@@ -15,7 +15,7 @@ const byLayout = () => {
   if (fm.layout === 'cover') return 'cover'
   if (fm.layout === 'section') return part.value % 2 ? 'right' : 'left'
   if (fm.layout === 'cards') return `panels ${fm.cols ?? 3}`
-  if (['stage', 'photos', 'place', 'video'].includes(fm.layout)) return 'none'
+  if (['stage', 'photos', 'place', 'video'].includes(fm.layout) || fm.board !== undefined || fm.camera !== undefined) return 'none'
   if (fm.class === 'finish') return 'stairs'
   return ['pillar', 'hem'][Number($page.value) % 2]
 }

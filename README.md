@@ -14,6 +14,9 @@
 ![theme bookpals](https://img.shields.io/badge/theme-bookpals-3f49c9)
 ![theme sticker](https://img.shields.io/badge/theme-sticker-5a45d6)
 ![theme bookcat](https://img.shields.io/badge/theme-bookcat-b8441a)
+![theme tiles](https://img.shields.io/badge/theme-tiles-2a3cff)
+![theme cutout](https://img.shields.io/badge/theme-cutout-ff6a2b)
+![theme ridge](https://img.shields.io/badge/theme-ridge-b92e9c)
 ![theme voyage](https://img.shields.io/badge/theme-voyage-c9155e)
 [![Last commit](https://img.shields.io/github/last-commit/leekh4232/slidev-themes?color=7c5cff)](https://github.com/leekh4232/slidev-themes/commits/main)
 [![Open with Slidev](https://img.shields.io/badge/Open%20with%20Slidev-VS%20Code-007ACC)](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)
@@ -21,7 +24,7 @@
 
 🌐 **소개 페이지 · [hossam.kr/slidev-themes](https://hossam.kr/slidev-themes/)**
 
-[Slidev](https://sli.dev) 테마 열네 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 열일곱 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -38,6 +41,9 @@
 | `bookpals` | 독서 | 독후감 · 도서리뷰. 얼굴 있는 책 세 권이 쪽마다 다른 몸짓으로 나옴 | [bookpals.html](https://hossam.kr/slidev-themes/bookpals.html) |
 | `sticker` | 독서 | 독후감 · 도서리뷰. 점무늬 공책에 스티커 · 마스킹 테이프 · 형광펜 | [sticker.html](https://hossam.kr/slidev-themes/sticker.html) |
 | `bookcat` | 독서 | 독후감 · 도서리뷰. 고양이의 꼬리가 책갈피와 밑줄이 되어 쪽을 이음 | [bookcat.html](https://hossam.kr/slidev-themes/bookcat.html) |
+| `tiles` | 독서 | 독후감 · 도서리뷰. 원색 도형 타일을 이어 붙인 포스터. 숫자 하나(`seed`)로 무늬와 색이 바뀜 | [tiles.html](https://hossam.kr/slidev-themes/tiles.html) |
+| `cutout` | 독서 | 독후감 · 도서리뷰. 선명한 색종이를 오려 붙인 풍경이 쪽마다 깔림 | [cutout.html](https://hossam.kr/slidev-themes/cutout.html) |
+| `ridge` | 독서 | 독후감 · 도서리뷰. 겹친 능선 위로 노을에서 새벽까지 시간이 흐름 | [ridge.html](https://hossam.kr/slidev-themes/ridge.html) |
 | `voyage` | 강의 | 이야기가 있는 인문 · 교양 강의. 종이 해도 위의 항로선이 모든 쪽을 잇고 강사 캐릭터가 함께 섬 | [voyage.html](https://hossam.kr/slidev-themes/voyage.html) |
 
 각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 80종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
@@ -128,11 +134,11 @@ cupertino에서 쪽을 만드는 법
 
 ![seoga 표지](https://hossam.kr/slidev-themes/img/seoga-cover.jpg)
 
-`bookpals` · `sticker` · `bookcat`은 독후감과 도서리뷰를 발표하는 독서 테마입니다. 처음 열면 밝은 바탕이고 d 키나 `colorMode: dark`로 어두워집니다. jussam과 같은 레이아웃과 컴포넌트를 쓰고, 표지에 책 정보를 적는 프런트매터가 세 테마 모두 같아서 테마 경로만 바꿔 같은 덱을 열 수 있습니다. 테마마다 따로 있는 설정은 다른 테마에서 무시됩니다.
+`bookpals` · `sticker` · `bookcat` · `tiles` · `cutout` · `ridge`는 독후감과 도서리뷰를 발표하는 독서 테마입니다. 처음 열면 밝은 바탕이고 d 키나 `colorMode: dark`로 어두워집니다. jussam과 같은 레이아웃과 컴포넌트를 쓰고, 표지에 책 정보를 적는 프런트매터가 여섯 테마 모두 같아서 테마 경로만 바꿔 같은 덱을 열 수 있습니다. 테마마다 따로 있는 설정은 다른 테마에서 무시됩니다.
 
 ```md
 ---
-theme: ./slidev-themes/bookpals   # sticker · bookcat
+theme: ./slidev-themes/bookpals   # sticker · bookcat · tiles · cutout · ridge
 layout: cover
 eyebrow: 독후감             # 제목 위 한 줄
 book: 메밀꽃<br>필 무렵      # 책 제목
@@ -147,10 +153,16 @@ rating: 4.5                # 별점 0~5
 - `bookpals`: 쪽 프런트매터 `pal`(책 친구의 장면)과 `tone`(쪽의 색). 적지 않으면 저절로 정해짐. [bookpals 사용법](https://hossam.kr/slidev-themes/bookpals.html)
 - `sticker`: `<mark>` 형광펜과 쪽 프런트매터 `class: art-이름`(스티커 21종). [sticker 사용법](https://hossam.kr/slidev-themes/sticker.html)
 - `bookcat`: 마무리 쪽 `class: finish`(책을 덮고 앉은 고양이). [bookcat 사용법](https://hossam.kr/slidev-themes/bookcat.html)
+- `tiles`: 덱 헤더 `seed`(무늬와 색을 정하는 숫자)와 쪽 프런트매터 `tiles`(타일 자리). 마무리 쪽 `class: finish`. [tiles 사용법](https://hossam.kr/slidev-themes/tiles.html)
+- `cutout`: 덱 헤더 `scene`(`buckwheat` 메밀밭 · `stars` 밤하늘)과 쪽 프런트매터 `art`(그림 자리). 다른 책에는 장면 그림을 새로 그려 넣음. [cutout 사용법](https://hossam.kr/slidev-themes/cutout.html)
+- `ridge`: 덱 헤더 `sky`(`sunset` 노을 · `stars` 별밤)와 쪽 프런트매터 `view`(풍경의 자리) · `time`(노을 · 저녁 · 달밤 · 새벽). [ridge 사용법](https://hossam.kr/slidev-themes/ridge.html)
 
 ![bookpals 표지](https://hossam.kr/slidev-themes/img/bookpals-cover.jpg)
 ![sticker 표지](https://hossam.kr/slidev-themes/img/sticker-cover.jpg)
 ![bookcat 표지](https://hossam.kr/slidev-themes/img/bookcat-cover.jpg)
+![tiles 표지](https://hossam.kr/slidev-themes/img/tiles-cover.jpg)
+![cutout 표지](https://hossam.kr/slidev-themes/img/cutout-cover.jpg)
+![ridge 표지](https://hossam.kr/slidev-themes/img/ridge-cover.jpg)
 
 `voyage`는 이야기가 있는 강의를 항해 지도 위에 펼치는 테마입니다. 처음 열면 크림색 종이 해도이고, 붉은 항로선이 모든 쪽의 같은 높이를 지나가 쪽이 밀릴 때 이어집니다. jussam과 같은 레이아웃과 컴포넌트를 쓰고, 클릭할 때마다 조각이 나타나는 장면과 서 있는 강사 캐릭터를 더합니다.
 
@@ -183,7 +195,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # mallang · lab · jussam · cupertino · editorial · onair · noel · mitten · seoga · bookpals · sticker · bookcat · voyage
+theme: ./slidev-themes/hossam   # mallang · lab · jussam · cupertino · editorial · onair · noel · mitten · seoga · bookpals · sticker · bookcat · tiles · cutout · ridge · voyage
 sidebar: true        # 생략하면 켬(cupertino · seoga는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -208,8 +220,8 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/noel-example.md](docs/examples/noel-example.md): noel · 연말 가족 여행 계획(가상).
 - [docs/examples/mitten-example.md](docs/examples/mitten-example.md): mitten · 겨울 실내 나들이 코스(가상). 장소 · 사진 레이아웃.
 - [docs/examples/seoga-example.md](docs/examples/seoga-example.md): seoga · 언덕 위 헌책방(가상의 이야기). 책 쪽 컴포넌트 4종과 표지 · 간지 · 카드형 · 표 · 숫자 쪽. 책 그림은 `docs/examples/img/seoga/`.
-- [docs/examples/bookpals-example.md](docs/examples/bookpals-example.md) · [sticker-example.md](docs/examples/sticker-example.md) · [bookcat-example.md](docs/examples/bookcat-example.md): 독서 테마 세 가지 · 소설 「메밀꽃 필 무렵」 독후감(느낀 점과 경험은 예시). 까닭 · 줄거리 · 인물 관계 · 인용 · 느낀 점 · 경험 · 마무리.
-- [docs/examples/bookpals-review-example.md](docs/examples/bookpals-review-example.md) · [sticker-review-example.md](docs/examples/sticker-review-example.md) · [bookcat-review-example.md](docs/examples/bookcat-review-example.md): 독서 테마 세 가지 · 시집 「하늘과 바람과 별과 시」 도서리뷰(평가는 예시). 한 줄 평 · 책과 지은이 · 짜임 · 인용 · 좋은 점과 아쉬운 점 · 어울리는 독자 · 별점 · 총평.
+- [docs/examples/bookpals-example.md](docs/examples/bookpals-example.md) · [sticker-example.md](docs/examples/sticker-example.md) · [bookcat-example.md](docs/examples/bookcat-example.md) · [tiles-example.md](docs/examples/tiles-example.md) · [cutout-example.md](docs/examples/cutout-example.md) · [ridge-example.md](docs/examples/ridge-example.md): 독서 테마 여섯 가지 · 소설 「메밀꽃 필 무렵」 독후감(느낀 점과 경험은 예시). 까닭 · 줄거리 · 인물 관계 · 인용 · 느낀 점 · 경험 · 마무리.
+- [docs/examples/bookpals-review-example.md](docs/examples/bookpals-review-example.md) · [sticker-review-example.md](docs/examples/sticker-review-example.md) · [bookcat-review-example.md](docs/examples/bookcat-review-example.md) · [tiles-review-example.md](docs/examples/tiles-review-example.md) · [cutout-review-example.md](docs/examples/cutout-review-example.md) · [ridge-review-example.md](docs/examples/ridge-review-example.md): 독서 테마 여섯 가지 · 시집 「하늘과 바람과 별과 시」 도서리뷰(평가는 예시). 한 줄 평 · 책과 지은이 · 짜임 · 인용 · 좋은 점과 아쉬운 점 · 어울리는 독자 · 별점 · 총평.
 - [docs/examples/voyage/voyage-example.md](docs/examples/voyage/voyage-example.md): voyage · 처음 만나는 지도 읽기. 표지 · 간지 · 지도 쪽 · 종이 쪽 · 카드형 · 타임라인 · 차트 · 마무리. 장면은 같은 폴더의 `art/scenes.ts`, 넘기는 설정은 `setup/main.ts`.
 
 ## 폴더 구조
@@ -229,6 +241,9 @@ seoga/      이야기 · 낭독 영상 테마(jussam 계열). styles/(shared.css
 bookpals/   독서 테마(jussam 계열). art/(책 친구 그림 · 장면 목록 scenes.ts) · slide-bottom.vue(본문 바탕) · layouts/(cover · section) · styles/(shared.css · bookpals.css) · deck.ts(colorMode 기본 light)
 sticker/    독서 테마(jussam 계열). art/(스티커 21종 svg) · layouts/(cover · section) · styles/(shared.css · sticker.css) · deck.ts(colorMode 기본 light)
 bookcat/    독서 테마(jussam 계열). art/(고양이 그림) · layouts/(cover · section) · styles/(shared.css · bookcat.css) · deck.ts(colorMode 기본 light)
+tiles/      독서 테마(jussam 계열). art/(타일 무늬 tiles.ts) · slide-bottom.vue(바탕색과 타일) · layouts/(cover · section) · styles/(shared.css · tiles.css) · deck.ts(seed, colorMode 기본 light)
+cutout/     독서 테마(jussam 계열). art/(색종이 조각 pieces.ts · 장면 묶음 buckwheat.ts · stars.ts · 목록 scenes.ts) · slide-bottom.vue(바탕과 그림) · layouts/(cover · section) · styles/(shared.css · cutout.css) · deck.ts(colorMode 기본 light)
+ridge/      독서 테마(jussam 계열). art/(풍경 Scene.vue · 능선과 꽃 land.ts · 자리와 시간 view.ts) · slide-bottom.vue(풍경 창) · layouts/(cover · section) · styles/(shared.css · ridge.css) · deck.ts(sky, colorMode 기본 light)
 voyage/     항해 지도 강의 테마(jussam 계열). art/(기본 장면 scenes.ts · 종이 결) · slide-bottom.vue(본문 바탕) · layouts/(cover · section · default) · styles/(shared.css · voyage.css) · deck.ts(colorMode 기본 light)
 _kit/       말하는 캐릭터와 움직이는 설명 그림이 든 강의용 부품(Slidev addon). mallang이나 hossam 테마 위에 얹어 씀. _core/를 불러 쓰므로 같은 부모 폴더에 함께 둠. 쓰는 법은 KIT.md
 docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)

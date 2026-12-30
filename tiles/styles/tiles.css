@@ -116,7 +116,9 @@ html.tiles .slidev-layout .nm-node {
 }
 
 /* ── 나란히 놓기: middle 자리에서는 가운데 타일 기둥이 두 칸을 가른다 ── */
-html.tiles .slidev-layout .ba .side { padding: 0; background: none; overflow: visible; }
+/* 강조색 면: _core/styles/on-accent.css 도 면의 색을 --face 로 읽으므로, 쪽 바탕 대신 그 면의 색을 넘긴다 */
+html.tiles .slidev-layout :is(.ed-stat:first-child, .ed-hypo-row .name, .ed-lanes .tag, .ed-vargrid .target, .ed-trend .fact, .ed-review .limit, .ed-steptrack .now .bar) { --face: var(--blue); }
+html.tiles .slidev-layout .ba .side { padding: 0; border: 0; background: none; overflow: visible; }
 html.tiles .slidev-layout .ba :is(.k, .v, .d) { color: var(--ink); }
 html.tiles .slidev-layout .ba .k { margin-bottom: 14px; font-family: var(--sans); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
 html.tiles .slidev-layout .ba .v { min-height: 2.44em; font-size: 56px; font-weight: 900; line-height: 1.22; letter-spacing: -0.055em; }

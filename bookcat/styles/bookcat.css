@@ -43,6 +43,19 @@ html.bookcat .slidev-layout .mag-main > p, html.bookcat .slidev-layout.default >
 html.bookcat .slidev-layout.default > ul > li, html.bookcat .slidev-layout.cards > div > ul > li, html.bookcat .slidev-layout .grid-cells > div > ul > li { font-size: 1.05rem; line-height: 1.5; }
 html.bookcat .slidev-layout.cards > div > ul { margin-top: 0.7rem; }
 html.bookcat .slidev-layout.cards > div h4 { font-size: 1.4rem !important; }
+/* 칸이 셋 이하인 쪽: 글을 키우고 목록을 칸 아래에 붙여 빈자리를 없앤다. 두 칸이면 폭이 넓으므로 더 키운다 */
+html.bookcat .slidev-layout.cards:not(:has(> div:nth-of-type(4))) {
+  padding-bottom: 5rem;
+  > div h4 { font-size: 1.65rem !important; }
+  > div > p { font-size: 1.35rem; }
+  > div > ul:last-child { margin-top: auto; padding-top: 0.8rem; }
+  > div > ul > li { font-size: 1.25rem; }
+  &[style*="--cards-cols: 2"] {
+    > div h4 { font-size: 1.85rem !important; }
+    > div > p { font-size: 1.5rem; }
+    > div > ul > li { font-size: 1.4rem; }
+  }
+}
 html.bookcat .slidev-layout h3 { font-size: 1.2rem !important; }
 html.bookcat .slidev-layout .chart-title { font-size: 1rem; font-weight: 600; }
 html.bookcat .slidev-layout th { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: var(--muted); border-top: 0; }

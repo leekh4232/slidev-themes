@@ -38,6 +38,7 @@ html.ridge.sky-stars {
 html.ridge, html.ridge.dark {
   --sh: none;
   --sh-lo: none;
+  --oa-on-fill: var(--cx-ink);
   --slidev-theme-primary: var(--py);
   --card-bg: var(--card);
   --fg: var(--text);

@@ -30,6 +30,7 @@ html.cutout {
 html.cutout, html.cutout.dark {
   --sh: none;
   --sh-lo: none;
+  --oa-on-fill: var(--cx-ink);
   --slidev-theme-primary: var(--py);
   --card-bg: var(--card);
   --heading: var(--text);
