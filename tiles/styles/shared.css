@@ -1,0 +1,92 @@
+/* tiles 의 색 · 글꼴 · 모서리 토큰. 규칙은 tiles.css. --h0 ~ --h4(면)와 --on-h0 ~ --on-h4(그 위의 글자)는 deck.ts 가 씨앗 값에 맞춰 정한다 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 타일 색. 캔버스(1280×720)에서 1rem = 20px */
+html.tiles {
+  font-size: 20px;
+  --t-blue: #2a3cff;
+  --t-red: #ff4b2b;
+  --t-yellow: #ffc91f;
+  --t-green: #00a878;
+  --t-pink: #ffb1d0;
+  --t-ink: #14142b;
+  --t-paper: #ffffff;
+  /* 면 위의 글자: 파랑 위는 흰색, 나머지 밝은 원색 위는 먹색. 어두운 모드에서도 그대로다 */
+  --on-dark: #ffffff;
+  --on-light: #14142b;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 0px;
+  --grid-gap: 24px;
+  --mag-line: 0px;
+  --accent: #2a3cff;
+  --accent-2: #c42f12;
+  --accent-3: #00765a;
+}
+/* 어두운 모드(d 키 · colorMode: dark): 먹색과 흰색만 바꾼다. 원색 타일은 그대로다 */
+html.tiles.dark {
+  --t-ink: #ffffff;
+  --t-paper: #14142b;
+  --accent: #ffc91f;
+  --accent-2: #ff8a72;
+  --accent-3: #35d3a6;
+}
+
+/* 바탕(--face)과 글자(--ink)에 잇는 값. 색 면에 놓인 쪽과 칸은 두 값만 바꾸고 .on-face 자리에서 다시 푼다(tiles.css) */
+html.tiles { --face: var(--t-paper); --ink: var(--t-ink); }
+html.tiles, html.tiles.dark, html.tiles .slidev-layout, html.tiles .slidev-layout :is(.card, .nm-node, .ba .side, th) {
+  --bg: var(--face);
+  --text: var(--ink);
+  --heading: var(--ink);
+  --fg: var(--ink);
+  --fg-2: var(--ink);
+  --fg-3: var(--ink);
+  --fg-4: var(--ink);
+  --muted: var(--ink);
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --line-2: var(--ink);
+  --track: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+html.tiles, html.tiles.dark {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--accent);
+  --surface: color-mix(in srgb, var(--t-yellow) 26%, var(--t-paper));
+  --surface-2: color-mix(in srgb, var(--t-pink) 45%, var(--t-paper));
+  --card: var(--surface);
+  --card-2: var(--surface);
+  --card-bg: var(--t-paper);
+  --code-bg: #14142b;
+  --py: var(--accent);
+  --py-soft: var(--surface-2);
+  --ai: var(--accent-2);
+  --ai-soft: var(--surface-2);
+  --ok: var(--accent-3);
+  --ok-soft: color-mix(in srgb, var(--t-green) 24%, var(--t-paper));
+  --yellow: var(--accent);
+  --yellow-soft: var(--surface);
+  --warn: var(--accent-2);
+  --danger: var(--accent-2);
+  --danger-soft: var(--surface-2);
+  --vi: var(--accent);
+  --cx-ink: var(--t-paper);
+  --g1: var(--accent);
+  --g2: var(--accent);
+  --c1: var(--h0);
+  --c2: var(--h1);
+  --c-mute: var(--h4);
+  --mag-side: var(--surface);
+  --pastel-1: var(--t-red);
+  --pastel-2: var(--t-yellow);
+  --pastel-3: var(--t-green);
+  --pastel-4: var(--t-pink);
+  --pastel-5: var(--t-yellow);
+  --pastel-6: var(--t-green);
+}

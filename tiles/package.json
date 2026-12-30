@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-tiles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독후감 · 도서리뷰용 Slidev 테마. 원색 도형 타일을 이어 붙인 그래픽 포스터. 덱 헤더의 seed 숫자 하나로 무늬와 색 짝이 달라지고, 쪽이 열릴 때 타일이 돌아가 맞춰진다. Pretendard 한 가지 글꼴. 표지 프런트매터로 책 정보(book · writer · published · reader · readAt · rating)를 받는다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}
