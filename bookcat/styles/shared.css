@@ -1,0 +1,136 @@
+/* bookcat 의 색 · 글꼴 · 모서리 토큰. 규칙은 bookcat.css. --tail 과 --bc-* 는 고양이 그림(art/Cat.vue)과 꼬리 선의 색 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.bookcat {
+  font-size: 20px;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 bookcat.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
+  --radius: 18px;
+  --grid-gap: 22px;
+  --mag-line: 0px;
+  --tail: #ff8a5c;
+  --bc-stripe: #e86c3a;
+  --bc-peach: #ffc9b5;
+  --bc-ink: #20243a;
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.bookcat, html.bookcat.dark {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--py);
+  --card-bg: var(--card);
+  --heading: var(--text);
+  --fg: var(--text);
+  --fg-3: var(--muted);
+  --fg-4: var(--muted);
+  --g1: var(--py);
+  --g2: var(--py);
+  --c1: var(--tail);
+  --c2: var(--bc-mint);
+  --mag-side: var(--surface);
+  --yellow: var(--py);
+  --yellow-soft: var(--py-soft);
+  --yellow-inv: var(--py-inv);
+  --warn: var(--py);
+  --warn-inv: var(--py-inv);
+  --pastel-1: #ff8a5c;
+  --pastel-2: #ffc26b;
+  --pastel-3: #b9d58a;
+  --pastel-4: #7ccdb9;
+  --pastel-5: #8fc1e3;
+  --pastel-6: #aab2e8;
+}
+
+/* 밝은 테마(기본): 흰 본문, 옅은 하늘색 표지, 짙은 남색 글자. 주황은 고양이와 꼬리 선, 글자로 쓸 때는 짙은 --py */
+html.bookcat {
+  --bg: #ffffff;
+  --surface: #f0f6f9;
+  --surface-2: #e3eef3;
+  --card: #f0f6f9;
+  --card-2: #f0f6f9;
+  --line: rgba(32, 36, 58, 0.12);
+  --line-2: rgba(32, 36, 58, 0.22);
+  --track: #e3eef3;
+  --text: #20243a;
+  --fg-2: #3a4159;
+  --muted: #4c5a73;
+  --code-bg: #20243a;
+  --py: #b8441a;
+  --py-soft: #ffeee6;
+  --ai: #2b5f8a;
+  --ai-soft: #e3eef3;
+  --ok: #1f6f5f;
+  --ok-soft: #e2f4ef;
+  --danger: #b3283a;
+  --danger-soft: #fde8ea;
+  --vi: #4a4fa3;
+  --c-mute: #b5dfd4;
+  --cx-ink: #ffffff;
+  --inv: #20243a;
+  --on-inv: #ffffff;
+  --on-inv-2: #c9d8e0;
+  --py-inv: #ff9e78;
+  --ai-inv: #9ccbea;
+  --ok-inv: #7ccdb9;
+  --danger-inv: #ff9aa6;
+  --muted-inv: #b3c0cf;
+
+  --bc-sky: #e3eef3;
+  --bc-floor: #cfe0e8;
+  --bc-navy: #20243a;
+  --bc-mint: #7ccdb9;
+  --bc-paper: #ffffff;
+  --bc-leaf: #c9d8e0;
+}
+
+/* 어두운 테마(d 키 · colorMode: dark): 불 끈 방. 고양이는 그대로 두고 방과 책의 색을 가라앉힌다 */
+html.bookcat.dark {
+  --bg: #181b2c;
+  --surface: #222741;
+  --surface-2: #2c3252;
+  --card: #242946;
+  --card-2: #242946;
+  --line: rgba(220, 230, 245, 0.14);
+  --line-2: rgba(220, 230, 245, 0.26);
+  --track: #2f3658;
+  --text: #f2f5fa;
+  --fg-2: #d5dcea;
+  --muted: #aeb9cd;
+  --code-bg: #10121f;
+  --py: #ff9e78;
+  --py-soft: #3d2c35;
+  --ai: #9ccbea;
+  --ai-soft: #263652;
+  --ok: #7ccdb9;
+  --ok-soft: #21393f;
+  --danger: #ff9aa6;
+  --danger-soft: #402836;
+  --vi: #b3b8f2;
+  --c-mute: #46776f;
+  --cx-ink: #181b2c;
+  --inv: #e3eef3;
+  --on-inv: #20243a;
+  --on-inv-2: #3a4159;
+  --py-inv: #b8441a;
+  --ai-inv: #2b5f8a;
+  --ok-inv: #1f6f5f;
+  --danger-inv: #b3283a;
+  --muted-inv: #4c5a73;
+
+  --bc-sky: #1f2540;
+  --bc-floor: #2b3356;
+  --bc-navy: #4b5688;
+  --bc-mint: #5fb3a0;
+  --bc-paper: #e6edf4;
+  --bc-leaf: #b3c2cf;
+}

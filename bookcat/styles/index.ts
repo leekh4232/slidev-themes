@@ -1,0 +1,17 @@
+// Slidev 기본 바탕 위에 jussam 계열 공용 규칙(_core/styles, html.st-jussam 아래)과 bookcat 의 색 토큰 · 겉모습을 올린다(클래스는 setup/main.ts 가 붙인다).
+// 불러오는 순서는 _core/README.md 「파일」
+import '@slidev/client/styles/layouts-base.css'
+import '../../_core/styles/tokens.css'
+import '../../_core/styles/layouts.css'
+import '../../_core/styles/jussam.css'
+import '../../_core/styles/talk.css'
+import '../../_core/styles/jussam-extra.css'
+import './shared.css'
+import './bookcat.css'
+import '../../_core/styles/concept.css'
+import '../../_core/styles/onair-parts.css'
+import '../../_core/styles/mascot.css'
+import '../../_core/styles/editorial-parts.css'
+import '../../_core/styles/on-accent.css'
+import '../../_core/styles/pages.css'
+import '../../_core/styles/enter.css'

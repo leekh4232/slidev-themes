@@ -1,0 +1,136 @@
+/* bookcat 테마의 겉모습 — 책갈피 고양이. 고양이의 꼬리가 밑줄이 되어 모든 쪽을 잇는다: 표지에서는 책 더미에 늘어진 책갈피, 간지 · 인용에서는 글 밑줄, 본문에서는 제목 밑의 작은 선과 타임라인 · 막대.
+   jussam 계열 공용 CSS(_core/styles/jussam.css, 구조 · 컴포넌트) 뒤에 불러와 덮어쓴다. 색은 shared.css.
+   고양이 그림: 표지 · 간지는 art/Cat.vue(레이아웃이 넣음), 인용 쪽 peek.svg · 마무리 쪽 sit.svg · 제목 밑 꼬리 tail.svg 는 여기서 배경으로 넣는다 */
+
+/* ── 글꼴: 제목 800, 본문까지 Pretendard 한 가지 ── */
+html.bookcat.st-jussam .slidev-layout :is(h1, h2, h3, h4) { font-weight: 800; letter-spacing: -0.035em; }
+html.bookcat .slidev-layout :is(pre, code, kbd, .slidev-code, .mono) { font-family: var(--code); }
+/* 제목의 **굵게** 는 그라디언트 대신 강조색 한 가지. !important 는 내보내기 때 제목색으로 되돌리는 공용 규칙보다 이기려는 것 */
+html.bookcat.st-jussam .slidev-layout :is(h1, h2, h3) strong { background: none !important; color: var(--g1) !important; -webkit-text-fill-color: currentColor !important; }
+
+/* ── 본문: 제목은 위에 두고 밑에 꼬리 선, 나머지는 남은 높이의 가운데 ── */
+html.bookcat .slidev-layout:not(.cover, .section, .oa-video) { padding: 3rem 4.4rem 3.6rem; }
+html.bookcat .slidev-layout h1 { margin-bottom: 1.2rem; font-size: 2.4rem !important; }
+html.bookcat .slidev-layout:not(.cover, .section) h1::after { content: ''; display: block; width: 132px; height: 22px; margin-top: 0.5rem; background: url("../art/tail.svg") 0 0 / 100% 100% no-repeat; }
+html.bookcat .slidev-layout.default { justify-content: flex-start; }
+html.bookcat .slidev-layout.default > :is(h1:not(:has(+ p:not(.core))) + *, h1 + p:not(.core) + *) { margin-top: auto; }
+html.bookcat .slidev-layout.default::after { content: ''; margin-top: auto; }
+html.bookcat .slidev-layout h1 + p { opacity: 1; }
+html.bookcat .slidev-layout.default > h1 + p:not(.core) { margin-top: 0; }
+html.bookcat .slidev-layout .src { left: 4.4rem; margin: 0 !important; font-size: 0.7rem; }
+html.bookcat .slidev-layout.magazine .mag-main > h1 + p { font-size: 1.35rem; font-weight: 600; color: var(--text); }
+
+/* ── 목록 글머리도 짧은 꼬리 ── */
+html.bookcat .slidev-layout ul:not([class]) > li::before { top: 0.72em; width: 0.6rem; height: 5px; border-radius: 9px; background: var(--tail); }
+html.bookcat .slidev-layout :is(.default > ul, .grid-cells > div > ul, .card .d > ul) > li { margin-left: 0; }
+
+/* ── 상자: 선도 그림자도 없는 옅은 색 면. 카드형 칸은 하늘 · 민트 · 살구 순 ── */
+html.bookcat .slidev-layout :is(.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .fill-img, .kicker, .tile), .card, .stat, .ba .side) { border: 0; box-shadow: none; }
+html.bookcat .slidev-layout :is(.card.acc, .stat, .ba .to, .cards > :is(.py, .ai, .ok))::before { display: none; }
+html.bookcat .slidev-layout.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) {
+  padding: 1.6rem 1.6rem;
+  &:nth-of-type(3n + 2) { background: var(--ok-soft); }
+  &:nth-of-type(3n + 3) { background: var(--py-soft); }
+  &.py { background: var(--py-soft); }
+  &.ai { background: var(--ai-soft); }
+  &.ok { background: var(--ok-soft); }
+}
+html.bookcat .slidev-layout .card { padding: 1.6rem; }
+
+/* ── 작은 글: 뒷자리에서도 읽히게 공용 크기보다 키운다 ── */
+html.bookcat .slidev-layout :is(p, li) { line-height: 1.6; }
+html.bookcat .slidev-layout .mag-main > p, html.bookcat .slidev-layout.default > p:not(.core), html.bookcat .slidev-layout.cards > div > p { font-size: 1.1rem; }
+html.bookcat .slidev-layout.default > ul > li, html.bookcat .slidev-layout.cards > div > ul > li, html.bookcat .slidev-layout .grid-cells > div > ul > li { font-size: 1.05rem; line-height: 1.5; }
+html.bookcat .slidev-layout.cards > div > ul { margin-top: 0.7rem; }
+html.bookcat .slidev-layout.cards > div h4 { font-size: 1.4rem !important; }
+html.bookcat .slidev-layout h3 { font-size: 1.2rem !important; }
+html.bookcat .slidev-layout .chart-title { font-size: 1rem; font-weight: 600; }
+html.bookcat .slidev-layout th { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: var(--muted); border-top: 0; }
+html.bookcat .slidev-layout td { padding-block: 0.8em; font-size: 1.05rem; }
+html.bookcat .slidev-layout .card .t { margin-bottom: 0.8rem; font-size: 1.3rem; font-weight: 800; }
+html.bookcat .slidev-layout :is(.card .d, .card .d li, .ba .d, .ba .d li, .numlist .dd) { font-size: 1.05rem; line-height: 1.5; color: var(--fg-2); }
+html.bookcat .slidev-layout :is(.card .k, .ba .k) { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; }
+html.bookcat .slidev-layout :is(.hbar-key, .hbar-val, .meter-label) { font-size: 1.05rem; }
+html.bookcat .slidev-layout .hbar-key { width: 11.5rem; }
+html.bookcat .slidev-layout .axis-t { font-size: 0.75rem; }
+
+/* ── 핵심 문장: 꼬리로 밑줄을 긋는다 ── */
+html.bookcat .slidev-layout .core { position: relative; align-self: flex-start; width: fit-content; margin-bottom: 1.8rem; padding: 0 0 1.1rem; border: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+html.bookcat .slidev-layout .core::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; border-radius: 9px; background: var(--tail); }
+html.bookcat .slidev-layout .cx-lead { font-size: 1.6rem; font-weight: 600; }
+html.bookcat .slidev-layout .cx-big { font-size: 4.6rem; font-weight: 800; line-height: 1.42; }
+html.bookcat .slidev-layout .punch:not(.fill) .punch-main :is(b, strong) { padding-bottom: 0.08em; color: inherit; font-weight: inherit; background: linear-gradient(var(--tail), var(--tail)) 0 100% / 100% 0.13em no-repeat; }
+/* 한 방 문장만 있는 쪽은 표지와 같은 하늘색 */
+html.bookcat .slidev-layout:has(> .punch) { background: var(--bc-sky); }
+
+/* ── 꼬리로 그리는 선과 막대: 타임라인 · 관계도 · 전후 비교 · 차트 ── */
+html.bookcat .slidev-layout .timeline {
+  --dot: 1.4rem;
+  > li { padding-right: 1.2rem; line-height: 1.5; }
+  > li::before { border-radius: 50%; border: 6px solid var(--tail); background: var(--bg); }
+  > li.now::before { background: var(--tail); box-shadow: none; }
+  > li > b:first-child { margin-bottom: 0.35rem; font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+  > li.now > b:first-child { color: var(--py); }
+  &:not(.vertical) > li:not(:last-child)::after, &:not(.vertical, .center) > li:last-child::after { top: calc(var(--dot) / 2 - 4px); height: 8px; border-radius: 8px; background: var(--tail); opacity: 1; }
+  &:not(.vertical, .center) > li:last-child::after { right: 25%; }
+}
+html.bookcat .slidev-layout .nm-edge { stroke: var(--tail); stroke-width: 6; stroke-linecap: round; marker-end: none; }
+html.bookcat .slidev-layout .nm-node { --face: var(--inv); padding: 6px 12px; border: 0; border-radius: var(--radius); line-height: 1.45; background: var(--surface-2); }
+html.bookcat .slidev-layout .nm-node.term { background: var(--inv); font-weight: 500; }
+html.bookcat .slidev-layout .nm-node.io { background: var(--py-soft); }
+html.bookcat .slidev-layout .nm-node b { font-size: 1.15em; font-weight: 800; }
+html.bookcat .slidev-layout .ba { gap: 88px; }
+html.bookcat .slidev-layout .ba::after { content: ''; width: 72px; height: 9px; border-radius: 9px; background: var(--tail); }
+html.bookcat .slidev-layout .ba .side { padding: 1.8rem; align-self: stretch; }
+html.bookcat .slidev-layout .ba .from { background: var(--surface); }
+html.bookcat .slidev-layout .ba .to { background: var(--py-soft); }
+html.bookcat .slidev-layout .ba .v { font-size: 1.6rem; font-weight: 800; color: var(--heading); }
+html.bookcat .slidev-layout :is(.hbar-track, .hbar-fill) { height: 28px; border-left: 0; }
+html.bookcat .slidev-layout .hbar-fill { border-radius: 14px; }
+html.bookcat .slidev-layout .hbar-val { line-height: 28px; font-weight: 600; color: var(--text); }
+html.bookcat .slidev-layout :is(.meter-track, .meter-fill) { height: 18px; box-shadow: none; }
+html.bookcat .slidev-layout .meter + .meter { margin-top: 1.1rem; }
+html.bookcat .slidev-layout .stat { padding: 2.6rem 1.4rem; }
+html.bookcat .slidev-layout .stat .stat-value { font-size: 5.4rem; font-weight: 800; color: var(--heading); }
+
+/* 파트 색: 주황, 민트, 파랑, 보라 */
+html.bookcat .part-1 { --g1: var(--py); --g2: var(--py); }
+html.bookcat .part-2 { --g1: var(--ok); --g2: var(--ok); }
+html.bookcat .part-3 { --g1: var(--ai); --g2: var(--ai); }
+html.bookcat .part-4 { --g1: var(--vi); --g2: var(--vi); }
+
+/* ── 표지 · 간지: 자리는 그림(1280×720)에 대한 비율이라 본문 배율을 바꿔도 그림과 어긋나지 않는다 ── */
+html.bookcat .slidev-layout:is(.cover, .section) { background: var(--bc-sky); }
+html.bookcat .slidev-layout.section { --bc-floor: var(--c-mute); background: var(--ok-soft); }
+html.bookcat .slidev-layout :is(.cover-title, .section-title) { position: absolute; display: flex; flex-direction: column; }
+html.bookcat .slidev-layout .cover-title { left: 6.9%; width: 50%; top: 6%; bottom: 16%; justify-content: center; }
+html.bookcat .slidev-layout .section-title { left: 7.5%; width: 50%; bottom: 39.5%; }
+html.bookcat .slidev-layout :is(.cover-title, .section-title) h1 { margin: 0; background: none; color: var(--heading); -webkit-text-fill-color: currentColor; }
+html.bookcat .slidev-layout .cover-title h1 { font-size: 5.5rem !important; line-height: 1.2 !important; letter-spacing: -0.05em; }
+html.bookcat .slidev-layout .section-title h1 { font-size: 4.2rem !important; line-height: 1.25 !important; }
+html.bookcat .slidev-layout .section-title h1 + p { margin-top: 0.5rem !important; font-size: 1.35rem; }
+html.bookcat .slidev-layout :is(.cover-title, .section-title) .eyebrow { margin-bottom: 0.9rem; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; color: var(--muted); }
+html.bookcat .slidev-layout .cover-writer { display: flex; align-items: baseline; gap: 0.9rem; margin: 1.4rem 0 0 !important; font-size: 1.15rem; color: var(--muted); }
+html.bookcat .slidev-layout .cover-writer b { font-size: 1.6rem; font-weight: 700; }
+html.bookcat .slidev-layout .cover-record { position: absolute; left: 6.9%; bottom: 0; height: 10%; margin: 0; display: flex; align-items: center; gap: 2.4rem; font-size: 1rem; }
+html.bookcat .slidev-layout .cover-record > div { display: flex; gap: 0.7rem; white-space: nowrap; }
+html.bookcat .slidev-layout .cover-record dt { color: var(--muted); }
+html.bookcat .slidev-layout .cover-record dd { margin: 0; font-weight: 700; color: var(--text); }
+/* 별점: 옅은 별 위에 채운 별을 --fill 만큼만 겹친다 */
+html.bookcat .slidev-layout .stars { position: relative; display: inline-block; color: var(--bc-paper); }
+html.bookcat .slidev-layout .stars::after { content: '★★★★★'; position: absolute; left: 0; top: 0; width: var(--fill); overflow: hidden; color: var(--bc-stripe); }
+
+/* ── 인용 쪽(제목 · 문단 없이 Quote 만 둔 쪽): 아래에서 고양이가 얼굴을 내밀고 꼬리가 마지막 줄의 밑줄이 된다 ──
+   글은 꼬리(y=470) 바로 위에 붙고 위로 자란다. --rows 는 글이 차지할 줄 수(기본 4). 긴 시는 <Quote style="--rows: 6"> 처럼 늘리면 글자가 그만큼 작아진다 */
+html.bookcat .slidev-layout:has(> .bigquote):not(:has(> :is(h1, h2, h3, p))) {
+  padding: 0;
+  background: url("../art/peek.svg") 0 0 / 100% 100% no-repeat, var(--bg);
+  .bigquote { position: absolute; inset: 0; container-type: size; margin: 0 !important; padding: 0; border: 0; }
+  .bigquote > * { position: absolute; left: 9.4%; }
+  .bigquote-text { bottom: 37.4%; --row: calc(54cqh / var(--rows, 4)); font-size: calc(var(--row) * 0.64); line-height: var(--row); font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; }
+  .bigquote-from { top: 73%; padding: 0; background: none; font-size: 1.5rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
+  .src { left: 9.4%; right: auto; }
+}
+
+/* ── 마무리 쪽(쪽 프런트매터 class: finish): 책을 덮고 앉은 고양이. 글은 왼쪽 단에 둔다 ── */
+html.bookcat .slidev-layout.finish { padding-right: 23rem; background: url("../art/sit.svg") right 70px bottom 0 / 328px 410px no-repeat, var(--bg); }
