@@ -32,7 +32,7 @@ const place = computed(() => ({
 </script>
 
 <template>
-  <div class="standee st-chrome" :class="{ mirror, shadow }" :style="place" aria-hidden="true"><img v-if="url" :src="url" alt=""></div>
+  <div class="standee st-chrome" :class="{ mirror, grounded: shadow }" :style="place" aria-hidden="true"><img v-if="url" :src="url" alt=""></div>
 </template>
 
 <style>
@@ -40,5 +40,6 @@ const place = computed(() => ({
 /* 테마가 그림에 주는 꾸밈을 지운다 */
 .standee > img { position: relative; display: block; width: auto; height: 100% !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
 .standee.mirror > img { transform: scaleX(-1); }
-.standee.shadow::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -7px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--sea-ink, #14222b) 24%, transparent); }
+/* 클래스 이름을 shadow 로 두면 UnoCSS 의 같은 이름 유틸리티가 상자 둘레에 네모난 그림자를 그린다 */
+.standee.grounded::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -7px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--sea-ink, #14222b) 24%, transparent); }
 </style>
