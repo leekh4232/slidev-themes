@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-bookpals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독후감 · 도서리뷰용 Slidev 테마. 눈 · 입 · 팔다리가 달린 책 캐릭터 세 권(노랑 · 다홍 · 초록)이 쪽 내용에 맞는 자세와 표정으로 나온다. 표지 · 간지 · 인용은 한 가지 색이 쪽을 채우고, 본문은 색 띠 뒤에서 책 친구가 고개를 내민다. 제목은 Bagel Fat One, 본문은 Pretendard. 쪽 프런트매터 pal(장면) · tone(색), 표지 프런트매터 book · writer · published · reader · readAt · rating 을 받는다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

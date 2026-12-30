@@ -1,0 +1,128 @@
+/* bookpals 의 색 · 글꼴 · 모서리 토큰. 규칙은 bookpals.css. 책 친구의 색은 두 모드가 같아 art/scenes.ts 에 있다 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.bookpals {
+  font-size: 20px;
+  --title: "Bagel Fat One", "Pretendard Variable", Pretendard, sans-serif;   /* 표지 · 간지 · 쪽 제목에만 */
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 bookpals.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
+  --radius: 22px;
+  --grid-gap: 24px;
+  --mag-t: 0px;
+  --mag-b: 0px;
+  --mag-line: 0px;
+  --band: calc(150px * var(--zoom, 1));   /* 본문 쪽 위의 색 띠 높이. 본문 배율을 따라간다 */
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.bookpals, html.bookpals.dark {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--py);
+  --card-bg: var(--card);
+  --heading: var(--text);
+  --fg: var(--text);
+  --fg-3: var(--muted);
+  --fg-4: var(--muted);
+  --pastel-1: #ff98bf;
+  --pastel-2: #ff9d7f;
+  --pastel-3: #ffd84d;
+  --pastel-4: #6fdcb8;
+  --pastel-5: #72c3f7;
+  --pastel-6: #a9b3fb;
+}
+
+/* 밝은 테마(기본) */
+html.bookpals {
+  --bg: #ffffff;
+  --surface: #f3f4ff;
+  --surface-2: #e3e6ff;
+  --card: #ffffff;
+  --card-2: #f3f4ff;
+  --line: rgba(29, 27, 58, 0.14);
+  --line-2: rgba(29, 27, 58, 0.24);
+  --track: rgba(29, 27, 58, 0.08);
+  --text: #1d1b3a;
+  --fg-2: #36345c;
+  --muted: #4a4870;
+  --code-bg: #1d1b3a;
+  --py: #3f49c9;
+  --py-soft: rgba(63, 73, 201, 0.12);
+  --ai: #b83a12;
+  --ai-soft: rgba(184, 58, 18, 0.12);
+  --ok: #0b7a55;
+  --ok-soft: rgba(11, 122, 85, 0.12);
+  --yellow: #8a6200;
+  --yellow-soft: #fff3c4;
+  --warn: #8a6200;
+  --danger: #c22a4a;
+  --danger-soft: rgba(194, 42, 74, 0.12);
+  --vi: #7a3fc4;
+  --cx-ink: #ffffff;
+  --bp-quote: #ffd84d;   /* 인용 쪽의 바탕 */
+  --bp-bubble: #ffffff;
+  --bp-ink: #1d1b3a;   /* 책 밖으로 나온 팔다리 */
+}
+
+/* 어두운 테마(d 키 · colorMode: dark): 바탕색만 가라앉히고 책 친구의 색은 그대로 둔다 */
+html.bookpals.dark {
+  --bg: #17162e;
+  --surface: #211f40;
+  --surface-2: #2d2b54;
+  --card: #26244a;
+  --card-2: #211f40;
+  --line: rgba(224, 226, 255, 0.16);
+  --line-2: rgba(224, 226, 255, 0.28);
+  --track: rgba(224, 226, 255, 0.12);
+  --text: #f4f3ff;
+  --fg-2: #dcdbf5;
+  --muted: #bfbde2;
+  --code-bg: #0f0e20;
+  --py: #aab3ff;
+  --py-soft: rgba(170, 179, 255, 0.16);
+  --ai: #ffa285;
+  --ai-soft: rgba(255, 162, 133, 0.16);
+  --ok: #6fdcb8;
+  --ok-soft: rgba(111, 220, 184, 0.16);
+  --yellow: #ffd84d;
+  --yellow-soft: rgba(255, 216, 77, 0.16);
+  --warn: #ffd84d;
+  --danger: #ff98ab;
+  --danger-soft: rgba(255, 152, 171, 0.16);
+  --vi: #cbb0ff;
+  --cx-ink: #17162e;
+  --bp-quote: #5f4a08;
+  --bp-bubble: #2d2b54;
+  --bp-ink: #c9ccf5;
+}
+
+/* 쪽의 색: --tone 바탕, --tone-2 바닥 · 짙은 면, --tone-3 막대 · 선. 바탕(slide-bottom.vue)과 그 뒤에 오는 본문 레이아웃이 같은 색을 읽는다 */
+html.bookpals, html.bookpals.dark, html.bookpals :is([data-tone], [data-tone] ~ .slidev-layout) {
+  --tone: #c5ccff; --tone-2: #a9b3fb; --tone-3: #6875ee;
+  --tone-soft: color-mix(in srgb, var(--tone) 38%, var(--bg));
+  --g1: var(--tone-3);
+  --g2: var(--tone-3);
+  --c1: var(--tone-3);
+  --c2: var(--tone-2);
+  --c-mute: var(--tone);
+}
+html.bookpals :is([data-tone="sky"], [data-tone="sky"] ~ .slidev-layout) { --tone: #9bd9ff; --tone-2: #72c3f7; --tone-3: #1e8fdb; }
+html.bookpals :is([data-tone="pink"], [data-tone="pink"] ~ .slidev-layout) { --tone: #ffb8d4; --tone-2: #ff98bf; --tone-3: #e8478b; }
+html.bookpals :is([data-tone="lime"], [data-tone="lime"] ~ .slidev-layout) { --tone: #d2f06e; --tone-2: #b9dc45; --tone-3: #6e9a10; }
+html.bookpals :is([data-tone="peach"], [data-tone="peach"] ~ .slidev-layout) { --tone: #ffcaa3; --tone-2: #f9ae7a; --tone-3: #d9690f; }
+html.bookpals :is([data-tone="yellow"], [data-tone="yellow"] ~ .slidev-layout) { --tone: #ffd84d; --tone-2: #f0be1e; --tone-3: #c98a00; }
+html.bookpals.dark, html.bookpals.dark :is([data-tone], [data-tone] ~ .slidev-layout) { --tone: #343a7d; --tone-2: #454d9c; --tone-3: #8f9aff; }
+html.bookpals.dark :is([data-tone="sky"], [data-tone="sky"] ~ .slidev-layout) { --tone: #154a6e; --tone-2: #1f618f; --tone-3: #58b8f5; }
+html.bookpals.dark :is([data-tone="pink"], [data-tone="pink"] ~ .slidev-layout) { --tone: #6e2549; --tone-2: #8c335f; --tone-3: #ff86b4; }
+html.bookpals.dark :is([data-tone="lime"], [data-tone="lime"] ~ .slidev-layout) { --tone: #41540f; --tone-2: #556d17; --tone-3: #b4d944; }
+html.bookpals.dark :is([data-tone="peach"], [data-tone="peach"] ~ .slidev-layout) { --tone: #6d3a17; --tone-2: #8a4c22; --tone-3: #ffa566; }
+html.bookpals.dark :is([data-tone="yellow"], [data-tone="yellow"] ~ .slidev-layout) { --tone: #5f4a08; --tone-2: #7a600f; --tone-3: #ffd84d; }
