@@ -28,6 +28,7 @@ html.bookpals, html.bookpals.dark {
   --sh: none;
   --sh-lo: none;
   --slidev-theme-primary: var(--py);
+  --oa-on-fill: var(--cx-ink);
   --card-bg: var(--card);
   --heading: var(--text);
   --fg: var(--text);

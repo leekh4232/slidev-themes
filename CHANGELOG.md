@@ -2,6 +2,15 @@
 
 ## 1.1.0 (작업 중)
 
+### 독서 테마 bookpals · sticker · bookcat 추가
+
+- 독후감과 도서리뷰를 발표하는 테마 세 가지를 더함. 테마는 열세 가지가 됨. 처음 열면 밝은 바탕이고 d 키나 `colorMode: dark`로 어두워짐
+- `bookpals`: 얼굴 있는 책 세 권이 쪽마다 다른 몸짓으로 나옴. 장면은 쪽 프런트매터 `pal`, 색은 `tone`으로 고름
+- `sticker`: 점무늬 공책에 스티커 · 마스킹 테이프 · 형광펜. 스티커는 `class: art-이름`, 형광펜은 `<mark>`
+- `bookcat`: 고양이의 꼬리가 책갈피와 밑줄이 됨. 마무리 쪽은 `class: finish`
+- 표지의 책 정보 프런트매터 `book` · `writer` · `published` · `reader` · `readAt` · `rating` · `eyebrow`가 세 테마에서 같음
+- 테마마다 예제 덱 두 개(독후감 · 도서리뷰)를 둠. 공용 컴포넌트 77종과 레이아웃 11종은 그대로 씀
+
 ### mallang 테마 추가
 
 - 「말랑말랑」 강의용 테마 `mallang`을 더함. 밝은 바탕(`colorMode: light`)이 기본 쓰임이고, 젤리처럼 둥근 상자와 둥근 제목 글꼴을 씀. 테마는 열 가지가 됨

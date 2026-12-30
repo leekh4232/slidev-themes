@@ -17,6 +17,7 @@ html.bookcat {
   --radius: 18px;
   --grid-gap: 22px;
   --mag-line: 0px;
+  --mag-t: 3rem; --mag-b: 3.6rem;   /* 본문 쪽의 위아래 여백(bookcat.css)과 같은 값 */
   --tail: #ff8a5c;
   --bc-stripe: #e86c3a;
   --bc-peach: #ffc9b5;
@@ -28,6 +29,7 @@ html.bookcat, html.bookcat.dark {
   --sh: none;
   --sh-lo: none;
   --slidev-theme-primary: var(--py);
+  --oa-on-fill: var(--cx-ink);
   --card-bg: var(--card);
   --heading: var(--text);
   --fg: var(--text);

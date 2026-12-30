@@ -31,6 +31,7 @@ html.sticker, html.sticker.dark {
   --sh: inset 0 0 0 2px var(--line);
   --sh-lo: inset 0 0 0 2px var(--line);
   --slidev-theme-primary: var(--py);
+  --oa-on-fill: var(--cx-ink);
   --card-bg: var(--card);
   --heading: var(--text);
   --fg: var(--text);

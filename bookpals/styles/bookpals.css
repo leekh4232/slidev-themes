@@ -56,6 +56,8 @@ html.bookpals .bp-back ~ .slidev-layout { background: none; }
 html.bookpals .slidev-layout.default, html.bookpals .slidev-layout.cards, html.bookpals .slidev-layout:is(.infographic, .blocks) { padding: 0 72px 60px; }
 html.bookpals .bp-back ~ .slidev-layout:not(.magazine) > :is(h1, .oa-head) { margin: 0 0 24px !important; padding: 46px 0 40px; font-size: 54px !important; line-height: 64px; color: var(--text); }
 html.bookpals .slidev-layout.cards > h1 { margin-bottom: 4px !important; }
+/* 제목이 없는 쪽은 색 띠가 없으므로 위 여백을 따로 둔다 */
+html.bookpals .slidev-layout:is(.default, .cards, .infographic, .blocks):not(:has(> :is(h1, .oa-head, .punch, .bigquote))) { padding-top: 56px; }
 html.bookpals .slidev-layout > .eyebrow.acc { position: absolute; top: 18px; left: 72px; font-size: 20px; font-weight: 700; letter-spacing: 0; color: var(--fg-2); }
 /* 제목 아래 남은 높이의 가운데에 내용을 모은다 */
 html.bookpals .slidev-layout.default { justify-content: flex-start; }
@@ -81,6 +83,14 @@ html.bookpals .slidev-layout :is(.cards > div:not(.st-chrome, .callout, .output,
 }
 html.bookpals .slidev-layout :is(.cards > div, .card, .stat, .ba .side)::before { display: none; }
 html.bookpals .slidev-layout.cards > div h4 { font-size: 1.45rem !important; }
+/* 카드가 셋 이하인 쪽: 글을 키우고 목록을 카드 아래에 붙여 빈자리를 없앤다 */
+html.bookpals .slidev-layout.cards:not(:has(> div:nth-of-type(4))) {
+  padding-bottom: 96px;
+  > div h4 { font-size: 1.6rem !important; }
+  > div > p { font-size: 1.3rem; }
+  > div > ul:last-child { margin-top: auto; padding-top: 0.8rem; }
+  > div > ul > li { font-size: 1.2rem; }
+}
 html.bookpals .slidev-layout .card .t { font-size: 1.35rem; font-weight: 800; }
 html.bookpals .slidev-layout :is(.card .d, .ba .d) { font-size: 1.1rem; color: var(--fg-2); }
 html.bookpals .slidev-layout :is(.card .k, .ba .k) { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }

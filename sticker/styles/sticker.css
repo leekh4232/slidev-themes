@@ -104,6 +104,14 @@ html.sticker .slidev-layout.cards > div.ok { --paper-c: var(--py-soft); --tape: 
 html.sticker .slidev-layout.cards > div h4 { margin-bottom: 0.7rem; font-size: 1.55rem !important; font-weight: 900; letter-spacing: -0.045em; }
 html.sticker .slidev-layout.cards > div p { font-size: 1.15rem; line-height: 1.55; }
 html.sticker .slidev-layout.cards > div ul { margin-top: 0.7rem; }
+/* 메모지가 딱 세 장인 쪽: 글을 키우고 목록을 메모지 아래에 붙여 빈자리를 없앤다 */
+html.sticker .slidev-layout.cards:has(> div:nth-of-type(3)):not(:has(> div:nth-of-type(4))) {
+  padding-bottom: 5rem;
+  > div h4 { font-size: 1.75rem !important; }
+  > div > p { font-size: 1.35rem; }
+  > div:not([class*="art-"]) > ul:last-child { margin-top: auto; padding-top: 0.7rem; }
+  > div > ul > li { font-size: 1.25rem; }
+}
 html.sticker .slidev-layout .card .t { margin-bottom: 0.8rem; font-size: 1.35rem; font-weight: 800; }
 html.sticker .slidev-layout :is(.card, .ba) .d { font-size: 1.05rem; color: var(--fg-2); }
 html.sticker .slidev-layout :is(.card, .ba) .k { margin-bottom: 0.5rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--fg-2); }
