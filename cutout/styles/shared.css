@@ -1,0 +1,145 @@
+/* cutout 의 색 · 글꼴 · 모서리 토큰. 규칙은 cutout.css. --cut-* 는 색종이 조각(art/), --page-* 는 쪽 바탕(art/scenes.ts 의 bg) */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.cutout {
+  font-size: 20px;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 cutout.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 0px;
+  --grid-gap: 24px;
+  --mag-line: 0px;
+  --mag-t: 64px; --mag-b: 72px; /* 본문 위아래 여백(cutout.css)과 같은 값 */
+  --cut-orange: #ff6a2b;
+  --cut-pink: #ff6fae;
+  --cut-yellow: #ffc61a;
+  --cut-sky: #8fd8ff;
+  --cut-white: #ffffff;
+  --cut-ink: #1a1a3d;
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.cutout, html.cutout.dark {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--py);
+  --card-bg: var(--card);
+  --heading: var(--text);
+  --fg: var(--text);
+  --fg-3: var(--muted);
+  --fg-4: var(--muted);
+  --g1: var(--py);
+  --g2: var(--py);
+  --c1: var(--cut-blue);
+  --c2: var(--cut-orange);
+  --mag-side: var(--surface);
+  --yellow: var(--py);
+  --yellow-soft: var(--py-soft);
+  --yellow-inv: var(--py-inv);
+  --warn: var(--py);
+  --warn-inv: var(--py-inv);
+  --pastel-1: var(--cut-pink);
+  --pastel-2: var(--cut-orange);
+  --pastel-3: var(--cut-yellow);
+  --pastel-4: var(--cut-green);
+  --pastel-5: var(--cut-sky);
+  --pastel-6: #8d98ff;
+}
+
+/* 밝은 테마(기본): 흰 종이와 선명한 색 면, 글자는 짙은 남색, 강조 글자는 코발트 */
+html.cutout {
+  --cut-blue: #2b3bf0;
+  --cut-green: #00a56a;
+  --page-paper: #ffffff;
+  --page-blue: #2b3bf0;
+  --page-yellow: #ffc61a;
+  --page-pink: #ff6fae;
+  --page-sky: #8fd8ff;
+  --page-orange: #ff6a2b;
+  --page-green: #00a56a;
+
+  --bg: #ffffff;
+  --surface: #e4f5ff;
+  --surface-2: #c9ebff;
+  --card: #e4f5ff;
+  --card-2: #e4f5ff;
+  --line: rgba(26, 26, 61, 0.16);
+  --line-2: rgba(26, 26, 61, 0.3);
+  --track: rgba(26, 26, 61, 0.14);
+  --text: #1a1a3d;
+  --fg-2: #2a2a52;
+  --muted: #45456b;
+  --code-bg: #1a1a3d;
+  --py: #2b3bf0;
+  --py-soft: #ffe08a;
+  --ai: #b8400c;
+  --ai-soft: #ffd3c0;
+  --ok: #00704a;
+  --ok-soft: #b9efd8;
+  --danger: #c01f45;
+  --danger-soft: #ffd0e2;
+  --vi: #5a34c8;
+  --c-mute: #8fd8ff;
+  --cx-ink: #ffffff;
+  --inv: #1a1a3d;
+  --on-inv: #ffffff;
+  --on-inv-2: #dfe4ff;
+  --py-inv: #ffc61a;
+  --ai-inv: #ff9d73;
+  --ok-inv: #4fe0ab;
+  --danger-inv: #ff9cc6;
+  --muted-inv: #c3c6e6;
+}
+
+/* 어두운 테마(d 키 · colorMode: dark): 바탕을 밤의 색으로 바꾸고 조각은 선명한 채로 둔다 */
+html.cutout.dark {
+  --cut-blue: #4f60ff;
+  --cut-green: #00b877;
+  --page-paper: #14153a;
+  --page-blue: #1a249c;
+  --page-yellow: #2c1f80;
+  --page-pink: #5a1560;
+  --page-sky: #0d3b7d;
+  --page-orange: #6f2114;
+  --page-green: #05503a;
+
+  --bg: #14153a;
+  --surface: #20225a;
+  --surface-2: #2c2f74;
+  --card: #20225a;
+  --card-2: #20225a;
+  --line: rgba(255, 255, 255, 0.2);
+  --line-2: rgba(255, 255, 255, 0.36);
+  --track: rgba(255, 255, 255, 0.2);
+  --text: #ffffff;
+  --fg-2: #eef0ff;
+  --muted: #cfd3f5;
+  --code-bg: #0b0c26;
+  --py: #ffc61a;
+  --py-soft: #4a3f1c;
+  --ai: #ff9d73;
+  --ai-soft: #5a2a2a;
+  --ok: #4fe0ab;
+  --ok-soft: #0f4a48;
+  --danger: #ff9cc6;
+  --danger-soft: #5a1f4a;
+  --vi: #b9a6ff;
+  --c-mute: #4c7fc4;
+  --cx-ink: #1a1a3d;
+  --inv: #ffffff;
+  --on-inv: #1a1a3d;
+  --on-inv-2: #2a2a52;
+  --py-inv: #2b3bf0;
+  --ai-inv: #b8400c;
+  --ok-inv: #00704a;
+  --danger-inv: #c01f45;
+  --muted-inv: #45456b;
+}

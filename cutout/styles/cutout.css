@@ -1,0 +1,186 @@
+/* cutout 테마의 겉모습 — 색종이 풍경. 오려 붙인 큰 조각이 모든 쪽의 바탕이 된다. 그림자 · 질감 · 둥근 상자 없이 색 면만 쓴다.
+   jussam 계열 공용 CSS(_core/styles/jussam.css, 구조 · 컴포넌트) 뒤에 불러와 덮어쓴다. 색은 shared.css.
+   그림은 slide-bottom.vue 가 글 뒤(.scene)에 깐다. data-art 는 그림 자리의 이름, data-bg 는 바탕색 */
+
+/* ── 바탕과 그림 ── */
+html.cutout .scene { position: absolute; inset: 0; background: var(--page-paper); }
+html.cutout .scene svg { display: block; overflow: hidden; }
+html.cutout .scene > svg { width: 100%; height: 100%; }
+html.cutout .scene[data-bg='blue'] { background: var(--page-blue); }
+html.cutout .scene[data-bg='yellow'] { background: var(--page-yellow); }
+html.cutout .scene[data-bg='pink'] { background: var(--page-pink); }
+html.cutout .scene[data-bg='sky'] { background: var(--page-sky); }
+html.cutout .scene[data-bg='orange'] { background: var(--page-orange); }
+html.cutout .scene[data-bg='green'] { background: var(--page-green); }
+html.cutout .slidev-layout { position: relative; background: transparent; }
+/* 코발트 바탕에서는 흰 글자와 노란 강조, 분홍 · 주황 · 초록 바탕에서는 강조도 글자색 */
+html.cutout .scene[data-bg='blue'] ~ .slidev-layout {
+  --text: var(--cut-white); --heading: var(--cut-white); --fg: var(--cut-white); --fg-2: var(--cut-white); --fg-3: var(--cut-white); --fg-4: var(--cut-white); --muted: var(--cut-white);
+  --py: var(--cut-yellow); --g1: var(--cut-yellow); --g2: var(--cut-yellow); --c1: var(--cut-yellow); --track: rgba(255, 255, 255, 0.26);
+}
+html.cutout:not(.dark) .scene:is([data-bg='pink'], [data-bg='orange'], [data-bg='green']) ~ .slidev-layout { --py: var(--text); --g1: var(--text); --g2: var(--text); --fg-2: var(--text); --muted: var(--text); }
+
+/* ── 움직임: 쪽이 열리면 조각이 바깥에서 제자리로 미끄러져 들어온다. 글은 처음부터 제자리에 있다 ── */
+html.cutout .scene g[class^='from-'] { animation: cut-in 1.1s var(--ease) calc(0.1s + var(--i) * 0.07s) backwards; }
+html.cutout .scene .from-up { --from: 0, -480px; }
+html.cutout .scene .from-down { --from: 0, 480px; }
+html.cutout .scene .from-left { --from: -1300px, 0; }
+html.cutout .scene .from-right { --from: 800px, 0; }
+@keyframes cut-in { from { transform: translate(var(--from)); } }
+html.cutout.no-anim .scene g { animation: none; }
+@media (prefers-reduced-motion: reduce), print { html.cutout .scene g[class^='from-'] { animation: none; } }
+/* 공용 등장 효과(글이 떠오르기)는 끈다. .in 을 붙인 요소만 남긴다 */
+html.cutout .slidev-layout > :not(.in), html.cutout .slidev-layout .stagger > :not(.in) { animation: none !important; }
+
+/* ── 글꼴: Pretendard 한 가지, 제목 900 ── */
+html.cutout.st-jussam .slidev-layout h1 { font-weight: 900; letter-spacing: -0.045em; }
+html.cutout.st-jussam .slidev-layout :is(h2, h3, h4) { font-weight: 800; letter-spacing: -0.035em; }
+html.cutout .slidev-layout :is(pre, code, kbd, .slidev-code, .mono) { font-family: var(--code); }
+/* 제목의 **굵게** 는 그라디언트 대신 강조색 한 가지. !important 는 내보내기 때 제목색으로 되돌리는 공용 규칙보다 이기려는 것 */
+html.cutout.st-jussam .slidev-layout :is(h1, h2, h3) strong { background: none !important; color: var(--g1) !important; -webkit-text-fill-color: currentColor !important; }
+
+/* ── 본문: 제목은 늘 y 64~124, 내용은 y 150 부터. 그림이 이 자리에 맞춰져 있다 ── */
+html.cutout .slidev-layout:not(.cover, .section, .oa-video) { padding: 64px 88px 72px; }
+html.cutout .slidev-layout:not(.cover, .section) h1 { margin: 0 0 26px; font-size: 2.6rem !important; line-height: 60px; }
+html.cutout .slidev-layout.default { justify-content: flex-start; }
+html.cutout .slidev-layout h1 + p { opacity: 1; margin-top: 0; }
+html.cutout :where(.slidev-layout) :is(p, li) { font-size: 1.2rem; line-height: 1.5; color: var(--fg-2); }
+html.cutout .slidev-layout h3 { margin-bottom: 0.5rem; font-size: 1.4rem !important; }
+html.cutout .slidev-layout h4 { font-size: 1.45rem !important; }
+html.cutout .slidev-layout :is(strong, b) { font-weight: 800; }
+html.cutout .slidev-layout ul:not([class]) > li { padding-left: 1.15rem; font-size: 1.2rem; line-height: 1.5; }
+html.cutout .slidev-layout :is(.default > ul, .grid-cells > div > ul, .card .d > ul) > li { margin-left: 0; }
+html.cutout .slidev-layout ul:not([class]) > li::before { top: 0.52em; width: 0.6rem; height: 0.55rem; background: var(--cut-orange); clip-path: polygon(8% 12%, 100% 0, 88% 100%, 0 84%); }
+html.cutout .scene[data-bg='orange'] ~ .slidev-layout ul:not([class]) > li::before { background: var(--cut-white); }
+/* 출처와 쪽 번호: 그림 위에 놓여도 읽히게 종이 조각에 적는다 */
+html.cutout .slidev-layout .src { left: 80px; right: auto; bottom: 20px; margin: 0 !important; padding: 2px 8px; font-size: 0.85rem; line-height: 1.5; letter-spacing: -0.01em; background: var(--bg); color: var(--fg-2); }
+html.cutout .scene[data-bg='blue'] ~ .slidev-layout .src { color: var(--cut-ink); background: var(--cut-white); }
+html.cutout .page-no { right: 14px; bottom: 12px; padding: 1px 9px; background: var(--cut-ink); color: var(--cut-white); }
+
+/* ── 상자: 색종이 한 장. 그림자 · 선 없이 네 귀가 조금씩 어긋난 색 면 ── */
+html.cutout .slidev-layout :is(.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .fill-img, .kicker, .tile), .card, .stat, .ba .side) { border: 0; box-shadow: none; clip-path: polygon(0.4% 1.4%, 99.3% 0, 100% 98.8%, 0 100%); }
+html.cutout .slidev-layout :is(.card.acc, .stat, .ba .to, .cards > :is(.py, .ai, .ok))::before { display: none; }
+html.cutout .slidev-layout.cards { gap: 26px 44px; grid-template-rows: max-content; }
+html.cutout .slidev-layout.cards h1 { margin: 0; }
+html.cutout .slidev-layout.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) {
+  --text: var(--cut-ink); --heading: var(--cut-ink); --fg-2: var(--cut-ink);
+  padding: 1.6rem; background: var(--cut-yellow); color: var(--cut-ink);
+  &:nth-of-type(3n + 2) { background: var(--cut-pink); }
+  &:nth-of-type(3n + 3) { background: var(--cut-sky); }
+}
+html.cutout .slidev-layout.cards > div > p { font-size: 1.2rem; line-height: 1.5; }
+html.cutout .slidev-layout.cards > div > ul { margin-top: 0.6rem; }
+html.cutout .slidev-layout .card { padding: 1.6rem; }
+html.cutout .slidev-layout .card .t { margin-bottom: 0.8rem; font-size: 1.45rem; font-weight: 800; }
+html.cutout .slidev-layout :is(.card .d, .card .d li, .ba .d, .ba .d li, .numlist .dd) { font-size: 1.2rem; line-height: 1.5; color: var(--fg-2); }
+html.cutout .slidev-layout :is(.card .k, .ba .k) { font-size: 1.2rem; font-weight: 700; letter-spacing: 0; color: var(--fg-2); }
+html.cutout .slidev-layout .ba .v { font-size: 1.75rem; font-weight: 800; color: var(--heading); }
+html.cutout .slidev-layout .core { margin: 0 0 1.2rem; padding: 0; border: 0; font-size: 2rem; font-weight: 900; line-height: 1.35; letter-spacing: -0.04em; }
+
+/* ── 표: 흰 종이 한 장 ── */
+html.cutout .slidev-layout table { --text: var(--cut-ink); --fg-2: var(--cut-ink); background: var(--cut-white); font-size: 1.2rem; clip-path: polygon(0.3% 0.8%, 99.6% 0, 100% 99.4%, 0 100%); }
+html.cutout .slidev-layout :is(td, th) { padding: 0.7em 0.75em; border-color: rgba(26, 26, 61, 0.16); }
+html.cutout .slidev-layout th { border-top: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: 0; color: var(--cut-ink); background: var(--cut-yellow); }
+
+/* ── 타임라인 · 관계도 · 차트 ── */
+html.cutout .slidev-layout .timeline {
+  --dot: 1.4rem;
+  margin: 0 0 1.1rem;
+  > li { padding-right: 1rem; font-size: 1.2rem; line-height: 1.42; color: var(--text); }
+  > li::before { border: 0; background: var(--cut-orange); clip-path: polygon(6% 10%, 96% 0, 100% 92%, 0 100%); }
+  > li.now::before { background: var(--cut-blue); box-shadow: none; }
+  > li > b:first-child { margin-bottom: 0.2rem; font-size: 1.4rem; font-weight: 900; color: var(--heading); }
+  > li.now > b:first-child { color: var(--py); }
+  &:not(.vertical) > li:not(:last-child)::after, &:not(.vertical, .center) > li:last-child::after { top: calc(var(--dot) / 2 - 3px); height: 6px; background: var(--text); opacity: 1; }
+  &:not(.vertical, .center) > li:last-child::after { right: 20%; }
+}
+html.cutout .slidev-layout .nm-edge { stroke: var(--text); stroke-width: 6; stroke-linecap: round; marker-end: none; }
+html.cutout .slidev-layout .nm-node { padding: 6px 12px; border: 0; border-radius: 0; line-height: 1.4; background: var(--cut-white); color: var(--cut-ink); clip-path: polygon(0 3%, 99% 0, 100% 96%, 1.2% 100%); }
+html.cutout .slidev-layout .nm-node.term { --face: var(--cut-blue); background: var(--cut-blue); font-weight: 500; }
+html.cutout .slidev-layout .nm-node.io { background: var(--cut-pink); }
+html.cutout .slidev-layout .nm-node:not(.term) b { color: var(--cut-ink); }
+html.cutout .slidev-layout .nm-node b { font-size: 1.12em; font-weight: 900; }
+html.cutout .slidev-layout .chart-title { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+html.cutout .slidev-layout :is(.hbar-key, .meter-label) { font-size: 1.2rem; font-weight: 600; }
+html.cutout .slidev-layout .hbar-key { width: 11rem; }
+html.cutout .slidev-layout :is(.hbar-track, .hbar-fill) { height: 36px; border-left: 0; border-radius: 0; }
+html.cutout .slidev-layout .hbar-fill { background: var(--cut-white); clip-path: polygon(0 4%, 99% 0, 100% 94%, 0.5% 100%); }
+html.cutout .slidev-layout .hbar-fill.is-hi { background: var(--cut-blue); }
+html.cutout .slidev-layout .hbar-val { line-height: 36px; font-size: 1.3rem; font-weight: 800; color: var(--text); }
+html.cutout .slidev-layout :is(.meter-track, .meter-fill) { height: 26px; border-radius: 0; box-shadow: none; }
+html.cutout .slidev-layout .meter-value { font-size: 1.5rem; font-weight: 900; }
+html.cutout .slidev-layout .meter-scale .axis-t { font-size: 0.9rem; }
+html.cutout .slidev-layout .stat-value { font-weight: 900; }
+
+/* 파트 색: 코발트, 주황, 초록, 보라 */
+html.cutout .part-1 { --g1: var(--py); --g2: var(--py); }
+html.cutout .part-2 { --g1: var(--ai); --g2: var(--ai); }
+html.cutout .part-3 { --g1: var(--ok); --g2: var(--ok); }
+html.cutout .part-4 { --g1: var(--vi); --g2: var(--vi); }
+
+/* ── 표지 · 간지 ── */
+html.cutout .slidev-layout :is(.cover-title, .section-title) { position: absolute; left: 88px; display: flex; flex-direction: column; }
+html.cutout .slidev-layout .cover-title { top: 48px; bottom: 48px; width: 640px; justify-content: center; }
+html.cutout .slidev-layout .section-title { top: 150px; width: 620px; }
+html.cutout .slidev-layout :is(.cover-title, .section-title) h1 { margin: 0; background: none; color: var(--heading); -webkit-text-fill-color: currentColor; }
+html.cutout .slidev-layout .cover-title h1 { font-size: var(--title, 5rem) !important; line-height: 1.1 !important; letter-spacing: -0.05em; }
+html.cutout .slidev-layout .section-title h1 { font-size: 4.8rem !important; line-height: 1.2 !important; }
+html.cutout .slidev-layout .section-title h1 + p { margin-top: 0.5rem !important; font-size: 1.5rem; font-weight: 700; }
+html.cutout .slidev-layout :is(.cover-title, .section-title) .eyebrow { margin-bottom: 0.6rem; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; color: var(--py); }
+html.cutout .slidev-layout .cover-writer { display: flex; align-items: baseline; gap: 0.8rem; margin: 1.5rem 0 0 !important; font-size: 1.3rem; color: var(--text); }
+html.cutout .slidev-layout .cover-writer b { font-size: 1.9rem; color: var(--text); }
+html.cutout .slidev-layout .cover-record { display: flex; flex-direction: column; gap: 0.25rem; margin: 1.1rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--text); }
+html.cutout .slidev-layout .cover-record > div { display: flex; gap: 0.8rem; white-space: nowrap; }
+html.cutout .slidev-layout .cover-record dt { width: 5rem; }
+html.cutout .slidev-layout .cover-record dd { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 800; }
+/* 별점: 흰 별 위에 채운 별을 별점만큼만 겹친다 */
+html.cutout .slidev-layout .stars { position: relative; width: 208px; height: 40px; color: var(--cut-white); }
+html.cutout .slidev-layout .stars > span { position: absolute; left: 0; top: 0; overflow: hidden; color: var(--cut-blue); }
+html.cutout .slidev-layout .stars svg { display: block; max-width: none; }
+
+/* ── 그림에 맞춘 글자리: 쪽 프런트매터 art 마다 그림이 비워 둔 곳에 글을 놓는다 ── */
+/* side: 오른쪽 색 면 위에 카드 글 */
+html.cutout .slidev-layout.magazine:not(.no-side) { padding-right: 0; }
+html.cutout .scene[data-art='side'] ~ .slidev-layout.magazine {
+  .mag-main > h1 + p { font-size: 1.45rem; font-weight: 700; line-height: 1.5; color: var(--text); }
+  .card { --text: var(--cut-ink); --fg-2: var(--cut-ink); padding: 0; background: none; color: var(--cut-ink); clip-path: none; }
+}
+/* cards · duo: 칸 위 170px 이 그림 자리 */
+html.cutout .scene:is([data-art='cards'], [data-art='duo']) ~ .slidev-layout.cards > div:not(.st-chrome) {
+  --text: inherit; --heading: inherit; --fg-2: inherit;
+  padding: 190px 0 0; background: none !important; color: inherit; clip-path: none;
+}
+/* pair: 552×410 색종이 두 장이 맞닿는다 */
+html.cutout .scene[data-art='pair'] ~ .slidev-layout .ba {
+  gap: 0; align-items: stretch; height: 410px;
+  &::after { display: none; }
+  .side { --heading: var(--cut-ink); --fg-2: var(--cut-ink); padding: 32px 40px; background: none; clip-path: none; }
+}
+/* people: 그림과 상자 사이가 좁으므로 관계도 아래 여백을 줄인다 */
+html.cutout .scene[data-art='people'] ~ .slidev-layout .nodemap { margin-bottom: 1.4rem; }
+/* say: 왼쪽 정렬 큰 문장 */
+html.cutout .scene[data-art='say'] ~ .slidev-layout .punch {
+  align-items: flex-start; text-align: left;
+  .cx-lead { font-size: 1.8rem; color: var(--text); }
+  .cx-big { font-size: 4rem; line-height: 1.3; }
+}
+/* table: 오른쪽 집을 비킨다 */
+html.cutout .scene[data-art='table'] ~ .slidev-layout table { width: 820px; }
+/* rating: 왼쪽 큰 별 안에 전체 별점, 오른쪽에 항목별 막대 */
+html.cutout .scene[data-art='rating'] ~ .slidev-layout {
+  .grid-cells { min-height: 516px; }
+  .stat { --heading: var(--cut-ink); --block-gap: 0px; margin: 0; padding: 0; background: none; clip-path: none; }
+  .stat-value { font-size: 5.6rem; line-height: 1; color: var(--cut-ink); }
+  .stat :is(.stat-unit, .stat-label) { font-size: 1.3rem; font-weight: 800; color: var(--cut-ink); }
+  .meter + .meter { margin-top: 1.3rem; }
+  .meter-scale { display: none; }
+}
+/* finish: 글은 왼쪽 단 */
+html.cutout .scene[data-art='finish'] ~ .slidev-layout { padding-right: 450px; }
+/* quote: 그림 사이의 큰 글. --rows 는 글이 차지할 줄 수(기본 3). 긴 시는 <Quote style="--rows: 6"> 처럼 늘리면 글자가 그만큼 작아진다 */
+html.cutout .scene[data-art='quote'] ~ .slidev-layout .bigquote {
+  --row: min(101px, 390px / var(--rows, 3));
+  position: absolute; inset: 160px 88px 70px 88px; justify-content: center; gap: 1.6rem; margin: 0 !important; padding: 0; border: 0;
+  .bigquote-text { font-size: calc(var(--row) * 0.665); font-weight: 800; line-height: var(--row); letter-spacing: -0.035em; white-space: nowrap; }
+  .bigquote-from { order: 1; padding: 0; background: none; font-size: 1.6rem; color: var(--c); }
+}

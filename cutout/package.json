@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-cutout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독후감 · 도서리뷰용 Slidev 테마. 선명한 색종이를 오려 붙인 풍경이 모든 쪽을 채운다. 덱 헤더 scene(buckwheat · stars)으로 책에 맞는 장면 묶음을, 쪽 프런트매터 art 로 그 쪽의 그림을 고른다. 표지 프런트매터로 책 정보(book · writer · published · reader · readAt · rating)를 받는다. d 키로 어둡게.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

@@ -1,0 +1,101 @@
+// 「하늘과 바람과 별과 시」 장면 묶음: 밤하늘 · 별 · 바람 · 잎새 · 창 · 길
+import type { Scenes } from './scenes'
+import { BLUE, GREEN, INK, ORANGE, PINK, SKY, WHITE, YELLOW, bloom, cut, frond, leaf, moon, pane, paper, star, strip, wind, windowPiece } from './pieces'
+
+export default {
+  cover: { bg: 'pink', art: [
+    ['up', cut('M792 660C764 480 786 210 828 74 960 40 1124 52 1240 70 1266 240 1258 460 1246 660z', BLUE)],
+    ['up', star(1010, 236, 112, YELLOW, -8)],
+    ['up', star(1178, 150, 30, WHITE, 12) + star(866, 142, 24, PINK, -14) + star(1190, 306, 26, YELLOW, 20) + star(872, 400, 18, WHITE, 6)],
+    ['left', wind(840, 482, 1.05, WHITE)],
+    ['down', cut('M700 720C760 606 900 566 1040 604S1220 566 1280 528V720z', ORANGE)],
+    ['down', frond(800, 735, 240, -10, GREEN)],
+    ['down', frond(1178, 735, 280, 7, WHITE)],
+    ['right', leaf(1000, 668, 104, 62, YELLOW)],
+  ] },
+  section1: { bg: 'green', art: [
+    ['right', windowPiece(770, 74, 420, 530, WHITE, BLUE, star(104, 128, 58, YELLOW, -8) + star(292, 94, 22, WHITE, 10) + star(300, 380, 30, PINK, 14) + star(140, 300, 16, WHITE)
+      + moon(272, 192, 40, SKY) + cut('M0 440C100 390 200 430 280 404S350 390 380 384V490H0z', PINK))],
+    ['down', paper(736, 598, 488, 40, ORANGE)],
+    ['left', wind(560, 520, 1, YELLOW)],
+    ['down', cut('M0 672C200 632 420 684 660 656S1080 660 1280 640V720H0z', YELLOW)],
+    ['down', frond(720, 735, 270, -9, BLUE)],
+    ['down', frond(1225, 735, 330, 6, PINK)],
+    ['left', leaf(420, 612, 92, 74, WHITE) + leaf(250, 652, 74, 48, ORANGE)],
+  ] },
+  say: { bg: 'yellow', art: [
+    ['right', moon(1120, 540, 300, ORANGE)],
+    ['right', moon(1124, 546, 246, BLUE)],
+    ['up', star(1104, 510, 96, WHITE, -10) + star(1240, 400, 20, YELLOW, 8) + star(960, 622, 24, PINK, 16)],
+    ['down', strip('M990 676C1030 660 1060 692 1104 674S1180 660 1214 676', SKY, 11)],
+    ['up', leaf(1010, 150, 170, 58, GREEN) + leaf(930, 96, 96, 78, PINK)],
+    ['down', cut('M0 662C140 626 320 668 480 646S700 672 760 720H0z', PINK)],
+    ['down', frond(130, 735, 170, -8, GREEN) + bloom(256, 668, 34, WHITE, ORANGE, 10)],
+  ] },
+  road: { bg: 'paper', art: [
+    ['down', cut('M0 546C160 506 300 548 480 526S820 506 980 534 1180 510 1280 526V720H0z', BLUE)],
+    ['left', strip('M122 624L308 588 490 632 676 580 860 624 1060 604', SKY, 5)],
+    ['up', star(122, 624, 22, WHITE, 6) + star(308, 588, 24, PINK, -8) + star(490, 632, 24, WHITE, 12) + star(676, 580, 24, SKY, -4) + star(860, 624, 22, PINK, 8)],
+    ['up', star(1060, 604, 66, YELLOW, -8)],
+    ['down', cut('M640 720C800 684 960 712 1100 684S1230 668 1280 672V720z', ORANGE)],
+    ['down', frond(1210, 735, 180, 6, GREEN)],
+    ['up', leaf(1120, 118, 104, 48, PINK) + leaf(1070, 74, 66, 70, YELLOW)],
+  ] },
+  chart: { bg: 'pink', art: [
+    ['up', cut('M900-10C930 60 1040 40 1110 82S1240 116 1290 96V-10z', YELLOW)],
+    ['up', leaf(1080, 112, 110, 56, GREEN)],
+    ['left', wind(60, 640, 0.75, WHITE)],
+    ['left', wind(620, 645, 1, WHITE)],
+    ['left', leaf(420, 634, 112, 64, GREEN)],
+    ['left', leaf(556, 600, 84, 98, YELLOW)],
+    ['left', leaf(1010, 646, 124, 58, BLUE)],
+    ['left', leaf(1130, 580, 90, 82, ORANGE)],
+    ['down', cut('M560 720C760 690 1000 706 1280 664V720z', ORANGE)],
+    ['right', leaf(1160, 700, 100, 40, WHITE)],
+  ] },
+  quote: { bg: 'blue', art: [
+    ['up', star(1010, 236, 150, YELLOW, -10)],
+    ['up', star(790, 110, 26, WHITE, 8) + star(1206, 96, 34, PINK, 12) + star(1240, 246, 20, WHITE, -6) + star(806, 366, 18, SKY)],
+    ['left', wind(770, 474, 1.35, WHITE)],
+    ['left', wind(820, 590, 0.85, SKY)],
+    ['down', cut('M760 720C850 628 990 606 1100 634S1240 610 1290 582V730H760z', PINK)],
+    ['down', frond(1200, 735, 230, 7, GREEN)],
+    ['right', leaf(900, 668, 100, 60, ORANGE)],
+  ] },
+  duo: { bg: 'paper', art: [
+    ['left', pane(88, 150, 530, 170, YELLOW, cut('M-5 130C90 84 200 130 310 108S460 80 535 96V175H-5z', PINK) + star(402, 72, 50, WHITE, -8) + frond(90, 180, 164, -6, GREEN) + frond(196, 180, 116, 6, BLUE) + bloom(282, 116, 32, WHITE, ORANGE, 10))],
+    ['right', pane(662, 150, 530, 170, BLUE, star(388, 70, 46, YELLOW, 10) + star(150, 40, 16, WHITE) + cut('M230 176C280 84 420 70 536 108V176z', PINK) + wind(36, 126, 0.72, WHITE) + leaf(300, 150, 72, 70, ORANGE))],
+    ['up', leaf(1090, 118, 104, 54, GREEN) + leaf(1050, 72, 62, 78, ORANGE)],
+  ] },
+  table: { bg: 'sky', art: [
+    ['down', cut('M0 640C180 590 420 650 640 616S1060 640 1280 600V720H0z', GREEN)],
+    ['down', paper(966, 128, 236, 600, BLUE)],
+    ['up', cut('M932 142C980 100 1040 64 1084 30 1130 62 1192 104 1238 138z', ORANGE)],
+    ['right', [[YELLOW, star(62, 50, 28, ORANGE, 8)], [PINK, leaf(38, 82, 72, 40, GREEN)], [WHITE, moon(62, 48, 26, YELLOW)], [ORANGE, bloom(62, 50, 30, WHITE, BLUE, 6)]]
+      .map(([glass, inside], i) => pane(1022, 172 + i * 128, 124, 98, glass, inside)).join('')],
+    ['left', wind(420, 606, 0.95, WHITE)],
+    ['down', cut('M0 690C240 656 520 694 780 672S1120 690 1280 668V720H0z', PINK)],
+    ['down', frond(100, 735, 170, -7, BLUE) + frond(236, 735, 120, 8, WHITE)],
+    ['left', leaf(770, 634, 84, 66, YELLOW)],
+  ] },
+  rating: { bg: 'blue', art: [
+    ['left', star(278, 408, 232, YELLOW, -4, 0.6)],
+    ['up', star(1140, 92, 34, PINK, 10) + star(1040, 60, 16, WHITE) + star(880, 104, 20, SKY, -8) + star(560, 90, 14, WHITE)],
+    ['down', cut('M480 720C680 664 900 702 1080 660S1230 640 1280 632V720z', PINK)],
+    ['down', frond(1216, 735, 150, 6, GREEN)],
+  ] },
+  finish: { bg: 'orange', art: [
+    ['up', cut('M856-10C842 120 868 250 908 322 1010 372 1180 360 1290 334V-10z', BLUE)],
+    ['up', star(1086, 158, 84, YELLOW, -8) + star(944, 88, 22, WHITE, 10) + star(1216, 74, 18, PINK) + star(968, 262, 16, SKY)],
+    ['down', cut('M820 730C860 572 980 486 1100 496S1250 452 1290 440V730z', PINK)],
+    ['down', cut('M930 730C1010 640 1130 622 1090 566 1070 536 1080 516 1108 496L1128 497C1112 522 1132 540 1160 566 1202 622 1112 662 1104 730z', WHITE)],
+    ['down', frond(1222, 735, 230, 6, GREEN)],
+    ['down', frond(880, 735, 150, -8, BLUE)],
+    ['right', leaf(990, 560, 80, 64, YELLOW)],
+  ] },
+  page: { bg: 'paper', art: [
+    ['up', cut('M940-10C980 60 1080 40 1140 78S1250 104 1290 84V-10z', BLUE)],
+    ['up', star(1190, 42, 28, YELLOW, 8)],
+    ['down', cut('M0 700C240 676 520 704 760 690S1120 672 1280 684V720H0z', INK)],
+  ] },
+} satisfies Scenes
