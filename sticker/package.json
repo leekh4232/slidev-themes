@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-sticker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독후감 · 도서리뷰용 Slidev 테마. 하얀 점무늬 공책에 흰 테두리 스티커, 마스킹 테이프, 형광펜으로 꾸민 독서 일기. 아주 굵은 Pretendard 제목, 메모지 카드, 책 표지 모양의 큰 스티커(d 키나 colorMode: dark 로 어둡게). 표지 프런트매터로 책 정보(book · writer · published · reader · readAt · rating)를 받고, 쪽 프런트매터 class: art-이름 으로 스티커를 고른다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "fade",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

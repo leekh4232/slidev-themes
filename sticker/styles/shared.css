@@ -1,0 +1,145 @@
+/* sticker 의 색 · 글꼴 · 모서리 토큰. 규칙은 sticker.css. --sk-* 는 이 테마의 공책 · 메모지 · 테이프 · 형광펜 색 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.sticker {
+  font-size: 20px;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 sticker.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.22, 0.7, 0.3, 1);
+  --radius: 6px;
+  --grid-gap: 22px;
+
+  /* 스티커 · 테이프 · 형광펜은 물건이라 어두운 모드에서도 색이 같다. 그 위의 글자는 --sk-ink */
+  --sk-lime: #cdf24b;
+  --sk-violet: #8e7bff;
+  --sk-pink: #ff9fc6;
+  --sk-yellow: #ffe47a;
+  --sk-ink: #17171f;
+  --sk-cut: #ffffff;
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.sticker, html.sticker.dark {
+  --sh: inset 0 0 0 2px var(--line);
+  --sh-lo: inset 0 0 0 2px var(--line);
+  --slidev-theme-primary: var(--py);
+  --card-bg: var(--card);
+  --heading: var(--text);
+  --fg: var(--text);
+  --g1: var(--py);
+  --g2: var(--py);
+  --c1: var(--sk-violet);
+  --c2: var(--sk-pink);
+  --fg-3: var(--muted);
+  --mag-side: var(--surface);
+  --warn: var(--yellow);
+  --warn-inv: var(--yellow-inv);
+  --pastel-1: #ff9fc6;
+  --pastel-2: #ffc48a;
+  --pastel-3: #ffe47a;
+  --pastel-4: #cdf24b;
+  --pastel-5: #9fd4ff;
+  --pastel-6: #b5a8ff;
+}
+
+/* 밝은 테마(기본): 하얀 점무늬 공책 */
+html.sticker {
+  --bg: #fcfcfe;
+  --surface: #f4f3fa;
+  --surface-2: #e9e7f4;
+  --card: #ffffff;
+  --card-2: #f4f3fa;
+  --line: rgba(23, 23, 31, 0.12);
+  --line-2: rgba(23, 23, 31, 0.24);
+  --track: #e9e7f4;
+  --text: #17171f;
+  --fg-2: #34343f;
+  --fg-4: #66667a;
+  --muted: #5b5b6e;
+  --code-bg: #17171f;
+  --py: #5a45d6;
+  --py-soft: #e5deff;
+  --ai: #b02a68;
+  --ai-soft: #ffe1ee;
+  --ok: #4d6a00;
+  --ok-soft: #eefbc0;
+  --yellow: #806000;
+  --yellow-soft: #fff4c2;
+  --danger: #c22f3c;
+  --danger-soft: #ffe0e2;
+  --vi: #3a2ba0;
+  --c-mute: #d3ccf7;
+  --cx-ink: #fcfcfe;
+  --inv: #17171f;
+  --on-inv: #fcfcfe;
+  --on-inv-2: #d3d3e2;
+  --py-inv: #b5a8ff;
+  --ai-inv: #ff9fc6;
+  --ok-inv: #cdf24b;
+  --yellow-inv: #ffe47a;
+  --danger-inv: #ff8d97;
+  --muted-inv: #b5b5c6;
+
+  --sk-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%23d3d3e2'/%3E%3C/svg%3E");
+  --sk-edge: #d9d9e6;
+  --sk-sheet-1: #ffe47a;
+  --sk-sheet-2: #ff9fc6;
+  --sk-sheet-3: #cdf24b;
+  --sk-label: #e5deff;
+  --sk-on-label: #3a2ba0;
+}
+
+/* 어두운 테마(d 키 · colorMode: dark): 검은 종이 공책. 스티커와 테이프의 색은 그대로, 메모지는 가라앉힌다 */
+html.sticker.dark {
+  --bg: #1b1a26;
+  --surface: #232230;
+  --surface-2: #302e40;
+  --card: #282736;
+  --card-2: #232230;
+  --line: rgba(246, 245, 255, 0.14);
+  --line-2: rgba(246, 245, 255, 0.26);
+  --track: #38364a;
+  --text: #f6f5ff;
+  --fg-2: #dedcec;
+  --fg-4: #a9a7bd;
+  --muted: #b9b7cb;
+  --code-bg: #12111a;
+  --py: #b5a8ff;
+  --py-soft: #3a3360;
+  --ai: #ff9fc6;
+  --ai-soft: #4b2b3c;
+  --ok: #cdf24b;
+  --ok-soft: #37411d;
+  --yellow: #ffe47a;
+  --yellow-soft: #453d20;
+  --danger: #ff8d97;
+  --danger-soft: #4d2930;
+  --vi: #d0c7ff;
+  --c-mute: #57527a;
+  --cx-ink: #17171f;
+  --inv: #f6f5ff;
+  --on-inv: #17171f;
+  --on-inv-2: #34343f;
+  --py-inv: #5a45d6;
+  --ai-inv: #b02a68;
+  --ok-inv: #4d6a00;
+  --yellow-inv: #806000;
+  --danger-inv: #c22f3c;
+  --muted-inv: #5b5b6e;
+
+  --sk-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%233b394d'/%3E%3C/svg%3E");
+  --sk-edge: #46445a;
+  --sk-sheet-1: #574b1c;
+  --sk-sheet-2: #653350;
+  --sk-sheet-3: #45541a;
+  --sk-label: #3a3360;
+  --sk-on-label: #dcd5ff;
+}

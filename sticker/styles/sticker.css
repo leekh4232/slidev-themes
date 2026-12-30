@@ -1,0 +1,203 @@
+/* sticker 테마의 겉모습 — 스티커 다이어리. 하얀 점무늬 공책에 흰 테두리 스티커, 마스킹 테이프, 형광펜.
+   jussam 계열 공용 CSS(_core/styles/jussam.css, 구조 · 컴포넌트) 뒤에 불러와 덮어쓴다. 색은 shared.css.
+   꾸밈의 뜻: 형광펜(<mark>)은 중요한 글, 테이프는 붙인 메모지, 스티커는 그 쪽의 내용. 한 쪽에 스티커는 셋까지, 기울기는 6도 안쪽, 본문 글은 기울이지 않는다.
+   PDF 내보내기가 그림자를 끄므로 테두리는 그림자 대신 border · outline 으로 그린다 */
+
+/* ── 스티커 그림: 쪽 프런트매터 class: art-이름. 파일은 art/<이름>.svg ── */
+html.sticker .slidev-layout.cover { --art: url("../art/cover-stars.svg"); }
+html.sticker .slidev-layout.section { --art: url("../art/open.svg"); }
+html.sticker.st-base .art-bookworm { --art: url("../art/bookworm.svg"); }
+html.sticker.st-base .art-closed { --art: url("../art/closed.svg"); }
+html.sticker.st-base .art-cover-meadow { --art: url("../art/cover-meadow.svg"); }
+html.sticker.st-base .art-cover-stars { --art: url("../art/cover-stars.svg"); }
+html.sticker.st-base .art-curious { --art: url("../art/curious.svg"); }
+html.sticker.st-base .art-donkey { --art: url("../art/donkey.svg"); }
+html.sticker.st-base .art-door { --art: url("../art/door.svg"); }
+html.sticker.st-base .art-flower { --art: url("../art/flower.svg"); }
+html.sticker.st-base .art-hand { --art: url("../art/hand.svg"); }
+html.sticker.st-base .art-heart { --art: url("../art/heart.svg"); }
+html.sticker.st-base .art-hmm { --art: url("../art/hmm.svg"); }
+html.sticker.st-base .art-medal { --art: url("../art/medal.svg"); }
+html.sticker.st-base .art-moon { --art: url("../art/moon.svg"); }
+html.sticker.st-base .art-mug { --art: url("../art/mug.svg"); }
+html.sticker.st-base .art-open { --art: url("../art/open.svg"); }
+html.sticker.st-base .art-pencil { --art: url("../art/pencil.svg"); }
+html.sticker.st-base .art-shy { --art: url("../art/shy.svg"); }
+html.sticker.st-base .art-smile { --art: url("../art/smile.svg"); }
+html.sticker.st-base .art-snowman { --art: url("../art/snowman.svg"); }
+html.sticker.st-base .art-stack { --art: url("../art/stack.svg"); }
+html.sticker.st-base .art-starwind { --art: url("../art/starwind.svg"); }
+
+/* 본문 쪽: 제목 줄의 오른쪽 끝에 작게. art-lg 는 오른쪽 아래에 크게(글이 왼쪽에 모인 쪽), 웹진형은 오른쪽 칸 아래 */
+html.sticker .slidev-layout[class*="art-"]:not(.cover, .section, .infographic, .stage, .oa-video)::before {
+  content: ''; position: absolute; right: 72px; top: 28px; width: 122px; height: 122px;
+  background: var(--art) center / contain no-repeat; pointer-events: none;
+}
+html.sticker .slidev-layout.magazine[class*="art-"]::before { right: 96px; top: auto; bottom: 40px; width: 176px; height: 176px; }
+html.sticker .slidev-layout.art-lg:not(.cover, .section)::before { right: 76px; top: auto; bottom: 72px; width: 236px; height: 236px; }
+html.sticker .slidev-layout.art-lg:has(> .punch)::before { right: 40px; bottom: 36px; width: 210px; height: 210px; }
+html.sticker .slidev-layout.art-lg:has(> .bigquote)::before { right: 48px; bottom: 44px; width: 300px; height: 260px; }
+/* 카드형의 칸에 준 art-이름은 그 메모지의 오른쪽 아래 */
+html.sticker .slidev-layout.cards > div[class*="art-"]::after {
+  content: ''; position: absolute; right: 24px; bottom: 22px; width: 124px; height: 124px; background: var(--art) center / contain no-repeat;
+}
+
+/* ── 공책 바탕과 글자 ── */
+html.sticker .slidev-layout { position: relative; }
+html.sticker .slidev-layout:not(.section, .stage, .oa-video) { background: var(--sk-dot), var(--bg); }
+html.sticker .slidev-layout h1 { font-size: 2.9rem !important; font-weight: 900; line-height: 1.16; letter-spacing: -0.055em; }
+html.sticker .slidev-layout.magazine .mag-main > h1 { font-size: 3.3rem !important; font-weight: 900; letter-spacing: -0.055em; }
+html.sticker .slidev-layout.magazine .mag-main > h1 + p { font-size: 1.4rem; font-weight: 600; color: var(--fg-2); }
+html.sticker .slidev-layout.magazine .mag-main > h1 + p::after { height: 0.55rem; width: 4rem; background: var(--sk-lime); }
+html.sticker .slidev-layout > h2 { font-weight: 800; letter-spacing: -0.045em; }
+html.sticker .slidev-layout h3, html.sticker .slidev-layout > h3 { margin-bottom: 0.7rem; font-size: 1.35rem !important; font-weight: 800; letter-spacing: -0.035em; }
+html.sticker .slidev-layout :is(strong, b) { font-weight: 700; }
+html.sticker .slidev-layout :is(h1, h2, h3) strong { font-weight: inherit; background: none !important; color: var(--py) !important; -webkit-text-fill-color: currentColor !important; }
+html.sticker .slidev-layout :is(pre, code, kbd, .slidev-code) { font-family: var(--code); }
+html.sticker .slidev-layout p { font-size: 1.1rem; line-height: 1.6; }
+html.sticker .slidev-layout h1 + p { opacity: 1; }
+html.sticker .slidev-layout ul:not([class]) > li, html.sticker .slidev-layout ol:not([class]) > li { font-size: 1.1rem; line-height: 1.5; }
+html.sticker .slidev-layout ul:not([class]) > li { margin-left: 0; padding-left: 1.2rem; }
+html.sticker .slidev-layout ul:not([class]) > li::before { top: 0.55em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--sk-violet); }
+html.sticker .slidev-layout .src { font-size: 0.7rem; }
+
+/* 본문 쪽은 제목을 위에 두고 나머지를 남은 높이의 가운데에 놓는다 */
+html.sticker .slidev-layout.default { justify-content: flex-start; }
+html.sticker .slidev-layout.default > h1 { margin-bottom: 1.4rem; }
+html.sticker .slidev-layout.default > :is(h1:not(:has(+ p:not(.core))) + *, h1 + p:not(.core) + *) { margin-top: auto; }
+html.sticker .slidev-layout.default:not(:has(> .cx))::after { content: ''; margin-top: auto; }
+
+/* ── 형광펜: 띠의 폭은 글자 폭을 따른다. 띠 위의 글자는 늘 검정이라 어두운 공책에서는 띠가 글자 높이를 다 덮는다 ── */
+html.sticker .slidev-layout mark, html.sticker .slidev-layout .cx mark, html.sticker .slidev-layout .punch b {
+  padding: 0 0.12em; margin: 0 -0.12em; color: var(--sk-ink);
+  background: linear-gradient(var(--sk-lime), var(--sk-lime)) no-repeat 0 0.3em / 100% 0.8em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html.sticker.dark .slidev-layout mark, html.sticker.dark .slidev-layout .cx mark, html.sticker.dark .slidev-layout .punch b { background-position: 0 0.08em; background-size: 100% 1.08em; }
+html.sticker .slidev-layout .core { font-size: 2rem; font-weight: 800; line-height: 1.4; letter-spacing: -0.05em; }
+html.sticker .slidev-layout .core:has(mark) { padding: 0 0 0 0.12em; border: 0; }
+
+/* ── 알약 딱지 ── */
+html.sticker .slidev-layout :is(.eyebrow, .cx-lead) {
+  align-self: flex-start; padding: 0.34em 1em; border: 4px solid var(--sk-cut); border-radius: 9999px; outline: 2px solid var(--sk-edge);
+  background: var(--sk-lime); color: var(--sk-ink); font-size: 1.4rem; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; text-transform: none;
+}
+html.sticker .slidev-layout .cx-lead { align-self: center; background: var(--sk-pink); }
+html.sticker .slidev-layout .punch b { font-weight: inherit; }
+html.sticker .slidev-layout .cx-big { font-size: 4.8rem; line-height: 1.32; letter-spacing: -0.055em; }
+
+/* ── 메모지: 색 종이 위쪽에 마스킹 테이프 한 조각. 종이 색 --paper-c, 테이프 색 --tape ── */
+html.sticker .slidev-layout :is(.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile), .card, .ba .side) {
+  position: relative; overflow: visible; padding: 1.9rem 1.5rem 1.4rem; border: 0; box-shadow: none; background: var(--paper-c, var(--yellow-soft));
+}
+html.sticker .slidev-layout :is(.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile), .card, .ba .side)::before {
+  content: ''; position: absolute; left: 50%; right: auto; top: -16px; width: 116px; height: 32px; margin-left: -58px;
+  background: var(--tape, var(--sk-pink)); opacity: 0.88; transform: rotate(-3deg);
+}
+html.sticker .slidev-layout.cards { row-gap: 38px; }
+html.sticker .slidev-layout :where(.cards > div, .grid-cells > .card):where(:nth-of-type(4n+2)) { --paper-c: var(--ai-soft); --tape: var(--sk-lime); }
+html.sticker .slidev-layout :where(.cards > div, .grid-cells > .card):where(:nth-of-type(4n+3)) { --paper-c: var(--py-soft); --tape: var(--sk-yellow); }
+html.sticker .slidev-layout :where(.cards > div, .grid-cells > .card):where(:nth-of-type(4n+4)) { --paper-c: var(--ok-soft); --tape: var(--sk-violet); }
+html.sticker .slidev-layout.cards > div.py { --paper-c: var(--ok-soft); --tape: var(--sk-violet); }
+html.sticker .slidev-layout.cards > div.ai { --paper-c: var(--ai-soft); --tape: var(--sk-yellow); }
+html.sticker .slidev-layout.cards > div.ok { --paper-c: var(--py-soft); --tape: var(--sk-lime); }
+html.sticker .slidev-layout.cards > div h4 { margin-bottom: 0.7rem; font-size: 1.55rem !important; font-weight: 900; letter-spacing: -0.045em; }
+html.sticker .slidev-layout.cards > div p { font-size: 1.15rem; line-height: 1.55; }
+html.sticker .slidev-layout.cards > div ul { margin-top: 0.7rem; }
+html.sticker .slidev-layout .card .t { margin-bottom: 0.8rem; font-size: 1.35rem; font-weight: 800; }
+html.sticker .slidev-layout :is(.card, .ba) .d { font-size: 1.05rem; color: var(--fg-2); }
+html.sticker .slidev-layout :is(.card, .ba) .k { margin-bottom: 0.5rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--fg-2); }
+
+/* 전후 비교: 메모지 두 장과 굵은 화살표 */
+html.sticker .slidev-layout .ba { gap: 76px; align-items: stretch; }
+html.sticker .slidev-layout .ba::after { font-size: 2.6rem; font-weight: 900; color: var(--sk-violet); }
+html.sticker .slidev-layout .ba .from { --paper-c: var(--py-soft); --tape: var(--sk-yellow); }
+html.sticker .slidev-layout .ba .to { --paper-c: var(--yellow-soft); --tape: var(--sk-pink); }
+html.sticker .slidev-layout .ba .v { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.05em; color: var(--heading); }
+html.sticker .slidev-layout .ba .d ul > li { font-size: 1.15rem; }
+
+/* ── 시간 순서(Timeline): 쪽지를 점선으로 잇고, 위에 둥근 스티커를 하나씩 붙인다 ── */
+html.sticker .slidev-layout .timeline:not(.vertical, .center) {
+  --gap: 20px; gap: var(--gap); align-items: stretch;
+  > li { padding: 1.5rem 0.8rem 1rem; border: 2px solid var(--sk-edge); border-radius: var(--radius); background: var(--card); font-size: 1rem; line-height: 1.5; color: var(--fg-2); }
+  > li::before { left: 0.7rem; top: -0.95rem; width: 1.8rem; height: 1.8rem; border: 5px solid var(--sk-cut); border-radius: 50%; outline: 2px solid var(--sk-edge); background: var(--pin, var(--sk-lime)); box-shadow: none; }
+  > li:not(:last-child)::after { left: calc(100% + 2px); top: 50%; width: var(--gap); height: 0; border-top: 4px dotted var(--sk-violet); background: none; opacity: 1; }
+  > li:last-child::after { content: none; }
+  > li:nth-child(4n+2) { --pin: var(--sk-violet); }
+  > li:nth-child(4n+3) { --pin: var(--sk-pink); }
+  > li:nth-child(4n+4) { --pin: var(--sk-yellow); }
+  > li.now { background: var(--ok-soft); }
+  > li > b:first-child { margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.04em; color: var(--heading); }
+}
+
+/* ── 관계도(NodeMap): 상자가 흰 테두리 스티커. term 라임, io 분홍 ── */
+html.sticker .slidev-layout .nm-node { padding: 2px 8px; border: 5px solid var(--sk-cut); border-radius: 22px; outline: 2px solid var(--sk-edge); background: var(--py-soft); line-height: 1.32; color: var(--text); }
+html.sticker .slidev-layout .nm-node b { font-size: 1.2em; font-weight: 900; letter-spacing: -0.04em; }
+html.sticker .slidev-layout .nm-node.term { --face: var(--sk-lime); border-radius: 9999px; background: var(--sk-lime); }
+html.sticker .slidev-layout .nm-node.io { background: var(--sk-pink); }
+html.sticker .slidev-layout .nm-node.io, html.sticker .slidev-layout .nm-node.io b { color: var(--sk-ink); }
+html.sticker .slidev-layout .nm-edge { stroke: var(--sk-violet); stroke-width: 4; }
+html.sticker .slidev-layout .nm-head { fill: var(--sk-violet); }
+
+/* ── 막대 · 미터 · 별점 ── */
+html.sticker .slidev-layout .chart-title { font-size: 1.1rem; font-weight: 700; }
+html.sticker .slidev-layout .hbar { gap: 26px; }
+html.sticker .slidev-layout .hbar-key { width: 11.8rem; font-size: 1.1rem; font-weight: 600; }
+html.sticker .slidev-layout .hbar-track, html.sticker .slidev-layout .hbar-fill { height: 34px; }
+html.sticker .slidev-layout .hbar-fill { border-radius: 0 17px 17px 0; }
+html.sticker .slidev-layout .hbar-val { font-size: 1.2rem; font-weight: 800; line-height: 34px; color: var(--text); }
+html.sticker .slidev-layout .meter-head { margin-bottom: 6px; line-height: 1.2; }
+html.sticker .slidev-layout .meter-head .meter-label { font-size: 1.15rem; font-weight: 600; }
+html.sticker .slidev-layout .meter-head .meter-value { font-size: 1.4rem; font-weight: 900; }
+html.sticker .slidev-layout .meter-track, html.sticker .slidev-layout .meter-fill { height: 20px; }
+html.sticker .slidev-layout .meter-scale { margin-top: 4px; }
+html.sticker .slidev-layout .axis-t { font-size: 0.75rem; line-height: 1.2; }
+html.sticker .slidev-layout .stat { border: 5px solid var(--sk-cut); border-radius: 22px; outline: 2px solid var(--sk-edge); background: var(--sk-yellow); }
+html.sticker .slidev-layout .stat::before { content: none; }
+html.sticker .slidev-layout .stat :is(.stat-value, .stat-unit, .stat-label, .stat-body) { color: var(--sk-ink); }
+html.sticker .slidev-layout .stat-value { font-weight: 900; }
+/* <Stat class="circle">: 쪽의 주인공이 되는 둥근 큰 스티커 */
+html.sticker .slidev-layout .stat.circle { box-sizing: border-box; aspect-ratio: 1; padding: 0; border-width: 14px; border-radius: 50%; }
+html.sticker .slidev-layout .stat.circle .stat-value { font-size: 6.6rem; line-height: 1; }
+html.sticker .slidev-layout .stat.circle .stat-unit { font-size: 1.9rem; }
+html.sticker .slidev-layout .stat.circle .stat-label { font-size: 1.3rem; font-weight: 800; }
+html.sticker .slidev-layout .stat.circle > :last-child { margin-bottom: 0 !important; }
+
+/* ── 표: 흰 종이 한 장에 점선 줄 ── */
+html.sticker .slidev-layout table { border-collapse: separate; border-spacing: 0; overflow: hidden; border: 2px solid var(--sk-edge); border-radius: var(--radius); background: var(--card); }
+html.sticker .slidev-layout :is(th, td) { padding: 0.75em 1.2rem; border: 0; border-bottom: 2px dotted var(--sk-edge); }
+html.sticker .slidev-layout tr:last-child td { border-bottom: 0; }
+html.sticker .slidev-layout th { border-bottom-style: solid; background: var(--py-soft); font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; text-transform: none; color: var(--text); }
+html.sticker .slidev-layout td { font-size: 1.15rem; }
+html.sticker .slidev-layout td:first-child { font-weight: 800; }
+
+/* ── 인용 쪽(Quote): 공책에 옮겨 적은 문장과 테이프로 붙인 출처 쪽지. 칠할 줄은 <mark> 로 감싼다. 긴 시는 <Quote style="--quote: 2.4rem"> 처럼 줄인다 ── */
+html.sticker .slidev-layout .bigquote { gap: 2.2rem; padding: 0 0 0 1.4rem; border: 0; }
+html.sticker .slidev-layout .bigquote-text { font-size: var(--quote, 3.2rem); font-weight: 800; line-height: 1.52; letter-spacing: -0.035em; }
+html.sticker .slidev-layout .bigquote-from { position: relative; order: 1; margin-left: 0.2rem; padding: 0.7em 1.5em; background: var(--sk-label); color: var(--sk-on-label); font-size: 1.4rem; font-weight: 700; transform: rotate(-2deg); }
+html.sticker .slidev-layout .bigquote-from::before { content: ''; position: absolute; left: -26px; top: -14px; width: 84px; height: 30px; background: var(--sk-pink); opacity: 0.88; transform: rotate(-4deg); }
+
+/* ── 표지 · 간지: 왼쪽 글, 오른쪽 큰 스티커. 자리는 쪽에 대한 비율이라 본문 배율을 바꿔도 어긋나지 않는다 ── */
+html.sticker .slidev-layout .big-art { position: absolute; background: var(--art) center / contain no-repeat; }
+html.sticker .slidev-layout.cover .big-art { left: 50%; top: 5%; width: 45%; height: 90%; }
+html.sticker .slidev-layout.section .big-art { right: 5%; top: 14%; width: 38%; height: 72%; }
+html.sticker .slidev-layout :is(.cover-main, .section-main) { position: relative; z-index: 1; display: flex; flex-direction: column; }
+html.sticker .slidev-layout.cover h1 { margin: 1.5rem 0 0 -0.04em; font-size: var(--title-size) !important; font-weight: 900; line-height: 1.08 !important; letter-spacing: -0.06em; }
+html.sticker .slidev-layout .cover-writer { display: flex; align-items: baseline; gap: 0.9rem; margin: 1.5rem 0 0 !important; font-size: 1.2rem; }
+html.sticker .slidev-layout .cover-writer b { font-size: 1.6rem; font-weight: 800; }
+html.sticker .slidev-layout .cover-record { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; max-width: 29rem; margin: 1.1rem 0 0; font-size: 1rem; line-height: 1.5; }
+html.sticker .slidev-layout .cover-record > div { display: flex; gap: 0.6rem; }
+html.sticker .slidev-layout .cover-record dt { color: var(--muted); }
+html.sticker .slidev-layout .cover-record dd { margin: 0; font-weight: 700; white-space: nowrap; }
+/* 별점: 빈 별 위에 채운 별을 --fill 만큼만 겹친다 */
+html.sticker .slidev-layout .stars { position: relative; display: inline-block; letter-spacing: 0; color: var(--c-mute); }
+html.sticker .slidev-layout .stars::after { content: '★★★★★'; position: absolute; left: 0; top: 0; width: var(--fill); overflow: hidden; color: var(--py); }
+
+html.sticker .slidev-layout.sheet-1 { --sheet: var(--sk-sheet-1); }
+html.sticker .slidev-layout.sheet-2 { --sheet: var(--sk-sheet-2); }
+html.sticker .slidev-layout.sheet-3 { --sheet: var(--sk-sheet-3); }
+html.sticker .slidev-layout.section { background: var(--sheet); }
+html.sticker .slidev-layout .section-main { width: 56%; }
+html.sticker .slidev-layout.section h1 { font-size: 5rem !important; font-weight: 900; line-height: 1.12 !important; letter-spacing: -0.06em; background: none; color: var(--heading); -webkit-text-fill-color: currentColor; }
+html.sticker .slidev-layout.section h1 + p { margin-top: 1.3rem !important; font-size: 1.6rem; font-weight: 600; color: var(--heading); }
+html.sticker .slidev-layout.section .eyebrow { margin-bottom: 1.2rem; }
