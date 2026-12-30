@@ -14,13 +14,14 @@
 ![theme bookpals](https://img.shields.io/badge/theme-bookpals-3f49c9)
 ![theme sticker](https://img.shields.io/badge/theme-sticker-5a45d6)
 ![theme bookcat](https://img.shields.io/badge/theme-bookcat-b8441a)
+![theme voyage](https://img.shields.io/badge/theme-voyage-c9155e)
 [![Last commit](https://img.shields.io/github/last-commit/leekh4232/slidev-themes?color=7c5cff)](https://github.com/leekh4232/slidev-themes/commits/main)
 [![Open with Slidev](https://img.shields.io/badge/Open%20with%20Slidev-VS%20Code-007ACC)](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 🌐 **소개 페이지 · [hossam.kr/slidev-themes](https://hossam.kr/slidev-themes/)**
 
-[Slidev](https://sli.dev) 테마 열세 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
+[Slidev](https://sli.dev) 테마 열네 가지를 담은 저장소입니다. 테마끼리는 서로 참조하지 않고, 사이드바 · 원고 보기 같은 공통 부분은 저장소 루트의 `_core/`를 함께 씁니다. 저장소를 받아 테마 폴더를 경로로 지정해 씁니다. VS Code에서는 [Open with Slidev](https://marketplace.visualstudio.com/items?itemName=leekh.open-with-slidev)로 바로 열 수 있습니다.
 
 | 테마 | 종류 | 어울리는 덱 | 미리보기 · 사용법 |
 |:--|:--|:--|:--|
@@ -37,8 +38,9 @@
 | `bookpals` | 독서 | 독후감 · 도서리뷰. 얼굴 있는 책 세 권이 쪽마다 다른 몸짓으로 나옴 | [bookpals.html](https://hossam.kr/slidev-themes/bookpals.html) |
 | `sticker` | 독서 | 독후감 · 도서리뷰. 점무늬 공책에 스티커 · 마스킹 테이프 · 형광펜 | [sticker.html](https://hossam.kr/slidev-themes/sticker.html) |
 | `bookcat` | 독서 | 독후감 · 도서리뷰. 고양이의 꼬리가 책갈피와 밑줄이 되어 쪽을 이음 | [bookcat.html](https://hossam.kr/slidev-themes/bookcat.html) |
+| `voyage` | 강의 | 이야기가 있는 인문 · 교양 강의. 종이 해도 위의 항로선이 모든 쪽을 잇고 강사 캐릭터가 함께 섬 | [voyage.html](https://hossam.kr/slidev-themes/voyage.html) |
 
-각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 77종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
+각 매뉴얼 맨 위의 **미리보기**에 그 테마가 그리는 쪽 모양(레이아웃 · 컴포넌트)이 그림으로 모여 있어, 테마를 고를 때 비교해 볼 수 있습니다. 모든 테마가 같은 컴포넌트 80종, 레이아웃 11종(cover · section · default · cards · magazine · infographic · blocks · stage · place · photos · video), 쪽 프런트매터(상단 바 · 단계별 제목 · 진행자 · 로봇 · 보드), 배치 클래스를 씁니다. 테마는 Bootstrap의 테마처럼 색 · 글꼴 · 모서리 · 그림자만 바꾸므로, 어느 테마 매뉴얼에 실린 것이든 다른 테마 덱에 그대로 쓸 수 있습니다. 같은 컴포넌트를 테마별로 바꿔 보려면 [컴포넌트 갤러리](https://hossam.kr/slidev-themes/components.html)를 엽니다.
 
 `hossam`은 코딩 강의용 테마입니다. 처음 열면 어두운 바탕이고 d 키(🌙/☀️ 버튼)로 밝게 바꿉니다. 상자는 모두 직각(1px 가는 선 · 4px 윗선, 그림자 없음)입니다. 목차 사이드바(폭 조절 · 접기 · 확대/축소 · 다크), 표지 · 간지 · 카드형 · 웹진형 · 인포그래픽 레이아웃, 상자(Callout: 콜아웃 · 프롬프트 · 출력 · 번호 머리띠를 `kind`와 프롭으로 조정) · 타일(Tile: 라벨 · 제목 · 큰 숫자 · 본문을 쌓는 직각 상자, `kind`로 바탕 조정) · 핵심 한 줄(Core) · 칩(Chip) · 번호 목록(Steps: 단계 · 흐름도 · 타임라인을 `type`으로 조정) · 격자 · 큰 숫자 · 유튜브 썸네일 컴포넌트와 형광펜(`.hl`) · 빈칸(`.blank`) 클래스가 있고, 모든 슬라이드 오른쪽 아래에 쪽 번호(현재/전체)가 붙고, 덱 헤더(첫 슬라이드 프런트매터)의 `sidebar`로 사이드바를 켜고 끕니다(켜도 처음에는 접힌 채 열리고 ☰ 버튼 · s 키로 펼칩니다). 슬라이드는 항상 16:9 비율로 창에 맞춰 확대·축소되고, 넘치는 내용은 스크롤 없이 잘리며 빨간 테두리로 표시됩니다. 자세한 내용은 [hossam 사용법](https://hossam.kr/slidev-themes/hossam.html)에 있습니다.
 
@@ -150,6 +152,25 @@ rating: 4.5                # 별점 0~5
 ![sticker 표지](https://hossam.kr/slidev-themes/img/sticker-cover.jpg)
 ![bookcat 표지](https://hossam.kr/slidev-themes/img/bookcat-cover.jpg)
 
+`voyage`는 이야기가 있는 강의를 항해 지도 위에 펼치는 테마입니다. 처음 열면 크림색 종이 해도이고, 붉은 항로선이 모든 쪽의 같은 높이를 지나가 쪽이 밀릴 때 이어집니다. jussam과 같은 레이아웃과 컴포넌트를 쓰고, 클릭할 때마다 조각이 나타나는 장면과 서 있는 강사 캐릭터를 더합니다.
+
+```md
+---
+scene: harbor     # 덱이 넘긴 장면의 이름
+who: 쭈쌤          # 쭈쌤 | 호쌤. 덱 헤더에 한 번 적으면 쪽마다 적지 않아도 됨
+pose: guide       # 동작 이름. 적지 않으면 캐릭터가 서지 않음
+clicks: 2         # 장면의 단계 수
+---
+```
+
+- 덱의 장면: `art/scenes.ts`에서 만들어 `setup/main.ts`의 `export default seaSetup({ scenes })`로 넘김
+- 종이 쪽: `paper: true`. 크기가 같은 투명 그림을 `<img v-click>`으로 겹쳐 하나씩 띄움
+- 컴포넌트 `SeaMap`(그림판) · `MapLabel`(그림 위의 글) · `Standee`(서 있는 캐릭터): 모든 테마에서 그 테마의 색으로 그려짐
+- 호쌤의 그림은 `_kit/`의 것을 함께 쓰므로 `_kit/`도 같은 부모 폴더에 둠
+- 장면 만들기, 동작 이름 표, 자기 그림 넣기는 [voyage 사용법](https://hossam.kr/slidev-themes/voyage.html)에 있음
+
+![voyage 표지](https://hossam.kr/slidev-themes/img/voyage-cover.jpg)
+
 ## 쓰는 법
 
 이 저장소를 받은 뒤, 슬라이드 md 파일의 프런트매터에 테마 폴더 경로를 적습니다. 경로는 md 파일이 있는 폴더 기준입니다.
@@ -162,7 +183,7 @@ git clone https://github.com/leekh4232/slidev-themes.git
 
 ```md
 ---
-theme: ./slidev-themes/hossam   # mallang · lab · jussam · cupertino · editorial · onair · noel · mitten · seoga · bookpals · sticker · bookcat
+theme: ./slidev-themes/hossam   # mallang · lab · jussam · cupertino · editorial · onair · noel · mitten · seoga · bookpals · sticker · bookcat · voyage
 sidebar: true        # 생략하면 켬(cupertino · seoga는 끔). 처음엔 접힌 채 열리고 s 키로 펼침
 exportDark: true     # 생략하면 켬. PDF·PNG 내보내기를 어두운 테마로
 colorMode: dark      # 생략 가능. light | dark, 덱을 열 때의 테마(d 키로 바꿀 수 있음)
@@ -189,11 +210,12 @@ VS Code에서는 md 파일을 우클릭 → **Open with Slidev**로 열고, 터�
 - [docs/examples/seoga-example.md](docs/examples/seoga-example.md): seoga · 언덕 위 헌책방(가상의 이야기). 책 쪽 컴포넌트 4종과 표지 · 간지 · 카드형 · 표 · 숫자 쪽. 책 그림은 `docs/examples/img/seoga/`.
 - [docs/examples/bookpals-example.md](docs/examples/bookpals-example.md) · [sticker-example.md](docs/examples/sticker-example.md) · [bookcat-example.md](docs/examples/bookcat-example.md): 독서 테마 세 가지 · 소설 「메밀꽃 필 무렵」 독후감(느낀 점과 경험은 예시). 까닭 · 줄거리 · 인물 관계 · 인용 · 느낀 점 · 경험 · 마무리.
 - [docs/examples/bookpals-review-example.md](docs/examples/bookpals-review-example.md) · [sticker-review-example.md](docs/examples/sticker-review-example.md) · [bookcat-review-example.md](docs/examples/bookcat-review-example.md): 독서 테마 세 가지 · 시집 「하늘과 바람과 별과 시」 도서리뷰(평가는 예시). 한 줄 평 · 책과 지은이 · 짜임 · 인용 · 좋은 점과 아쉬운 점 · 어울리는 독자 · 별점 · 총평.
+- [docs/examples/voyage/voyage-example.md](docs/examples/voyage/voyage-example.md): voyage · 처음 만나는 지도 읽기. 표지 · 간지 · 지도 쪽 · 종이 쪽 · 카드형 · 타임라인 · 차트 · 마무리. 장면은 같은 폴더의 `art/scenes.ts`, 넘기는 설정은 `setup/main.ts`.
 
 ## 폴더 구조
 
 ```
-_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 77종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css · book.css 책 쪽) · assets/book/(책 쪽의 바탕 그림 네 장) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts · part.ts(지금 쪽의 파트 번호)
+_core/      여러 테마가 함께 쓰는 원본. global-top.vue(목차 사이드바 · 원고 보기 · 넘침 표시) · deck.ts · manuscript.ts · components/(모든 테마가 쓰는 컴포넌트 80종, 모양 여럿인 이름의 구현은 parts/) · layouts/(cover · section 말고는 모든 테마가 쓰는 레이아웃, jussam 계열의 cover · section) · styles/(tokens.css 공통 토큰 · layouts.css · jussam.css · jussam-extra.css · talk.css · editorial-parts.css · onair-parts.css · concept.css · mascot.css · pages.css 쪽 모양 · enter.css · book.css 책 쪽) · assets/book/(책 쪽의 바탕 그림 네 장) · setup/(unocss · shiki) · look.ts(themeSetup · 모양 고르기) · page.ts(쪽 프런트매터 읽기) · step.ts(클릭 단계 도우미) · accent.ts · camera.ts · part.ts(지금 쪽의 파트 번호) · sea.ts(항해 지도의 그림 조각과 덱의 장면을 받는 통로) · cast.ts와 assets/cast/(강사 캐릭터)
 hossam/     강의 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/(main.ts · shiki · unocss 다시 내보내기, shortcuts) · styles/(lecture.css · shared.css · stage.css 무대 색) · deck.ts · global-top.vue · package.json
 mallang/    「말랑말랑」 강의 테마. 짜임은 hossam과 같고 layouts/(cover · section)가 파트 번호를 붙임 · styles/mallang.css(파트별 바탕색 · 젤리 모양 · _kit 부품의 겉모습)
 lab/        실습 테마. layouts/(cover · section, 나머지는 _core 다시 내보내기) · components/(_core 다시 내보내기) · setup/main.ts(공용 컴포넌트에 lab 모양을 알림) · styles/(lecture.css · shared.css: palette-teal)
@@ -207,6 +229,7 @@ seoga/      이야기 · 낭독 영상 테마(jussam 계열). styles/(shared.css
 bookpals/   독서 테마(jussam 계열). art/(책 친구 그림 · 장면 목록 scenes.ts) · slide-bottom.vue(본문 바탕) · layouts/(cover · section) · styles/(shared.css · bookpals.css) · deck.ts(colorMode 기본 light)
 sticker/    독서 테마(jussam 계열). art/(스티커 21종 svg) · layouts/(cover · section) · styles/(shared.css · sticker.css) · deck.ts(colorMode 기본 light)
 bookcat/    독서 테마(jussam 계열). art/(고양이 그림) · layouts/(cover · section) · styles/(shared.css · bookcat.css) · deck.ts(colorMode 기본 light)
+voyage/     항해 지도 강의 테마(jussam 계열). art/(기본 장면 scenes.ts · 종이 결) · slide-bottom.vue(본문 바탕) · layouts/(cover · section · default) · styles/(shared.css · voyage.css) · deck.ts(colorMode 기본 light)
 _kit/       말하는 캐릭터와 움직이는 설명 그림이 든 강의용 부품(Slidev addon). mallang이나 hossam 테마 위에 얹어 씀. _core/를 불러 쓰므로 같은 부모 폴더에 함께 둠. 쓰는 법은 KIT.md
 docs/       예제 덱(examples/). 소개 페이지 · 테마별 매뉴얼 · 컴포넌트 갤러리 · 화면 캡처는 https://hossam.kr/slidev-themes/ 에 있음(원본은 hossam-main 저장소의 slidev-themes/)
 tools/      capture.py: 예제 덱 빌드 결과에서 매뉴얼용 미리보기 그림을 찍는다 · gallery.py: 컴포넌트 갤러리(사이트의 components.html)와 그 그림을 만든다 · book_art.py: 책 쪽(Reading · Shelf · Night)에 넣을 그림을 굽는다

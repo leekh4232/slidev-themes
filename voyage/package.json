@@ -1,0 +1,25 @@
+{
+  "name": "slidev-theme-voyage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "이야기 강의 · 발표용 Slidev 테마. 종이 해도 위에 섬과 나침반을 그리고, 붉은 항로선 하나가 표지부터 마지막 쪽까지 쪽을 넘어 이어진다. 쪽 프런트매터 scene(덱이 만든 장면) · pose · who(서 있는 강사 캐릭터) · paper(손그림 쪽)를 받는다.",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 1280,
+      "fonts": {
+        "sans": "Pretendard Variable",
+        "mono": "JetBrains Mono",
+        "local": "Pretendard Variable, Pretendard"
+      },
+      "transition": "slide-left",
+      "lineNumbers": true
+    },
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  }
+}

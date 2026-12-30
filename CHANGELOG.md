@@ -2,6 +2,14 @@
 
 ## 1.1.0 (작업 중)
 
+### voyage 테마와 항해 지도 컴포넌트 추가
+
+- 이야기가 있는 강의용 테마 `voyage`를 더함. 종이 해도 위의 붉은 항로선이 모든 쪽을 잇고, 클릭 단계마다 장면의 조각이 나타남. 테마는 열네 가지가 됨. 처음 열면 밝은 바탕이고 d 키나 `colorMode: dark`로 본문이 어두워짐
+- 쪽 프런트매터 `scene`(지도 쪽) · `paper`(종이 쪽) · `pose` · `who` · `poseX` · `poseY` · `poseH`(서 있는 캐릭터)를 읽음
+- 공용 컴포넌트 `SeaMap` · `MapLabel` · `Standee`를 더함. 모든 테마에서 그 테마의 색으로 그려지고, 컴포넌트는 80종이 됨
+- 강사 캐릭터 쭈쌤(동작 12가지)과 호쌤(동작 16가지)을 이름으로 부름. 덱 헤더 `who`로 기본 인물을 정하고, 자기 그림은 `seaSetup`의 `poses`로 넘김
+- 예제 덱 `docs/examples/voyage/voyage-example.md`를 둠
+
 ### 독서 테마 bookpals · sticker · bookcat 추가
 
 - 독후감과 도서리뷰를 발표하는 테마 세 가지를 더함. 테마는 열세 가지가 됨. 처음 열면 밝은 바탕이고 d 키나 `colorMode: dark`로 어두워짐

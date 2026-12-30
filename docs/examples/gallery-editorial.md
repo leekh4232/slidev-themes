@@ -661,3 +661,40 @@ import yard from './img/seoga/cover/yard.webp'
 <img :src="yard" alt="눈 쌓인 마당의 눈사람" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
 <Moves :moves="[{ kind: 'snow', inside: '0 0, 380 0, 380 437, 0 437' }]" />
 </div>
+
+---
+clicks: 1
+---
+
+
+<script setup>
+import { trip } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="trip" w="860" />
+
+---
+clicks: 1
+---
+
+
+<script setup>
+import { plan } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="plan" w="860">
+<MapLabel x="350" y="346" size="48">떠나는 항구</MapLabel>
+<MapLabel x="930" y="346" size="48" at="1" tone="route">닿을 섬</MapLabel>
+<MapLabel x="640" y="140" w="480" size="40" chip>두 곳을 잇는 뱃길</MapLabel>
+</SeaMap>
+
+---
+
+<script setup>
+import { pier } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="pier" w="860">
+<Standee who="쭈쌤" pose="guide" x="500" h="500" />
+<Standee who="호쌤" pose="wave" x="820" h="500" shadow />
+</SeaMap>

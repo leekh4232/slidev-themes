@@ -1,0 +1,106 @@
+/* voyage 테마의 겉모습 — 종이 해도와 항로선. 항로선은 모든 쪽에서 왼쪽 (0, 640)으로 들어와 오른쪽 (1280, 640)으로 나가 쪽이 옆으로 밀릴 때 이어진다.
+   jussam 계열 공용 CSS(_core/styles/jussam.css, 구조 · 컴포넌트) 뒤에 불러와 덮어쓴다. 색은 shared.css, 그림과 움직임은 _core/components/SeaMap.vue */
+
+/* ── 글꼴: 제목 800, 본문까지 Pretendard 한 가지 ── */
+html.voyage.st-jussam .slidev-layout :is(h1, h2, h3, h4) { font-weight: 800; letter-spacing: -0.04em; }
+html.voyage .slidev-layout :is(pre, code, kbd, .slidev-code, .mono) { font-family: var(--code); }
+/* 제목의 **굵게** 는 그라디언트 대신 항로선 색. !important 는 내보내기 때 제목색으로 되돌리는 공용 규칙보다 이기려는 것 */
+html.voyage.st-jussam .slidev-layout :is(h1, h2, h3) strong { background: none !important; color: var(--g1) !important; -webkit-text-fill-color: currentColor !important; }
+
+/* ── 지도 쪽(표지 · 간지 · sheet). 자리를 px 로 정한 쪽이라 브라우저에 기억된 본문 확대(--zoom)를 받지 않는다. 받으면 거의 모든 쪽이 넘친다 ── */
+html.voyage .slidev-layout:is(.cover, .section, .sheet) { position: relative; box-sizing: border-box; width: 1280px; height: 720px; padding: 0 72px; overflow: hidden; zoom: 1; }
+html.voyage .slidev-layout.paper { background: var(--sea-paper) var(--sea-grain); }
+html.voyage .slidev-layout:is(.cover, .section, .sheet) > :is(h1, h2, h3, p, .eyebrow, .oa-head) { position: relative; z-index: 2; }
+/* 그 밖의 부품도 그림판 위에 놓인다. 자리를 따로 정한 부품이 이기도록 특이도 0 */
+:where(html.voyage .slidev-layout:is(.cover, .section, .sheet)) > :where(:not(.sea-map, .standee, .st-chrome)) { position: relative; z-index: 2; }
+
+/* 쪽이 밀려 들어올 때 글과 그림이 따로 떠오르지 않게 한다. 움직임은 장면의 조각과 v-click 이 맡는다 */
+html.voyage .slidev-layout:is(.cover, .section, .sheet) > * { animation: none !important; }
+
+html.voyage .slidev-layout:is(.cover, .section) > :is(h1, .oa-head) { margin: 0; color: var(--heading); background: none; -webkit-text-fill-color: currentColor; letter-spacing: -0.05em; }
+html.voyage .slidev-layout.cover > :is(h1, .oa-head) { padding-top: 96px; font-size: 78px !important; line-height: 1.2 !important; }
+html.voyage .slidev-layout.section > :is(h1, .oa-head) { max-width: 700px; padding-top: 92px; font-size: 88px !important; line-height: 1.18 !important; }
+html.voyage .slidev-layout:is(.cover, .section) > .eyebrow { margin-bottom: -84px; padding-top: 60px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: var(--ai); }
+html.voyage .slidev-layout:is(.cover, .section) > p { margin: 22px 0 0 !important; font-size: 28px; font-weight: 600; line-height: 1.5; color: var(--text); }
+html.voyage .slidev-layout:is(.cover, .section) > p + p { margin-top: 4px !important; font-size: 24px; font-weight: 500; }
+
+html.voyage .slidev-layout.sheet { display: block; }
+html.voyage .slidev-layout.sheet > :is(h1, h2, .oa-head) { margin: 0; padding-top: 44px; font-size: 44px !important; line-height: 56px !important; }
+html.voyage .slidev-layout.sheet:has(> .oa-bar) > :is(h1, h2, .oa-head) { padding-top: 76px; }
+html.voyage .slidev-layout.sheet > p { max-width: 1136px; margin: 12px 0 0 !important; font-size: 26px; font-weight: 500; line-height: 39px; letter-spacing: -0.022em; text-wrap: balance; color: var(--text); opacity: 1; }
+html.voyage .slidev-layout.sheet > p + p { margin-top: 4px !important; }
+html.voyage .slidev-layout.sheet:has(> .sea-map[data-bg='ink']) > :is(h1, h2, .oa-head, p) { color: var(--sea-white); }
+/* 캐릭터가 서면 그림판과 글을 함께 줄여 오른쪽에 설 자리를 낸다 */
+html.voyage .slidev-layout.sheet:has(> .standee) { --sea-fit: 0.86; }
+/* 바탕이 어두운 쪽에서는 머리와 옷이 묻혀서 밝은 창 앞에 세운다 */
+html.voyage .slidev-layout.sheet:has(> .sea-map[data-bg='ink']) > .standee { display: flex; justify-content: center; right: 28px !important; min-width: 190px; padding-top: 24px; border-radius: 95px 95px 0 0; background: var(--sea-3); }
+
+/* 종이 쪽(paper): 크기가 같은 투명 그림 조각을 겹쳐 놓고 v-click 으로 하나씩 띄운다. 그림만 있는 문단은 상자를 없앤다 */
+html.voyage .slidev-layout.paper > p:has(> img) { display: contents; }
+html.voyage .slidev-layout.paper > img, html.voyage .slidev-layout.paper > p > img { position: absolute; left: 72px; top: 160px; width: 970px; height: 455px; max-width: none; margin: 0; object-fit: contain; border-radius: 0; box-shadow: none; }
+
+/* ── 본문: 해도(slide-bottom.vue) 위의 투명한 쪽. 아래 여백은 항로선(y = 640) 위에서 끝난다 ── */
+html.voyage .vy-back ~ .slidev-layout { position: relative; background: none; }
+html.voyage .slidev-layout:is(.default, .cards, .magazine, .infographic, .blocks) { padding: 44px 72px 92px; }
+html.voyage .slidev-layout:is(.default, .cards, .magazine, .infographic, .blocks):has(> .oa-bar) { padding-top: 80px; }
+html.voyage .slidev-layout.magazine:not(.no-side) { padding-right: 0; }
+html.voyage .slidev-layout:is(.default, .cards, .infographic, .blocks) > :is(h1, h2, .oa-head) { margin: 0 0 22px; font-size: 44px !important; line-height: 56px; }
+html.voyage .slidev-layout.default:has(> :is(h1, h2, .oa-head)) { justify-content: flex-start; }
+html.voyage .slidev-layout.default > :is(h1:not(:has(+ p:not(.core))) + *, h1 + p:not(.core) + *) { margin-top: auto; }
+html.voyage .slidev-layout.default:has(> :is(h1, h2, .oa-head))::after { content: ''; margin-top: auto; }
+html.voyage .slidev-layout h1 + p { margin-top: 0; opacity: 1; }
+html.voyage .slidev-layout.infographic::before { display: none; }
+html.voyage .slidev-layout .src { left: 72px; right: auto; bottom: 30px; margin: 0 !important; padding: 2px 8px; font-size: 0.75rem; letter-spacing: 0; color: var(--text); background: var(--sea-shore); }
+
+/* ── 본문 글: 뒷자리에서도 읽히게 공용 크기보다 키운다. 글머리는 항로 위의 정거장 ── */
+html.voyage .slidev-layout :is(p, li) { line-height: 1.55; }
+html.voyage .slidev-layout:is(.default, .cards, .blocks) > p:not(.core), html.voyage .slidev-layout .mag-main > p { font-size: 1.15rem; }
+html.voyage .slidev-layout:is(.default, .cards) > ul > li, html.voyage .slidev-layout .grid-cells > div > ul > li { font-size: 1.1rem; }
+html.voyage .slidev-layout ul:not([class]) > li::before { top: 0.5em; width: 11px; height: 11px; box-sizing: border-box; border: 3px solid var(--py); border-radius: 50%; background: var(--sea-white); }
+html.voyage .slidev-layout h3 { font-size: 1.25rem !important; }
+html.voyage .slidev-layout .chart-title { font-size: 1rem; font-weight: 700; }
+html.voyage .slidev-layout th { font-size: 0.9rem; font-weight: 700; letter-spacing: 0; color: var(--text); background: var(--sea-2); border-top: 0; }
+html.voyage .slidev-layout td { padding-block: 0.7em; font-size: 1rem; }
+
+/* ── 상자: 선도 그림자도 없는 네모난 색 면. 바다 · 모래 · 땅 순 ── */
+html.voyage .slidev-layout.cards > div:not(.st-chrome, .callout, .output, .prompt, .grid-box, .stat, .fill-img, .kicker, .tile) {
+  padding: 1.5rem;
+  &:nth-of-type(3n + 2) { background: var(--yellow-soft); }
+  &:nth-of-type(3n + 3) { background: var(--ai-soft); }
+  &.py { background: var(--py-soft); }
+  &.ai { background: var(--ai-soft); }
+  &.ok { background: var(--ok-soft); }
+}
+html.voyage .slidev-layout.cards > div h4 { font-size: 1.4rem !important; }
+html.voyage .slidev-layout.cards > div > :is(p, ul > li) { font-size: 1.05rem; }
+html.voyage .slidev-layout.cards > div > ul { margin-top: 0.7rem; }
+html.voyage .slidev-layout .card .t { font-size: 1.25rem; font-weight: 800; }
+html.voyage .slidev-layout :is(.card .d, .ba .d) { font-size: 1rem; color: var(--fg-2); }
+html.voyage .slidev-layout :is(.card .k, .ba .k) { font-size: 0.85rem; font-weight: 700; letter-spacing: 0; color: var(--ai); }
+html.voyage .slidev-layout .ba .to { background: var(--yellow-soft); }
+html.voyage .slidev-layout .ba .v { font-size: 1.5rem; font-weight: 800; color: var(--heading); }
+html.voyage .slidev-layout .stat .stat-value { font-weight: 800; }
+
+/* ── 핵심 한 줄: 끝에 정거장이 있는 항로선이 밑줄이 된다 ── */
+html.voyage .slidev-layout .core { position: relative; align-self: flex-start; width: fit-content; padding: 0 0 0.9rem; border: 0; background: none; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+html.voyage .slidev-layout .core::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 6px; background: var(--py); }
+html.voyage .slidev-layout .core::before { content: ''; position: absolute; right: -11px; bottom: -8px; z-index: 1; width: 22px; height: 22px; box-sizing: border-box; border: 6px solid var(--py); border-radius: 50%; background: var(--sea-white); }
+
+/* ── 타임라인도 항로: 붉은 선 위의 정거장 ── */
+html.voyage .slidev-layout .timeline {
+  > li::before { box-sizing: border-box; border: 6px solid var(--py); border-radius: 50%; background: var(--sea-white); }
+  > li.now::before { background: var(--py); box-shadow: none; }
+  > li::after { background: var(--py) !important; opacity: 1 !important; }
+  > li > b:first-child { font-size: 1.15rem; font-weight: 800; color: var(--heading); }
+}
+html.voyage .slidev-layout .nm-edge { stroke: var(--py); stroke-width: 4; }
+
+/* 파트 색: 항로선, 바다, 숲, 보라 */
+html.voyage .part-1 { --g1: var(--py); --g2: var(--py); }
+html.voyage .part-2 { --g1: var(--ai); --g2: var(--ai); }
+html.voyage .part-3 { --g1: var(--ok); --g2: var(--ok); }
+html.voyage .part-4 { --g1: var(--vi); --g2: var(--vi); }
+
+/* 쪽 번호는 쪽 밖(global-top)에 있다. 지도 쪽은 어두운 모드에서도 밝은 바탕이고, 바탕이 ink 인 쪽만 어둡다 */
+html.voyage #slide-content:has(.slidev-page-active .slidev-layout:is(.cover, .section, .sheet)) .page-no { color: #4b606b; }
+html.voyage #slide-content:has(.slidev-page-active .sea-map.full[data-bg='ink']) .page-no { color: #cde4ed; }

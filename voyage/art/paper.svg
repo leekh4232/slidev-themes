@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <!-- 천 결이 있는 종이: 가로실과 세로실의 옅은 얼룩을 크림색 위에 겹친다 -->
+  <filter id="weft" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.4" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.52  0 0 0 0 0.44  0 0 0 0 0.28  0.2 0 0 0 -0.066"/></filter>
+  <filter id="warp" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.4 0.05" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.52  0 0 0 0 0.44  0 0 0 0 0.28  0.2 0 0 0 -0.066"/></filter>
+  <rect width="640" height="640" fill="#fdfbf2"/>
+  <rect width="640" height="640" filter="url(#weft)"/>
+  <rect width="640" height="640" filter="url(#warp)"/>
+</svg>

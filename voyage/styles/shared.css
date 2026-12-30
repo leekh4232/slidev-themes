@@ -1,0 +1,152 @@
+/* voyage 의 색 · 글꼴 · 모서리 토큰. 규칙은 voyage.css. --sea-* 는 지도 그림(_core/sea.ts)의 색 */
+
+:root {
+  --sidebar-w: 0px; /* 사이드바가 켜지면 global-top.vue 가 실제 폭으로 바꾼다. _core/styles/jussam.css 가 #page-root 왼쪽 여백에 쓴다 */
+}
+@media print {
+  :root { --sidebar-w: 0px !important; }
+}
+
+/* 두 모드가 함께 쓰는 값. 캔버스(1280×720)에서 1rem = 20px */
+html.voyage {
+  font-size: 20px;
+  --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* 공용 컴포넌트의 작은 글 · 숫자가 쓰는 --mono 는 본문 글꼴로, 코드에는 voyage.css 가 --code 를 준다 */
+  --mono: var(--sans);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 0px;
+  --grid-gap: 22px;
+  --mag-line: 0px;
+  --mag-t: 44px; --mag-b: 92px;   /* 본문 쪽의 위아래 여백(voyage.css)과 같은 값 */
+}
+
+/* 밝은 색(기본): 크림색 종이, 짙은 먹색 글자, 붉은 항로선. 지도 쪽(표지 · 간지 · scene · paper)은 어두운 모드에서도 늘 이 색이다.
+   지도에 놓는 덱의 그림이 밝은 종이에 맞춰져 있기 때문이다 */
+html.voyage, html.voyage .slidev-layout:is(.cover, .section, .sheet) {
+  --bg: #faf7ed;
+  --surface: #f2ebd7;
+  --surface-2: #e6dcc0;
+  --card: #e3f0f5;
+  --line: rgba(20, 34, 43, 0.14);
+  --line-2: rgba(20, 34, 43, 0.28);
+  --track: rgba(20, 34, 43, 0.1);
+  --text: #14222b;
+  --fg-2: #2b3d48;
+  --muted: #4b606b;
+  --code-bg: #14222b;
+  --py: #c9155e;
+  --py-soft: #fbe3ea;
+  --ai: #23667f;
+  --ai-soft: #d5e8ef;
+  --ok: #2c6a4b;
+  --ok-soft: #dcebdd;
+  --yellow: #7d5c06;
+  --yellow-soft: #f8e7b0;
+  --yellow-inv: #f4e2a2;
+  --warn: #9a5206;
+  --danger: #a92a1d;
+  --danger-soft: #f9e0d8;
+  --vi: #5a4a8c;
+  --c-mute: #b9cfd8;
+  --cx-ink: #ffffff;
+  --inv: #14222b;
+  --on-inv: #ffffff;
+  --on-inv-2: #cde4ed;
+  --py-inv: #ff7fae;
+  --ai-inv: #9cc8da;
+  --ok-inv: #9fd0ae;
+  --warn-inv: #f0b56a;
+  --danger-inv: #ff9c8c;
+  --muted-inv: #a9bfc9;
+
+  --sea-white: #ffffff;
+  --sea-1: #eaf3f7;
+  --sea-2: #cde4ed;
+  --sea-3: #9cc8da;
+  --sea-shore: #b9dae6;
+  --sea-land: #f4e2a2;
+  --sea-land-2: #d9b955;
+  --sea-tan: #c9b27c;
+  --sea-grain: url("../art/paper.svg"); /* 종이 결. 어두운 본문에는 없다 */
+}
+
+/* 어두운 모드(d 키 · colorMode: dark)의 본문: 밤바다 해도 */
+html.voyage.dark {
+  --bg: #101d26;
+  --surface: #182934;
+  --surface-2: #223845;
+  --card: #1b303d;
+  --line: rgba(220, 236, 243, 0.16);
+  --line-2: rgba(220, 236, 243, 0.3);
+  --track: rgba(220, 236, 243, 0.14);
+  --text: #f1f6f8;
+  --fg-2: #d5e1e7;
+  --muted: #a9bfc9;
+  --code-bg: #0a141b;
+  --py: #ff7fae;
+  --py-soft: #42202f;
+  --ai: #9cc8da;
+  --ai-soft: #1d3c4b;
+  --ok: #9fd0ae;
+  --ok-soft: #1f3b30;
+  --yellow: #f0d98a;
+  --yellow-soft: #3d3618;
+  --yellow-inv: #7d5c06;
+  --warn: #f0b56a;
+  --danger: #ff9c8c;
+  --danger-soft: #472521;
+  --vi: #bdb0ea;
+  --c-mute: #41606f;
+  --cx-ink: #14222b;
+  --inv: #f1f6f8;
+  --on-inv: #14222b;
+  --on-inv-2: #2b3d48;
+  --py-inv: #c9155e;
+  --ai-inv: #23667f;
+  --ok-inv: #2c6a4b;
+  --warn-inv: #9a5206;
+  --danger-inv: #a92a1d;
+  --muted-inv: #4b606b;
+
+  --sea-white: #101d26;
+  --sea-1: #15272f;
+  --sea-2: #1c3743;
+  --sea-3: #2f5465;
+  --sea-shore: #1a3440;
+  --sea-land: #4d431d;
+  --sea-land-2: #a78f41;
+  --sea-tan: #6f8088;
+  --sea-grain: none;
+}
+
+/* 다른 토큰에 잇는 값. 어두운 모드의 공용 값(html.st-jussam.dark)보다 이기도록 .dark 를 함께 적는다 */
+html.voyage, html.voyage.dark, html.voyage .slidev-layout:is(.cover, .section, .sheet) {
+  --sh: none;
+  --sh-lo: none;
+  --slidev-theme-primary: var(--py);
+  --oa-on-fill: var(--cx-ink);
+  --card-bg: var(--card);
+  --card-2: var(--card);
+  --sea-ink: var(--text);
+  --sea-route: var(--py);
+  --sea-deep: var(--ai);
+  --sea-paper: var(--bg);
+  --sea-mute: var(--muted);
+  --heading: var(--text);
+  --fg: var(--text);
+  --fg-3: var(--muted);
+  --fg-4: var(--muted);
+  --g1: var(--py);
+  --g2: var(--py);
+  --c1: var(--py);
+  --c2: var(--ai);
+  --mag-side: var(--surface);
+  --stage-top: var(--ai-soft);
+  --stage-bottom: var(--bg);
+  --pastel-1: #e4779f;
+  --pastel-2: #d9b955;
+  --pastel-3: #a9c08a;
+  --pastel-4: #7fb8a4;
+  --pastel-5: #9cc8da;
+  --pastel-6: #a7a4d4;
+}

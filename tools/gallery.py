@@ -2,7 +2,7 @@
 
 사용법(저장소 루트에서):
   python3 tools/gallery.py decks              # docs/examples/gallery-<테마>.md 를 만든다(컴포넌트 하나에 한 쪽)
-  for t in hossam mallang onair jussam cupertino noel mitten seoga bookpals sticker bookcat lab editorial; do
+  for t in hossam mallang onair jussam cupertino noel mitten seoga bookpals sticker bookcat voyage lab editorial; do
     npx -y -p @slidev/cli -p @slidev/theme-default slidev build docs/examples/gallery-$t.md --out /tmp/gallery/$t
   done
   python3 tools/gallery.py shots /tmp/gallery # 쪽마다 찍어 <사이트>/img/gallery/<테마>-<이름>.jpg (640×360)
@@ -28,8 +28,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get('SLIDEV_THEMES_SITE', '~/orca/repos/hossam-main/slidev-themes')).expanduser()
 # 테마 → 찍을 때의 색 모드. 탭 순서도 이 순서
-THEMES = {'hossam': 'dark', 'mallang': 'light', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'seoga': 'dark', 'bookpals': 'light', 'sticker': 'light', 'bookcat': 'light', 'lab': 'light', 'editorial': 'light'}
-EXAMPLE = {'hossam': 'lecture'}                          # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
+THEMES = {'hossam': 'dark', 'mallang': 'light', 'onair': 'dark', 'jussam': 'dark', 'cupertino': 'dark', 'noel': 'dark', 'mitten': 'light', 'seoga': 'dark', 'bookpals': 'light', 'sticker': 'light', 'bookcat': 'light', 'voyage': 'light', 'lab': 'light', 'editorial': 'light'}
+EXAMPLE = {'hossam': 'lecture', 'voyage': 'voyage/voyage'} # 표지 · 간지를 가져올 예제 덱(없으면 테마 이름)
 # 예제 덱에 간지 쪽이 없는 테마의 간지 사용 예
 SECTION = {'onair': '''---
 layout: section
@@ -49,8 +49,8 @@ KIND = {cid: k for k, ids in {
     'card': 'Grid Tile Card Card-kt Panel Hero BeforeAfter Side Stats Mul Win Hypo HypoGrid VarGrid',
     'chart': 'Stat Stat-n Stat-v Metric Bars Bars-items Bars-groups ColBars HBar Meter Gauge Slope Funnel Versus '
              'Trend Dumbbell Donut Waffle Gantt',
-    'flow': 'Flow Flow-steps Flow-nodes NodeFlow NodeMap Branch Roadmap Eras Timeline-events Lanes StepTrack AgentLoop Formula',
-    'media': 'YoutubeCard Clip Host Mascot Glyph Bot Figure Cursor Chat Stamp Reading Shelf Night Moves',
+    'flow': 'Flow Flow-steps Flow-nodes NodeFlow NodeMap Branch Roadmap Eras Timeline-events Lanes StepTrack AgentLoop Formula SeaMap',
+    'media': 'YoutubeCard Clip Host Mascot Glyph Bot Figure Cursor Chat Stamp Reading Shelf Night Moves MapLabel Standee',
 }.items() for cid in ids.split()}
 # 칸 id(이름, 모양이 여럿이면 이름-v) → (이름, 한 줄 설명, 사용 예, 보드 여부). 넣은 순서가 칸 순서
 # 사용 예 앞에 '---\n…\n---\n' 머리말을 두면 그 쪽의 프런트매터가 된다. board=True 는 좌표로 놓는 보드 컴포넌트
@@ -442,6 +442,37 @@ import yard from './img/seoga/cover/yard.webp'
 <img :src="yard" alt="눈 쌓인 마당의 눈사람" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
 <Moves :moves="[{ kind: 'snow', inside: '0 0, 380 0, 380 437, 0 437' }]" />
 </div>''')
+add('SeaMap', '항해 지도 그림판. 조각으로 만든 장면을 클릭 단계마다 그림', '''---
+clicks: 1
+---
+
+<script setup>
+import { trip } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="trip" w="860" />''')
+add('MapLabel', '항해 지도 그림 위의 글(단계 · 색 · 색 면)', '''---
+clicks: 1
+---
+
+<script setup>
+import { plan } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="plan" w="860">
+<MapLabel x="350" y="346" size="48">떠나는 항구</MapLabel>
+<MapLabel x="930" y="346" size="48" at="1" tone="route">닿을 섬</MapLabel>
+<MapLabel x="640" y="140" w="480" size="40" chip>두 곳을 잇는 뱃길</MapLabel>
+</SeaMap>''')
+add('Standee', '서 있는 강사 캐릭터(쭈쌤 · 호쌤). 덱의 그림도 세움', '''
+<script setup>
+import { pier } from './art/gallery-scenes'
+</script>
+
+<SeaMap :scene="pier" w="860">
+<Standee who="쭈쌤" pose="guide" x="500" h="500" />
+<Standee who="호쌤" pose="wave" x="820" h="500" shadow />
+</SeaMap>''')
 # 모양 고르기 이름의 나머지 모양: 같은 그림을 그리는 컴포넌트의 사용 예를 이름만 바꿔 쓴다
 same_as('Bars', '묶음 세로 막대(labels · groups, ColBars 모양)', 'ColBars', 'groups')
 same_as('Flow', '좌표로 놓는 흐름도(nodes · edges, NodeFlow 모양)', 'NodeFlow', 'nodes')
