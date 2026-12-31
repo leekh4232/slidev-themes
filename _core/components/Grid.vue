@@ -23,6 +23,7 @@ const gap = computed(() => props.gap === undefined ? (tint ? 'var(--grid-gap)' :
 </template>
 
 <style scoped>
+.grid-cells { display: grid; }   /* 테마 · 모양 클래스와 관계없이 늘 격자 */
 :where(html:not(.st-tint)) .grid-cells { gap: var(--grid-gap, 20px); }
 /* 칸이 내용(긴 코드 줄) 때문에 넓어지지 않게: 코드 상자는 칸 안에서 가로 스크롤 */
 :where(html:not(.st-tint)) .grid-cells > :deep(*) { min-width: 0; }
