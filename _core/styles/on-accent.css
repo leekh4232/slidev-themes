@@ -5,7 +5,7 @@
 
 /* 면의 색. 적지 않은 자리는 --blue */
 html.st-base .ed-flow-step .head { --face: var(--blue-3); }
-html.st-base :is(.ed-flow-step:nth-child(2) .head, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i) { --face: var(--blue-2); }
+html.st-base :is(.ed-flow-step:not(:first-child, .last) .head, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i) { --face: var(--blue-2); }
 html.st-base .ed-flow-step.last .head { --face: var(--blue); }
 html.st-base :is(.ed-review .foot, .ed-vargrid .badges i.new) { --face: var(--gold); }
 /* 그라디언트 면: 글자가 놓인 쪽의 색 */

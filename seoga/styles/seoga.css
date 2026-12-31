@@ -67,9 +67,9 @@ html.seoga:not(.dark) .part-3 { --g1: #4b5320; --g2: #8a4b0f; }
 html.seoga:not(.dark) .part-4 { --g1: #3c5b50; --g2: #8a4b0f; }
 
 /* ── 강조색 면 위의 글자: 강조색이 어두운 테마에서는 밝고 밝은 테마에서는 어두워, 글자는 그 반대로 바뀌는 --cx-ink 로 쓴다 ── */
-html.seoga .slidev-layout :is(.fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term, .flow-tag, .oa-bot .bot-tag, .ed-review .foot, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i, .ed-flow-step:nth-child(2) .head, .callout-n),
+html.seoga .slidev-layout :is(.fn-row.is-final :is(.fl, .fv), .rm-band, .nm-node.term, .flow-tag, .oa-bot .bot-tag, .ed-review .foot, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i, .ed-flow-step:not(:first-child, .last) .head, .callout-n),
 html.seoga .slidev-layout :is(.steps, .flow) > li::before,
-html.seoga .slidev-layout .ed-flow-step:nth-child(2) .head :is(.no, .kicker) { color: var(--cx-ink); }
+html.seoga .slidev-layout .ed-flow-step:not(:first-child, .last) .head :is(.no, .kicker) { color: var(--cx-ink); }
 html.seoga .slidev-layout .ed-vargrid .badges i.new { color: var(--cx-ink) !important; }
 html.seoga .slidev-layout .ed-flow-step .head .kicker { color: inherit; }
 html.seoga .slidev-layout :is(.tile.fill .tile-body p, .ed-review .limit :is(li, p, span:not(.mk))) { color: inherit; }

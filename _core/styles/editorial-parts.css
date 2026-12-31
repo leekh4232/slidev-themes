@@ -23,7 +23,7 @@
   clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 1rem 50%);
 }
 :where(html.st-base) .ed-flow-step:first-child .head { clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%); }
-:where(html.st-base) .ed-flow-step:nth-child(2) .head { background: var(--blue-2); }
+:where(html.st-base) .ed-flow-step:not(:first-child, .last) .head { background: var(--blue-2); }
 :where(html.st-base) .ed-flow-step.last .head { background: var(--blue); }
 :where(html.st-base) .ed-flow-step .head .no { font-weight: 200; font-size: 1.35rem; color: #fff; opacity: 0.9; padding-left: 0.4rem; }
 :where(html.st-base) .ed-flow-step .body { flex: 1; background: var(--paper); padding: 0.9rem 1rem 1rem; margin-right: 1rem; border-bottom: 2px solid var(--line); }

@@ -134,6 +134,9 @@ html.editorial .slidev-page { overflow: hidden; overflow: clip; }
 :where(html.editorial) .slidev-layout tbody td:first-child { color: var(--blue-2); font-weight: 800; white-space: nowrap; }
 :where(html.editorial) .slidev-layout tbody tr:last-child td { border-bottom: 2px solid var(--blue); }
 
+/* 어두운 화면의 --blue-2 는 글자용이라 밝다. 흰 글자가 놓이는 면은 --blue 와 --blue-3 의 중간색으로 채운다 */
+html.editorial.dark :is(.ed-flow-step:not(:first-child, .last) .head, .ed-steptrack .done .bar, .ed-hypogrid .hy1 i) { background: color-mix(in srgb, var(--blue), var(--blue-3)); }
+
 /* 두 칸 나란히(마크다운에서 <div class="ed-row"> 로 감싼다) */
 :where(html.editorial) .ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 :where(html.editorial) .ed-caption { margin-top: 0.9rem; padding-left: 0.9rem; border-left: 3px solid var(--gold); font-weight: 700; color: var(--heading); }
