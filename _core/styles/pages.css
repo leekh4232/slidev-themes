@@ -176,7 +176,7 @@ html.st-base:not(.no-anim) .slidev-layout .slidev-vclick-hidden:where(:not(.hl, 
 :where(html.st-base) .comic { display: grid; grid-template-columns: repeat(3, 12.4rem); justify-content: center; gap: 0.5rem; counter-reset: cut; }
 :where(html.st-base) .comic > .panel { position: relative; counter-increment: cut; }
 :where(html.st-base) .comic > .panel img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0; background: #fff; border: 2px solid var(--line-2); }
-:where(html.st-base) .comic > .panel::before { content: counter(cut); position: absolute; left: 0; top: 0; z-index: 1; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: #06101f; background: var(--ai); }
+:where(html.st-base) .comic > .panel::before { content: counter(cut); position: absolute; left: 0; top: 0; z-index: 1; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: lab(from var(--ai) calc((49.5 - l) * 1e5) 0 0); background: var(--ai); }
 
 /* ── 카드형(cards). jussam 계열(그림자 카드)과 lab(옅은 색 면)은 자기 css 를 쓴다 ───────────────────────────────────────
    제목 아래의 <div> 칸들이 카드 격자가 된다. 열 수는 프런트매터 cols(기본 3, cards.vue 가 --cards-cols 로 넘긴다).

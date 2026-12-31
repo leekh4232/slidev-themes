@@ -191,7 +191,7 @@ onUpdated(markAll)
 
 /* 번호 머리띠(n): 왼쪽 번호 상자, 머리말은 제목색, 본문은 작게 */
 :where(html:not(.st-tint)) .callout.has-n { padding: 0.4rem 1rem; margin: 0.3rem 0; border-left-width: 6px; }
-:where(html:not(.st-tint)) .callout-n { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.45rem; font-weight: 900; color: #06101f; background: var(--c); font-variant-numeric: tabular-nums; }
+:where(html:not(.st-tint)) .callout-n { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.45rem; font-weight: 900; color: lab(from var(--c) calc((49.5 - l) * 1e5) 0 0); background: var(--c); font-variant-numeric: tabular-nums; }
 :where(html:not(.st-tint)) .callout.has-n .callout-head { font-size: 1.2rem; color: var(--heading); line-height: 1.2; margin-bottom: 0.15rem; }
 :where(html:not(.st-tint)) .callout.has-n .callout-body { font-size: 0.9rem; color: var(--fg-2); line-height: 1.4; }
 :where(html:not(.st-tint)) .callout.has-n .callout-body :deep(b:first-child) { color: var(--c); margin-right: 0.4em; }

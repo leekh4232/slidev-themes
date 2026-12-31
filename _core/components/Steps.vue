@@ -37,10 +37,11 @@ const style = props.start !== undefined ? { counterReset: `step ${Number(props.s
 :where(html:not(.st-tint)) ol :deep(li.pastel-5) { --c: var(--pastel-5); }
 :where(html:not(.st-tint)) ol :deep(li.pastel-6) { --c: var(--pastel-6); }
 
+/* 번호 글자는 칸의 색(--c)이 어두우면 흰색, 밝으면 검정(계산은 _core/styles/on-accent.css 와 같음) */
 /* list: 번호 상자 세로 목록 */
 :where(html:not(.st-tint)) .steps { list-style: none; padding: 0; margin: 0.4rem 0; counter-reset: step; }
 :where(html:not(.st-tint)) .steps :deep(li) { counter-increment: step; position: relative; padding-left: 2.6rem; margin: 0.5rem 0; min-height: 2.1rem; font-size: 1rem; }
-:where(html:not(.st-tint)) .steps :deep(li)::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; color: #06101f; font-weight: 800; display: grid; place-items: center; font-size: 1rem; background: var(--c); }
+:where(html:not(.st-tint)) .steps :deep(li)::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; color: lab(from var(--c) calc((49.5 - l) * 1e5) 0 0); font-weight: 800; display: grid; place-items: center; font-size: 1rem; background: var(--c); }
 
 /* flow: 가로 흐름도. 번호 상자가 나란히 놓이고 사이에 꺾쇠 화살표가 붙는다 */
 :where(html:not(.st-tint)) .flow { --flow-gap: 2.4rem; list-style: none; margin: 0.4rem 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 1.2rem; counter-reset: step; }
@@ -51,7 +52,7 @@ const style = props.start !== undefined ? { counterReset: `step ${Number(props.s
   background: var(--card); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--c);
 }
 :where(html:not(.st-tint)) .flow :deep(li:not(:last-child)) { margin-right: var(--flow-gap); }
-:where(html:not(.st-tint)) .flow :deep(li)::before { content: counter(step); width: 1.9rem; height: 1.9rem; display: grid; place-items: center; font-size: 0.9rem; font-weight: 800; color: #06101f; background: var(--c); margin-bottom: 0.3rem; }
+:where(html:not(.st-tint)) .flow :deep(li)::before { content: counter(step); width: 1.9rem; height: 1.9rem; display: grid; place-items: center; font-size: 0.9rem; font-weight: 800; color: lab(from var(--c) calc((49.5 - l) * 1e5) 0 0); background: var(--c); margin-bottom: 0.3rem; }
 /* 상자 사이 꺾쇠 화살표 (줄이 바뀌면 그 줄 마지막 상자에도 붙는다) */
 :where(html:not(.st-tint)) .flow :deep(li:not(:last-child))::after { content: ''; position: absolute; top: 50%; right: calc(var(--flow-gap) * -0.5); width: 0.75rem; height: 0.75rem; border-top: 3px solid var(--c); border-right: 3px solid var(--c); transform: translate(50%, -50%) rotate(45deg); opacity: 0.8; }
 :where(html:not(.st-tint)) .flow :deep(li > b) { display: block; font-size: 1.1rem; font-weight: 800; color: var(--heading); }
