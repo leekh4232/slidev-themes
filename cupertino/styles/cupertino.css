@@ -212,6 +212,13 @@ html.cupertino .slidev-layout .output-label { left: 1.4rem; top: 0.7rem; padding
 html.cupertino .slidev-layout .callout-head { font-weight: 700; letter-spacing: -0.01em; }
 html.cupertino .slidev-layout .callout:not(.small) :is(.callout-body, .callout-body p, .callout-body li) { font-size: 1.15rem; }
 html.cupertino .slidev-layout .callout-n { background: none; color: var(--c); }
+/* 밝은 바탕에서 pastel 색은 옅어 글자로 쓰면 읽히지 않는다 → 같은 색조로 짙게. 칸이 있는 pastel 번호(.steps.pastel · .flow.pastel)는 빼고, 색 이름은 Callout · Tile 이 style 의 --c 로 넘긴다 */
+html.cupertino:not(.dark) .slidev-layout .callout[style*="--pastel-"] :is(.callout-n, .callout-tag),
+html.cupertino:not(.dark) .slidev-layout .callout[style*="--pastel-"].has-n .callout-body b:first-child,
+html.cupertino:not(.dark) .slidev-layout .callout[style*="--pastel-"]:not(.has-n) .callout-head,
+html.cupertino:not(.dark) .slidev-layout .tile[style*="--pastel-"]:not(.fill) :is(.tile-tag, .tile-value),
+html.cupertino:not(.dark) .slidev-layout :is(.steps, .flow):not(.pastel) > li[class*="pastel-"]::before,
+html.cupertino:not(.dark) .slidev-layout :is(.timeline.pastel > li:not(.py, .ai, .ok, .yellow, .danger), .timeline > li[class*="pastel-"]):not(.now) > b:first-child { color: color-mix(in srgb, var(--c) 50%, #000); }
 html.cupertino .slidev-layout :is(.callout-tag, .copy, .chip, .oa-chip) { border-radius: 999px; }
 html.cupertino .slidev-layout .oa-chip { border-color: transparent; font-size: 15px; }
 html.cupertino .slidev-layout .chip { border-color: transparent; }
