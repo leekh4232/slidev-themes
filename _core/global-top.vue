@@ -11,7 +11,7 @@
 //    접으면 왼쪽 위에 반투명한 ☰ 버튼만 남고, 거기에 마우스를 올리면(또는 키보드 포커스) 선명해지면서 애니메이션 · 테마 · 확대/축소 버튼이 오른쪽으로 펼쳐진다
 //  - 본문 확대/축소(＋/－ 버튼, + - 0 키): 캔버스는 그대로, 글자·여백만 바뀐다
 //  - 넘침 표시: 현재 슬라이드의 내용이 캔버스를 벗어나면 빨간 테두리와 넘친 길이를 띄운다(발표 화면에서만, 등장 애니메이션이 끝난 뒤에 잰다)
-//  - 처음 열면 접힌 채 시작한다(☰ 버튼 · s 키로 펼침). 폭·접힘·배율은 브라우저에 기억되므로 한 번 펼쳐 두면 다음에도 펼친 채 열린다
+//  - 처음 열면 접힌 채 시작한다(☰ 버튼 · s 키로 펼침). 폭·접힘은 브라우저에 기억되므로 한 번 펼쳐 두면 다음에도 펼친 채 열린다. 배율은 덱마다 따로 기억된다
 //  - 📄 원고 버튼(기본 켬, 덱 헤더 manuscript: false 면 뺀다): 덱 원고(md)를 깃헙 스타일 일반 페이지로 덮어 보여 준다(Esc · ✕ 로 닫기, manuscript.ts)
 //  - 스마트폰(터치 · 1024px 이하): 사이드바는 접힌 채 시작하고 펼치면 슬라이드 위에 덮인다. 떠 있는 버튼은 ☰ 하나, 세로 화면이면 가로로 돌리라는 안내를 띄운다
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
@@ -134,22 +134,32 @@ function resetWidth() { setWidth(DEFAULT_W) }
 
 // ---- 본문 확대/축소: 캔버스는 그대로 두고 .slidev-layout 에 CSS zoom(테마 CSS 의 --zoom) → 글자·여백만 커지거나 작아지고, 넘치면 잘린다(넘침 표시가 알려 준다) ----
 const zoom = ref(1)
-function applyZoom() {
-  document.documentElement.style.setProperty('--zoom', String(zoom.value))
-  try { localStorage.setItem('pyai-zoom', String(zoom.value)) } catch { /* 무시 */ }
+function applyZoom() { document.documentElement.style.setProperty('--zoom', String(zoom.value)) }
+// 고른 배율은 덱마다 나눠 { 덱: 배율 } 로 기억한다. 같은 주소(localhost:3030 등)를 다른 덱이 이어 써도 번지지 않게 한다.
+//  열쇠 이름은 바꾸지 않는다: 말랑말랑 Slidev 스튜디오의 미리보기가 이 이름을 가로채 기억된 배율을 쓰지 않게 막는다
+const ZOOM_KEY = 'pyai-zoom'
+const zoomDeck = () => `${import.meta.env.BASE_URL}${slides.value[0]?.meta?.slide?.title ?? ''}`   // title 은 머리말 title, 없으면 첫 장 제목
+function savedZooms(): Record<string, number> {
+  // 덱을 나누지 않던 때의 값("1.5")은 숫자로 풀려 덱 이름으로 읽히는 것이 없으므로 저절로 무시된다
+  try { return JSON.parse(localStorage.getItem(ZOOM_KEY) ?? '{}') } catch { return {} }
 }
-function setZoom(z: number) { zoom.value = Math.round(Math.min(2, Math.max(0.6, z)) * 10) / 10; applyZoom() }
+function setZoom(z: number) {
+  zoom.value = Math.round(Math.min(2, Math.max(0.6, z)) * 10) / 10
+  applyZoom()
+  try { localStorage.setItem(ZOOM_KEY, JSON.stringify({ ...savedZooms(), [zoomDeck()]: zoom.value })) } catch { /* 무시 */ }
+}
 function zoomIn() { setZoom(zoom.value + 0.1) }
 function zoomOut() { setZoom(zoom.value - 0.1) }
 function zoomReset() { setZoom(fontScale.value ?? 1) }
 // 덱 헤더에 fontScale 이 있으면 사이드바 유무·내보내기와 상관없이 그 배율로 연다(브라우저에 기억된 배율보다 우선)
-if (typeof document !== 'undefined' && fontScale.value) { zoom.value = fontScale.value; document.documentElement.style.setProperty('--zoom', String(zoom.value)) }
+if (typeof document !== 'undefined' && fontScale.value) { zoom.value = fontScale.value; applyZoom() }
 
 // ---- 넘침 표시: 현재 슬라이드의 모든 요소 중 가장 아래·오른쪽 끝이 캔버스(.slidev-page 상자)를 넘는 길이를 잰다(캔버스 px, 축소 배율로 되돌림).
-//  표지·간지의 장식(aria-hidden)은 일부러 밖으로 나가 있으므로 뺀다. 슬라이드 전환·클릭·배율·글꼴 로딩 때마다 다시 재되, 애니메이션이 모두 끝난 뒤에 잰다. 발표 화면에서만 (내보내기에는 없다) ----
+//  표지·간지의 장식(aria-hidden)은 일부러 밖으로 나가 있으므로 뺀다. 슬라이드 전환·클릭·배율·글꼴 로딩·내용 변화 때마다 다시 재되, 애니메이션이 모두 끝난 뒤에 잰다. 발표 화면에서만 (내보내기에는 없다) ----
 const over = ref<{ y: number; x: number } | null>(null)
+const currentPg = () => document.querySelector<HTMLElement>(`#slide-content .slidev-page[data-slidev-no="${currentPage.value}"]`)
 function measureOverflow() {
-  const pg = document.querySelector<HTMLElement>(`#slide-content .slidev-page[data-slidev-no="${currentPage.value}"]`)
+  const pg = currentPg()
   const layout = pg?.querySelector<HTMLElement>('.slidev-layout')
   if (!pg || !layout) { over.value = null; return }
   const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slidev-slide-scale')) || 1
@@ -192,7 +202,7 @@ function scheduleOverflow() {
   cancelAnimationFrame(overRaf)
   const token = ++overToken
   overRaf = requestAnimationFrame(() => {
-    const pg = document.querySelector<HTMLElement>(`#slide-content .slidev-page[data-slidev-no="${currentPage.value}"]`)
+    const pg = currentPg()
     const anims = pg ? pendingAnimations(pg) : []
     if (!anims.length) { measureOverflow(); return }
     over.value = null
@@ -200,6 +210,14 @@ function scheduleOverflow() {
   })
 }
 watch([currentPage, clicks, zoom], () => nextTick(scheduleOverflow))
+// 원고(md)를 고치거나 그림이 늦게 와서 지금 보는 장이 바뀌면 다시 잰다. 계속 바뀌는 장에서도 재도록 첫 변화에서 100ms 뒤에 한 번씩 잰다.
+//  넘침 표시(.over-frame)는 장 바깥에 그려지므로 그 변화로는 다시 재지 않는다
+let changeTimer = 0
+let pageObserver: MutationObserver | undefined
+function onPageChange({ target }: MutationRecord | Event) {
+  if (changeTimer || !currentPg()?.contains(target as Node)) return
+  changeTimer = window.setTimeout(() => { changeTimer = 0; scheduleOverflow() }, 100)
+}
 
 // ---- 애니메이션 켬/끔 ----
 //  끔: 클릭 단계 없이 슬라이드의 모든 내용이 바로 보이고(클릭 수를 최대로), →/← 가 슬라이드 단위로 이동, 전환 효과 없음
@@ -303,11 +321,18 @@ onMounted(() => {
   // 반응형 상태 변화 없이 시작된 애니메이션(hover 등)이 끝났을 때도 다시 잰다(scheduleOverflow 가 남은 애니메이션을 또 기다린다)
   document.addEventListener('animationend', scheduleOverflow, true)
   document.addEventListener('transitionend', scheduleOverflow, true)
+  pageObserver = new MutationObserver(list => list.forEach(onPageChange))
+  const content = document.querySelector('#slide-content')
+  if (content) pageObserver.observe(content, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style'] })
+  document.addEventListener('load', onPageChange, true)   // load 는 위로 번지지 않아 내려가는 길에 받는다
 })
 onUnmounted(() => {
   window.removeEventListener('resize', scheduleMeasure)
   document.removeEventListener('animationend', scheduleOverflow, true)
   document.removeEventListener('transitionend', scheduleOverflow, true)
+  document.removeEventListener('load', onPageChange, true)
+  pageObserver?.disconnect()
+  clearTimeout(changeTimer)
   cancelAnimationFrame(overRaf)
 })
 
@@ -316,7 +341,7 @@ onMounted(() => {
   try {
     const w = Number(localStorage.getItem('pyai-sidebar-w')); if (w) panelW.value = Math.min(MAX_W, Math.max(MIN_W, w))
     if (localStorage.getItem('pyai-anim') === '0') anim.value = false
-    const z = Number(localStorage.getItem('pyai-zoom')); if (z && !fontScale.value) zoom.value = z
+    const z = savedZooms()[zoomDeck()]; if (z && !fontScale.value) zoom.value = z
   } catch { /* 무시 */ }
   apply(); applyAnim(); applyZoom()
   setTimeout(() => scrollToCurrent('auto'), 300)   // 새로 열었을 때도 현재 항목이 보이게

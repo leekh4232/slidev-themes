@@ -2,7 +2,7 @@
 //   sidebar: true | false (기본: 켬) — 켜도 처음에는 접힌 채 열리고, ☰ 버튼 · s 키로 펼친다(펼침은 브라우저에 기억)
 //   exportDark: true | false (기본: 켬) — PDF·PNG 내보내기를 어두운 테마로. 생략하고 colorMode 를 적으면 내보내기도 colorMode 를 따른다
 //   colorMode: light | dark (생략: 처음 한 번만 어둡게, 그 뒤엔 브라우저에 기억된 값) — 덱을 열 때의 테마. d 키로 바꿀 수 있다
-//   fontScale: 숫자 0.6~2 (생략: 브라우저에 기억된 배율) — 덱을 열 때의 본문 배율이자 0 키·배율 버튼이 돌아가는 값. 내보내기에도 적용
+//   fontScale: 숫자 0.6~2 (생략: 이 덱에서 마지막에 고른 배율, 없으면 1) — 덱을 열 때의 본문 배율이자 0 키·배율 버튼이 돌아가는 값. 내보내기에도 적용
 //   manuscript: true | false (기본: 켬) — 사이드바에 📄 원고 버튼을 둔다. 누르면 덱 원고(md)를 깃헙 스타일 일반 페이지로 본다
 // <html> 의 테마 · 모양 클래스는 테마의 setup/main.ts(themeSetup, _core/look.ts)가 앱이 뜰 때 붙인다.
 // 공용 판: 테마의 deck.ts 가 useDeckBase() 를 부르고, 테마만의 옵션(vivid · palette …)은 돌려받은 fm 으로 읽는다.
